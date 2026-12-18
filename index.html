@@ -2,18 +2,19 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ego2Skill · 灵巧手任务回放与评测</title>
-<meta name="description" content="从人的操作示范到灵巧手按指令分拣。观看七组仿真回放，对比长时抓持、主动重抓、日用品与双臂办公任务的结果。">
-<meta name="theme-color" content="#0a161f">
-<meta property="og:title" content="Ego2Skill · 灵巧手任务回放与评测"><meta property="og:image" content="https://huangjunkai2023.github.io/Ego2Skill-Demos/media/sort.jpg">
-<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
-<script defer src="results.js"></script><script defer src="gallery.js"></script>
+<title>Ego2Skill · 灵巧手回放与 Agent 对比</title>
+<meta name="description" content="从人的操作示范到灵巧手按指令分拣。逐局对比 Astra 与千问的 20 组分拣表现，观看七组仿真回放，对比长时抓持、主动重抓、日用品与双臂办公任务的结果。">
+<meta name="theme-color" content="#070f17">
+<meta property="og:title" content="Ego2Skill · 灵巧手回放与 Agent 对比"><meta property="og:image" content="https://huangjunkai2023.github.io/Ego2Skill-Demos/media/studio.jpg">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=11">
+<script defer src="results.js?v=11"></script><script defer src="replays.js"></script><script defer src="measure.js"></script><script defer src="gallery.js?v=11"></script><script defer src="compare.js"></script>
+<link rel="stylesheet" href="studio.css"><script defer src="charts.js"></script>
 </head>
 <body id="top">
 <header><div class="wrap bar">
 <a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="">Ego2Skill</a>
-<nav><a href="#demos">任务回放</a><a href="#results">量化评测</a><a href="#scope">测试范围</a></nav>
-<span class="stamp">仿真展示 <b>v1.0</b></span>
+<nav><a href="#demos">任务回放</a><a href="#agents">Agent 对比</a><a href="#results">量化评测</a><a href="#scope">测试范围</a></nav>
+<a class="stamp" href="#scope"><i></i>仿真展示 <b>v1.1</b></a>
 </div></header>
 <main>
 <section class="wrap" id="demos" aria-label="灵巧操作演示">
@@ -22,12 +23,18 @@
 <h1 id="title">先放方块，<br><em>再放圆柱。</em></h1>
 <p id="brief">从人的操作示范到灵巧手分拣。给出一句话，观察它如何依次抓起、移动和放下两件物品。</p>
 <div class="task"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg><p id="request"></p></div>
-<div id="steps" aria-label="跳到对应的动作"></div>
+<div id="trace">
+<div class="tracehead"><span id="axisName">物体中心高度</span><b id="cube"></b><b id="cyan"></b></div>
+<div class="tracegraph"><svg id="lines" viewBox="0 0 370 64" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" min="0" max="369" value="0" id="frame" aria-label="通过物体高度跳转回放"></div>
+</div>
+<a class="jump" href="#agents">对比两位 Agent 的 20 场表现 <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 6l13 13M6 19h12V7"/></svg></a>
 </div>
 <div class="cinema">
 <div id="player">
-<video muted playsinline preload="metadata" poster="media/sort.jpg" aria-label="仿真回放"></video>
-<button id="center" aria-label="播放"></button><span id="note"></span>
+<video muted playsinline preload="metadata" poster="media/studio.jpg" aria-label="仿真回放"></video>
+<video id="peer" aria-hidden="true" hidden muted playsinline preload="none"></video>
+<div id="curtain" hidden><span>初版</span><span>新版</span><input type="range" aria-label="左右拖动对比初版和新版" id="divider" min="2" max="98" value="50"><div class="knob"><svg width="26" height="20" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l-5 5 5 5m8-10 5 5-5 5"/></svg></div></div>
+<button id="center" aria-label="播放"></button><span id="note"></span><span id="liveStep"></span>
 <div id="error" hidden>视频加载失败 <button id="again">重新加载</button></div>
 <div class="controls">
 <button id="play"></button><span id="elapsed">0:00</span>
@@ -35,22 +42,48 @@
 <span id="dur">0:18</span><button id="speed" aria-label="切换播放速度">1×</button><button id="full" aria-label="全屏"></button>
 </div>
 </div>
-<div class="caption"><span id="outcome" aria-live="polite"></span><div id="compare"></div></div>
+<div id="steps" aria-label="跳到对应的动作"></div><div class="caption"><span id="outcome" aria-live="polite"></span><div id="compare"></div></div>
 </div>
 </div>
 <div class="galleryhead"><h2>任务回放 <small id="count"></small></h2><div><button id="back" aria-label="上一段"></button><button id="next" aria-label="下一段"></button></div></div>
 <div id="filmstrip" aria-label="选择演示"></div>
 </section>
+<section id="agents" aria-label="Agent 对比"><div class="wrap">
+<div class="agenthead"><h2>Agent <em>对比</em></h2><a class="download" href="agents.csv" download>逐局成绩 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<p class="lead">相同画面和指令，谁能一次把两件物品放对？</p>
+<div class="match">
+<div class="duel">
+<div class="segrow"><div id="batch" role="group" aria-label="比较场景"><button>全部 20</button><button>新布局 16</button><button>复测 4</button></div>
+<div id="attempt" role="group" aria-label="是否允许执行前重试"><button>首次</button><button>允许重试</button></div></div>
+<div id="scoreline" aria-live="polite"></div>
+<div class="roundhead"><h3>选择一场看回放</h3><span id="counter"></span></div>
+<div id="arena" aria-label="按列选择同一场分拣的两位 Agent"></div>
+<div id="legend"><span>首次完成</span><span>2 重试后完成</span><span>× 未执行</span></div>
+<p class="answer" id="finding"></p>
+<div class="pace"><div class="roundhead"><h3>每场回答用时</h3><span><b>Astra</b> · <b>千问</b> / 秒</span></div>
+<div id="latency" aria-label="每场回答耗时双柱图"></div></div>
+</div>
+<div class="detail">
+<div class="movie"><video id="run" muted playsinline preload="none" controls aria-label="所选场次动作回放" poster="media/studio.jpg"></video>
+<span id="replaykind"></span></div>
+<div class="detailbody">
+<p id="example"></p><div id="verdict"></div>
+<p id="context"></p></div>
+</div></div>
+<details id="rules"><summary>怎样读这组对比？</summary>
+<p>20 组双物分拣中，4 组复测之前的布局，16 组使用新布局。两边在每组看到相同的画面、收到相同的指令。首次完成要求第一份回答通过检查，且两件物品都成功放置。若未通过，开始动作前可再回答一次。重试次数不代表重新抓取次数。</p>
+<p>回答用时包含启动、通信与重试，不包含机械手运动。两边运行环境不同，耗时只反映本次体验。19 组双方均完成，执行轨迹逐帧相同，因此各展示一段共享回放。第 04 场只有 Astra 进入执行。样本只覆盖方块、圆柱和相似的两段式指令。</p></details>
+</div></section>
 <section id="results"><div class="wrap">
-<div class="resulthead"><div><h2>量化评测</h2><p>每组单独计分。选择任务，查看同一批场景中的变化。</p></div><a class="download" download href="results.csv">下载全部成绩 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
+<div class="resulthead"><div><h2>量化评测</h2><p>每组单独计分。选择任务，对比同一批场景的完成率。</p></div><a class="download" download href="results.csv">下载全部成绩 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a></div>
 <div id="highlights"></div>
-<div class="tablehead"><h3>分项成绩</h3><button id="expand">展开全部</button></div>
-<div id="bench"></div>
+<div class="tablehead"><h3>分项图表</h3><button id="expand">展开全部</button></div>
+<div class="filters" id="filters" aria-label="按场景筛选图表"></div><div id="bench"></div>
 <noscript>互动回放需要启用 JavaScript。也可直接下载上方的成绩表。</noscript>
 </div></section>
 <section id="scope" class="wrap">
 <h2>测试范围</h2>
-<div><h3>这些画面来自哪里？</h3><p>所有画面都来自仿真实验，没有使用真机。视频保留动作顺序，部分片段加速或省略等待。演示用于观察一次操作，成功率以各组完整测试为准。</p>
+<div><h3>这些画面来自哪里？</h3><p>所有画面都来自仿真实验，没有使用真机。视频保留动作顺序，部分片段加速或省略等待。分拣回放按记录重绘，桌面方框标出两个目标。演示用于观察一次操作，成功率以各组完整测试为准。</p>
 <h3>怎样才算完成？</h3><p>长时搬运要求拿稳 50 秒，移动到指定位置后放稳并松手。允许重抓的组别会重新计时。日用品测试还会检查手与桌面的接触，抬起一瞬只计入首次抬升。</p>
 <h3>哪些结果不能直接比较？</h3><p>分拣、长时搬运、日用品和办公任务分别测试。不同批次可能复用物体或布局，同一场景的不同版本按配对条件计数。办公任务有固定顺序与已知场景信息，结果仅对应所列任务。</p>
 <details><summary>素材与署名</summary><p>人手示范来源 <a href="https://facebookresearch.github.io/hot3d/">HOT3D</a>。机械手与办公场景来自 <a href="https://github.com/SIPAIR-Elastic/DexArena">DexArena</a>。日用品使用 <a href="https://huggingface.co/datasets/ll4ma-lab/ycb-fixed-meshes">ll4ma-lab 的 YCB 扫描件</a>，依据 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 使用，经过外形简化、缩放、着色和仿真渲染。其余素材权利归原作者所有。</p></details></div>
