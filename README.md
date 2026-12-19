@@ -1,4 +1,22 @@
-# Ego2Skill · 灵巧手仿真成果
+# Ego2Skill
+
+**From Human Demonstrations to Dexterous Robotic Manipulation**
+
+[English](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en) · [中文](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh) · [Gallery](https://huangjunkai2023.github.io/Ego2Skill-Demos/#gallery) · [Agent comparison](https://huangjunkai2023.github.io/Ego2Skill-Demos/#agents) · [Results](https://huangjunkai2023.github.io/Ego2Skill-Demos/#results)
+
+Explore seven simulated tasks and cases, including a missed grasp, a recovery during a 50-second hold, and a seven-step office sequence. The site includes 20 paired sorting trials and 24 evaluation groups. All results are from simulation. The office task uses a fixed sequence and known object locations.
+
+| Matched evaluation | Baseline | Updated |
+| --- | ---: | ---: |
+| Transfer after a 50-second hold, six familiar geometries | 189/240 | 229/240 |
+| Transfer on 32 held-out geometries | 128/160 | 141/160 |
+| First lift, 16 scaled everyday objects | 50/64 | 64/64 |
+| Stable placement of those objects | 13/64 | 15/64 |
+| Stable placement, 12 native-size tools and toys | 0/24 | 0/24 |
+
+[Trial scores](agents-en.csv) · [All metrics](results-en.csv) · [Scope and attribution](https://huangjunkai2023.github.io/Ego2Skill-Demos/#scope)
+
+## 灵巧手仿真成果
 
 [观看 7 组任务回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/) · [Agent 对比](https://huangjunkai2023.github.io/Ego2Skill-Demos/#agents) · [查看分项评测](https://huangjunkai2023.github.io/Ego2Skill-Demos/#results) · [下载成绩表](results.csv)
 

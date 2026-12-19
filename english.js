@@ -1,0 +1,96 @@
+// English labels follow the group and row order in results.js. Numeric results are shared.
+const household = ' Native size refers to geometry only. A, B and C use the same layouts for comparison.';
+const paired = 'Both versions use the same objects and layouts. Letters identify different models of the same object.';
+const stages = 'Version|First lift|Held 1 s|Held 50 s|Placed';
+const variants = 'Baseline|Variant A|Variant B|Variant C|Updated';
+const objects = 'Object|Lift · baseline|Lift · updated|Placed · baseline|Placed · updated';
+const reports = [
+ ['Long holds and regrasping','229/240 completed',
+ 'Six familiar shapes, 40 new layouts each. One regrasp was allowed, restarting the 50-second clock. The updated version recovered 41 trials and lost one. Six holds and five placements still failed.',
+ 'Condition|Held and placed|Gain in completions|Regrasps','Baseline|Finger adjustment only|Regrasp only|Risk-based recovery|Updated'],
+ ['Early warnings and follow-up','37/43 detected',
+ 'After one second, predict a hold failure in the next 49 seconds. The independent follow-up recorded 43 failures and 197 stable holds. Higher sensitivity also produced more false alarms. A separate batch of 120 transfers yielded 104, 116 and 117 completions.',
+ 'Warning|Detected|Missed|False alarms|AUROC','Conservative|Sensitive'],
+ ['Held-out geometries','141/160 completed',
+ 'Five layouts for each of 32 configurations excluded from grasp selection training. These include 14 new sizes and 18 new cross sections. Both batches used the same shapes in different layouts. Counts are separate.',
+ 'Version|First batch|Retest|New sizes · retest|New sections · retest','Two grips|More grips|With recovery|Updated'],
+ ['Two-object sorting','19/20 after displacement',
+ 'Each row compares matched conditions. When the second object moved 24 mm, ten more trials succeeded. When it disappeared from view, the updated version stopped every time. Stops count as incomplete. The agent study is separate.',
+ 'Test|Earlier|Comparison','Standard layouts|Stress layouts|Reordered and moved|Reordered only|Correct stop at occupied target|Second object moved 24 mm|Same batch, no disturbance|Occupied target · completed|Unseen second object · completed'],
+ ['16 scaled everyday objects','15/64 completed',
+ 'Four layouts per object. After lifting, six slipped in the first second. In total, 35 holds and 14 subsequent placements failed. Five outcomes improved and three regressed.'+household,stages,variants],
+ ['37 additional scaled objects','13/74 completed',
+ 'Two layouts per object. All ten additional successes came from six cup models. Excluding those cups, both versions scored 2/62.'+household,stages,variants],
+ ['8 native-size objects','1/24 completed',
+ 'Three layouts per object. Each version succeeded once with a different object. One updated trial exceeded the hand–table contact limit and counted as a failure.'+household,stages,variants],
+ ['12 native-size tools and toys','0/24 completed',
+ 'Two layouts per object. Four updated trials reached 50 seconds. Two failed during transport and two during placement.'+household,stages,variants],
+ ['DexArena · individual tasks','Partial coverage',
+ 'All 40 scenes initialized. Task success is measured separately. Rail rows describe the same trials. Blender attempts include unreachable cases. Office trials use a fixed order and known locations.',
+ 'Task|Passed / tried|Scope','Left click|Open laptop|Type PAIR and press Enter|Rail · grasp|Rail · lift|Rail · insert|Blender button'],
+ ['DexArena · bimanual office','12/12 on two retests',
+ 'All seven steps must pass. Open the laptop, type P, A, I, R, press Enter and click the left mouse button. Development and selected cases are listed separately. Fixed order and known locations limit generalization.',
+ 'Batch|Result|Conditions','Two early batches|Development|First retest|Instructed demo|Second retest|Additional opening check|Selected hard cases|Third retest|Follow-up 1|Follow-up 2'],
+ ['Early holds and transfers','Separate batches',
+ 'Compare within each row. Objects, durations and conditions differ. Adapted Lift reached 99/100 on short lifts and 0/100 after 50 seconds.',
+ 'Scene|Earlier|Result','Cube · placed after 50 s|Five shapes · 2 s|Same batch · 50 s|Seven shapes · held 50 s|Seven shapes · placed|Three hard shapes · retest|Three shapes · position shift|Six shapes · undisturbed|Six shapes · disturbed|Six shapes · new batch|Six shapes · retest|Recovery development|Recovery follow-up'],
+ ['Cube transfer · four groups','1,536 episodes',
+ 'Four checkpoints per group, 96 episodes each, covering six independent training runs per group. Equal evaluation budgets. Two groups tied at the final checkpoint.',
+ 'Group|Start|Second|Third|Final','A|B|C|D'],
+ ['Everyday transfers over time','Matched scenes',
+ 'Each row reports placement after a 50-second hold. Compare only within rows because desk conditions and layouts changed across batches.',
+ 'Batch|Earlier|Result','1 · 16 scaled|1 · 8 native|1 · 37 scaled|2 · 16 scaled|2 · 8 native|2 · 37 scaled|3 · 16 scaled|3 · 8 native|3 · 37 scaled|3 · 12 native'],
+ ['Early single-object transfers','50 layouts per batch',
+ 'Each batch has 25 targets per side and a one-second hold. The last row uses 50 new layouts and a different initial placement choice.',
+ 'Position shift|Start|Comparison|Result','±3 mm per axis|±10 mm per axis|20–30 mm radial|New layouts in same range'],
+ ['Two objects · two offsets','24 layouts per offset',
+ 'Four groups tested twice on the same layouts, with 48 trials per cell. Object order also differed between offsets.',
+ 'Group|±0.9 mm|±8 mm','A|B|C|D'],
+ ['Cube transfer over time','Best final score 69/96',
+ 'The same four checkpoints as the cube transfer comparison. Scores summarize performance over time and at the final checkpoint. Group letters apply within a test only.',
+ 'Group|Normalized area|Final success','A|B|C|D'],
+ ['Grasp and hold across tasks','Separate scores',
+ 'Adapted Lift uses one cube. The three long cube transfers use the same 48 layouts. The seven configurations and three difficult shapes have different conditions.',
+ 'Test|Lift or early pass|Held 50 s|Completed','Adapted Lift|Cube · early|Cube · baseline|Cube · updated|Seven shapes · start|Seven shapes · comparison|Seven shapes · current|Three hard shapes · baseline|Three hard shapes · updated'],
+ ['Additional failure checks','1,176 per round',
+ 'One layout per object and size combination, covering 49 combinations. Excluded from main scores. One additional combination lifted briefly in round two but failed before one second.',
+ 'Scene|Lifted in round 1|New 1 s holds in round 2|Excess contact in round 2','Additional scaled objects|Native tools and toys'],
+ ['Long transfers by shape','40 layouts each',
+ 'Counts of completed transfers. Dimensions in shape names are in millimeters.',
+ 'Shape|Baseline|Updated','Cube 38|Cylinder 38|Cylinder 42|Elliptical cylinder 38|Decagonal prism|Dodecagonal prism'],
+ ['Breakdown · 16 scaled items','4 trials each',paired,objects,'Cracker box|Pudding box|Strawberry|Orange|Plum|Bowl|Mug|Padlock|Tennis ball|Racquetball|Golf ball|Marble B|Wood block B|Block B|Block D|Puzzle cube'],
+ ['Breakdown · 37 more scaled items','2 trials each',paired,objects,'Banana|Sponge|Pan lid|Plate|Fork|Spoon|Knife|Spatula|Power drill|Scissors|Marker|Adjustable wrench|Phillips screwdriver|Flat screwdriver|Hammer|Medium clamp|Large clamp|Extra-large clamp|Chain|Marble A|Cup B|Cup C|Cup E|Cup F|Cup H|Cup I|Wood block A|Nine-hole board|Plane A|Plane B|Plane D|Plane E|Block A|Block C|Block E|Block F|Block G'],
+ ['Breakdown · 8 native-size items','3 trials each',paired,objects,'Strawberry|Plum|Racquetball|Golf ball|Marble B|Wood block B|Block B|Block D'],
+ ['Breakdown · 12 tools and toys','2 trials each',paired,objects,'Fork|Spoon|Knife|Marker|Adjustable wrench|Phillips screwdriver|Flat screwdriver|Plane D|Block A|Block C|Block E|Block F'],
+ ['Agents · two-object sorting','20 vs 9 first passes',
+ 'GPT-6.3 Astra (High) and Qwen2.5-VL 7B received the same images and instructions. One retry was allowed before execution. Time includes startup, communication and retries, excluding robot motion. The systems ran in different environments.',
+ 'Scope|First pass|Needed retry|Completed|Median time','All · Astra|All · Qwen|New · Astra|New · Qwen|Retest · Astra|Retest · Qwen']
+];
+const cellsEN={'单项':'Individual','完整':'Complete','各 5/6':'5/6 each','未单列':'Not reported separately','新布局':'New layouts','同组复查':'Same batch','阶段':'Stage','全任务':'Full task','含 1 个已知场景':'Includes 1 known scene','仅开屏':'Opening only','开发尝试':'Development','未测':'Not tested'};
+const resultsEN = reports.map(([title,summary,notes,cols,names],i)=>{
+ const items=names.split('|');
+ const rows=scores[i].rows.map(([_,...values],j)=>[items[j],...values.map(v=>typeof v==='string'?(cellsEN[v]??v.replace(' 秒',' s').replace('＋','+')):v)]);
+ return {title,summary,notes,labels:cols.split('|'),rows};
+});
+const instructionsEN = [
+ 'Move the cylinder left. Hold the cube for 1 s and place it on the right.',
+ 'Hold the cube for 1 s and place it on the left. Hold the cylinder for 2 s and place it on the right.',
+ 'Hold the cylinder for 1 s and place it on the right. Move the cube left.',
+ 'Move the cube right. Hold the cylinder for 2 s and place it on the left.',
+ 'Move the cube left. Hold the cylinder for 2 s and place it on the right.',
+ 'Hold the cylinder for 1 s and place it on the left. Move the cube right.',
+ 'Hold the cube for 1 s and place it on the right. Hold the cylinder for 2 s and place it on the left.',
+ 'Move the cylinder right. Hold the cube for 1 s and place it on the left.',
+ 'Hold the cube for 1 s and place it on the left. Move the cylinder right.',
+ 'Hold the cylinder for 1 s and place it on the left. Hold the cube for 2 s and place it on the right.',
+ 'Move the cube right. Hold the cylinder for 1 s and place it on the left.',
+ 'Move the cylinder right. Hold the cube for 2 s and place it on the left.',
+ 'Hold the cube for 1 s and place it on the left. Hold the cylinder for 2 s and place it on the right.',
+ 'Move the cylinder left. Hold the cube for 1 s and place it on the right.',
+ 'Move the cube right. Hold the cylinder for 2 s and place it on the left.',
+ 'Hold the cylinder for 1 s and place it on the right. Move the cube left.',
+ 'Move the cube left. Hold the cylinder for 1 s and place it on the right.',
+ 'Move the cylinder left. Hold the cube for 2 s and place it on the right.',
+ 'Hold the cube for 1 s and place it on the right. Move the cylinder left.',
+ 'Hold the cylinder for 1 s and place it on the right. Hold the cube for 2 s and place it on the left.'
+];
