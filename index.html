@@ -8,10 +8,12 @@
 <meta property="og:image" content="https://huangjunkai2023.github.io/Ego2Skill-Demos/media/studio.jpg">
 <link rel="icon" href="mark.svg"><link rel="preload" href="media/studio.jpg" as="image">
 <link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="studio.css?v=4"><link rel="stylesheet" href="arc.css?v=1">
+<link rel="stylesheet" href="balance.css?v=1">
 <script defer src="results.js?v=4"></script><script defer src="replays.js"></script><script defer src="measure.js"></script>
-<script defer src="english.js?v=4"></script><script defer src="gallery.js?v=5"></script><script defer src="compare.js?v=2"></script><script defer src="charts.js?v=4"></script>
+<script defer src="english.js?v=4"></script><script defer src="gallery.js?v=9"></script><script defer src="compare.js?v=2"></script><script defer src="charts.js?v=4"></script>
 <script defer src="height.js?v=4"></script><script defer src="stress.js?v=4"></script>
 <script defer src="arc-data.js?v=1"></script><script defer src="arc.js?v=1"></script>
+<script defer src="balance-data.js?v=1"></script><script defer src="holds-data.js?v=1"></script><script defer src="balance.js?v=1"></script>
 </head>
 <body id="top">
 <header><div class="bar">
@@ -95,8 +97,78 @@
 </div></section>
 <section id="results" class="block"><div class="wrap">
 <div class="kicker" data-zh="04　/　量化评测">04　/　Results</div>
-<div class="resulthead"><h2 data-zh="跨场景表现">Performance across tasks</h2><a class="download" href="results.csv" download data-zh="全部成绩 ↓">Results CSV ↓</a></div>
+<div class="resulthead"><h2 data-zh="跨场景表现">Performance across tasks</h2><a class="download" href="results.csv" download data-zh="早期评测 ↓">Earlier results ↓</a></div>
 <p class="lead" data-zh="每组使用相同场景比较。不同任务的完成条件各自独立。">Each comparison uses matched scenes. Success criteria vary by task.</p>
+<section id="balance" aria-labelledby="balance-title" hidden>
+<div id="balance-main" hidden>
+<div class="balance-top">
+<h3 id="balance-title" data-zh="同样起抓，触觉有帮助吗？">Does touch help with the same starting grip?</h3>
+<div id="balance-conditions" role="group" aria-label="Test conditions" data-label="测试条件">
+<button data-condition="push" data-zh="有推力">With pushes</button>
+<button data-condition="calm" data-zh="无推力">No pushes</button>
+</div>
+</div>
+<p id="balance-context"></p>
+<div class="balance-grid">
+<div>
+<div class="balance-compare">
+<label for="balance-against" data-zh="五指触觉对比">Compare touch with</label>
+<select id="balance-against"></select>
+</div>
+<div id="balance-pair" aria-live="polite" aria-atomic="true"></div>
+</div>
+<div>
+<table id="balance-table" aria-label="Placement and finger load" data-label="放稳成绩与五指载荷"></table>
+<p id="balance-scope"></p>
+</div>
+</div>
+<button type="button" id="balance-retest" aria-controls="balance-details" hidden></button>
+<div class="balance-foot">
+<details id="balance-details">
+<summary data-zh="查看各轮成绩和失败阶段">See each run and where attempts failed</summary>
+<div class="balance-scroll" role="region" aria-label="Run results and failure counts" data-label="各轮放稳成绩与失败次数" tabindex="0">
+<table id="balance-runs"></table>
+</div>
+<p id="balance-rules"></p>
+<div id="balance-follow" hidden>
+<h4 id="balance-follow-title"></h4>
+<p id="balance-follow-scope"></p>
+<table id="balance-follow-table" aria-labelledby="balance-follow-title" aria-describedby="balance-follow-note"></table>
+<p id="balance-follow-note"></p>
+</div>
+</details>
+<a id="balance-download" href="balance.csv" download data-zh="本组成绩 ↓">Results CSV ↓</a>
+</div>
+<details id="balance-holds" hidden>
+<summary><strong data-zh="50 秒抓持曲线">50-second hold traces</strong><span data-zh="第 1 轮 · 布局 1">Run 1 · Layout 1</span></summary>
+<div class="hold-head">
+<div><label for="hold-object" data-zh="物体">Object</label><select id="hold-object"></select></div>
+<div id="hold-legend"></div>
+</div>
+<div id="hold-charts"></div>
+<div class="hold-nav">
+<output id="hold-now" for="hold-range"></output>
+<input id="hold-range" type="range" min="0" max="99" step="1" value="0" aria-label="Inspect a half-second interval" data-label="查看半秒区间">
+<div id="hold-pushes"></div>
+</div>
+<p id="hold-note"></p>
+</details>
+</div>
+<details id="balance-local" hidden>
+<summary><strong id="balance-local-title" data-zh="独立测试 · 5 件难抓物体">Separate test · Five difficult objects</strong><span data-zh="1 秒初筛与 50 秒复测">1 s screen and 50 s retest</span></summary>
+<p class="balance-local-intro" data-zh="每件物体初筛 64 次，须稳定保持 1 秒并通过安全检查。50 秒复测中，每种抓法各测 15 次，标出放稳次数。三种抓法从左到右均对应相同的布局 1、2、3。">Each object had 64 short trials. A pass required a one-second hold and a safety check. For the 50-second retest, each grip shows placements out of 15 attempts. The same three layouts appear from left to right for each object.</p>
+<div id="balance-local-scores"></div>
+<p class="balance-local-note" data-zh="✓ 表示放稳，× 标出失败阶段。未通过安全检查时优先显示 !。这组测试单独计分，不受上方推力选项影响。">✓ marks a stable placement and × shows the stage that failed. A safety failure (!) takes priority. The push selector above applies only to the earlier comparison.</p>
+<section id="balance-flat" aria-labelledby="flat-title" hidden>
+<h4 id="flat-title" data-zh="独立复测 · 4 件物体，6 个新布局">Four objects in six new layouts</h4>
+<p class="balance-local-intro" data-zh="每件物体另做 32 次初筛。选择抓法，查看同一批新布局的放稳成绩。每组 24 次单独计分，不与上方 3 个布局的成绩合并。">Each object had 32 additional screening attempts. Choose a grip to inspect the same six new layouts. The 24 transfers per grip are scored separately from the earlier three layouts.</p>
+<div id="flat-switch" role="group" aria-label="Select a grip to compare layouts" data-label="选择抓法，比较各布局"></div>
+<div id="flat-results" aria-live="polite"></div>
+<p id="flat-fallback" class="balance-local-note" hidden data-zh="标有“沿用”的物体没有合格的新抓法，继续使用上次抓法。">Items marked “Reused” kept their previous grip because no new grip qualified.</p>
+<p class="balance-local-note" data-zh="喷雾瓶在起抓前已移位，首次 64 次测试的水平偏移中位数为 37.3 毫米。本次复测排除喷雾瓶，原失败记录保留在上表。">The spray bottle shifted before the hand approached. Its median horizontal displacement was 37.3 mm across the first 64 attempts. This retest excludes it. The original failures remain in the table above.</p>
+</section>
+</details>
+</section>
 <section id="arc" aria-labelledby="arc-title" hidden>
 <div class="arc-top">
 <h3 id="arc-title" data-zh="从抓起到放稳">From first lift to stable placement</h3>

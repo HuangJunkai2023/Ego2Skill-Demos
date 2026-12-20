@@ -264,7 +264,7 @@ function localize(){
  measure();
 }
 $('language').onclick=()=>{
- const anchor=Array.from(document.querySelectorAll('.block, #bench details:not([hidden]), #chain, #highlights, #placements, #arc:not([hidden]), #arc-details, #stress, #stress-motion, .match')).filter(n=>n.getBoundingClientRect().top<=innerHeight*.35).at(-1);
+ const anchor=Array.from(document.querySelectorAll('.block, #bench details:not([hidden]), #chain, #highlights, #placements, #balance:not([hidden]), #balance-main:not([hidden]) #balance-details, #balance-holds:not([hidden]), #balance-local:not([hidden]), #arc:not([hidden]), #arc-details, #stress, #stress-motion, .match')).filter(n=>n.getBoundingClientRect().top<=innerHeight*.35).at(-1);
  const y=anchor?.getBoundingClientRect().top;
  const index=Array.from($('bench').children).indexOf(anchor);
  zh=!zh;

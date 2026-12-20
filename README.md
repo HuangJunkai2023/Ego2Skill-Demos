@@ -8,13 +8,23 @@ Explore seven simulated tasks and cases, including a missed grasp, a recovery du
 
 ## From first lift to stable placement
 
-[Explore the latest comparisons](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#arc) · [Download trial results](arc-en.csv)
+[Explore earlier comparisons](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#arc) · [Download trial results](arc-en.csv)
 
 - **One-second grip tests** use a single layout per object. The count covers all passing grips in the selected set. The larger set includes the first 48.
 - **Fifty-second retests** compare starting grips on six difficult objects. These trials also appear in the feedback comparison. Each trial appears once in the download.
 - **Five-finger feedback** compares six grips across 20 objects and three layouts each. Select a stage to see which items passed under varying weight, friction and pushes.
 - **Firmer starts** on three fresh layouts per object yielded 32/60 stable placements. Adjusted starting poses raised that to 35/60. The extra three came from the bowl.
 - [**Single-object requests**](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&view=tasks#arc) show each instruction and the outcome in simulation. First attempts completed 4/6 requests. Two retries brought the total to 5/6. Open a request to see the reconstructed views.
+
+## Holding the same object with different grips
+
+[Inspect placements and finger loads](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#balance) · [中文交互图表](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#balance) · [Results CSV](balance.csv)
+
+Across 14 scaled objects with pushes, the fixed grip placed 57/84, five-finger touch placed 42/84 and blocking touch placed 47/84. The two highest fixed settings matched on every outcome. Average load for the lower of those two settings fell from 36.35 N to 33.25 N in the 45 attempts that all seven grips held for the full 50 seconds. The charts show the first layout of the first run, including misses.
+
+In a separate retest on two new layouts, limiting grip relaxation brought stable placements with touch from 47/84 to 63/84. The fixed grip and load adjustment each also placed 63/84. All three kept every successfully lifted object up for 50 seconds in this test.
+
+Five difficult objects were tested separately. Adjusted grips placed 3/15 compared with 0/15 for the earlier grips. In six new layouts on four flat objects, adjusting the fingers and wrist raised lifts from 4/24 to 14/24. Stable placements rose from 3/24 to 5/24. Nine lifts ended in an unstable hold. The download includes individual attempts and summary rows for separate comparisons.
 
 ## 50-second transfers under external pushes
 
