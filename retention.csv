@@ -1,4 +1,1156 @@
 Simulation,Condition,Push scheduled,Object,Layout,Extra offset (mm),Outcome
+Combined test,Original,Yes,Banana,1,0,Placed
+Combined test,Original,Yes,Banana,2,0,Hold failed
+Combined test,Original,Yes,Banana,3,0,Hold failed
+Combined test,Original,Yes,Banana,4,0,Placed
+Combined test,Original,Yes,Banana,5,10,Lift failed
+Combined test,Original,Yes,Banana,6,10,Lift failed
+Combined test,Original,Yes,Banana,7,10,Lift failed
+Combined test,Original,Yes,Banana,8,10,Placed
+Combined test,Original,Yes,Sponge,1,0,Placed
+Combined test,Original,Yes,Sponge,2,0,Lift failed
+Combined test,Original,Yes,Sponge,3,0,Placed
+Combined test,Original,Yes,Sponge,4,0,Placed
+Combined test,Original,Yes,Sponge,5,10,Hold failed
+Combined test,Original,Yes,Sponge,6,10,Lift failed
+Combined test,Original,Yes,Sponge,7,10,Lift failed
+Combined test,Original,Yes,Sponge,8,10,Placed
+Combined test,Original,Yes,Power drill,1,0,Hold failed
+Combined test,Original,Yes,Power drill,2,0,Hold failed
+Combined test,Original,Yes,Power drill,3,0,Lift failed
+Combined test,Original,Yes,Power drill,4,0,Placed
+Combined test,Original,Yes,Power drill,5,10,Hold failed
+Combined test,Original,Yes,Power drill,6,10,Placed
+Combined test,Original,Yes,Power drill,7,10,Hold failed
+Combined test,Original,Yes,Power drill,8,10,Lift failed
+Combined test,Original,Yes,Clamp,1,0,Placed
+Combined test,Original,Yes,Clamp,2,0,Placed
+Combined test,Original,Yes,Clamp,3,0,Hold failed
+Combined test,Original,Yes,Clamp,4,0,Lift failed
+Combined test,Original,Yes,Clamp,5,10,Lift failed
+Combined test,Original,Yes,Clamp,6,10,Lift failed
+Combined test,Original,Yes,Clamp,7,10,Lift failed
+Combined test,Original,Yes,Clamp,8,10,Placed
+Combined test,Original,No,Banana,1,0,Placed
+Combined test,Original,No,Banana,2,0,Transfer failed
+Combined test,Original,No,Banana,3,0,Transfer failed
+Combined test,Original,No,Banana,4,0,Placed
+Combined test,Original,No,Banana,5,10,Lift failed
+Combined test,Original,No,Banana,6,10,Lift failed
+Combined test,Original,No,Banana,7,10,Lift failed
+Combined test,Original,No,Banana,8,10,Placed
+Combined test,Original,No,Sponge,1,0,Placed
+Combined test,Original,No,Sponge,2,0,Lift failed
+Combined test,Original,No,Sponge,3,0,Placed
+Combined test,Original,No,Sponge,4,0,Placed
+Combined test,Original,No,Sponge,5,10,Transfer failed
+Combined test,Original,No,Sponge,6,10,Lift failed
+Combined test,Original,No,Sponge,7,10,Lift failed
+Combined test,Original,No,Sponge,8,10,Lift failed
+Combined test,Original,No,Power drill,1,0,Placement failed
+Combined test,Original,No,Power drill,2,0,Placed
+Combined test,Original,No,Power drill,3,0,Lift failed
+Combined test,Original,No,Power drill,4,0,Placed
+Combined test,Original,No,Power drill,5,10,Placed
+Combined test,Original,No,Power drill,6,10,Placed
+Combined test,Original,No,Power drill,7,10,Placed
+Combined test,Original,No,Power drill,8,10,Lift failed
+Combined test,Original,No,Clamp,1,0,Placed
+Combined test,Original,No,Clamp,2,0,Placed
+Combined test,Original,No,Clamp,3,0,Transfer failed
+Combined test,Original,No,Clamp,4,0,Lift failed
+Combined test,Original,No,Clamp,5,10,Lift failed
+Combined test,Original,No,Clamp,6,10,Lift failed
+Combined test,Original,No,Clamp,7,10,Lift failed
+Combined test,Original,No,Clamp,8,10,Placed
+Combined test,Update position only,Yes,Banana,1,0,Placement failed
+Combined test,Update position only,Yes,Banana,2,0,Lift failed
+Combined test,Update position only,Yes,Banana,3,0,Lift failed
+Combined test,Update position only,Yes,Banana,4,0,Placed
+Combined test,Update position only,Yes,Banana,5,10,Placed
+Combined test,Update position only,Yes,Banana,6,10,Lift failed
+Combined test,Update position only,Yes,Banana,7,10,Hold failed
+Combined test,Update position only,Yes,Banana,8,10,Placed
+Combined test,Update position only,Yes,Sponge,1,0,Placed
+Combined test,Update position only,Yes,Sponge,2,0,Lift failed
+Combined test,Update position only,Yes,Sponge,3,0,Placed
+Combined test,Update position only,Yes,Sponge,4,0,Transfer failed
+Combined test,Update position only,Yes,Sponge,5,10,Placed
+Combined test,Update position only,Yes,Sponge,6,10,Lift failed
+Combined test,Update position only,Yes,Sponge,7,10,Lift failed
+Combined test,Update position only,Yes,Sponge,8,10,Placed
+Combined test,Update position only,Yes,Power drill,1,0,Hold failed
+Combined test,Update position only,Yes,Power drill,2,0,Hold failed
+Combined test,Update position only,Yes,Power drill,3,0,Hold failed
+Combined test,Update position only,Yes,Power drill,4,0,Placed
+Combined test,Update position only,Yes,Power drill,5,10,Hold failed
+Combined test,Update position only,Yes,Power drill,6,10,Placed
+Combined test,Update position only,Yes,Power drill,7,10,Placed
+Combined test,Update position only,Yes,Power drill,8,10,Hold failed
+Combined test,Update position only,Yes,Clamp,1,0,Placed
+Combined test,Update position only,Yes,Clamp,2,0,Placed
+Combined test,Update position only,Yes,Clamp,3,0,Hold failed
+Combined test,Update position only,Yes,Clamp,4,0,Hold failed
+Combined test,Update position only,Yes,Clamp,5,10,Lift failed
+Combined test,Update position only,Yes,Clamp,6,10,Hold failed
+Combined test,Update position only,Yes,Clamp,7,10,Placed
+Combined test,Update position only,Yes,Clamp,8,10,Hold failed
+Combined test,Update position only,No,Banana,1,0,Placed
+Combined test,Update position only,No,Banana,2,0,Lift failed
+Combined test,Update position only,No,Banana,3,0,Lift failed
+Combined test,Update position only,No,Banana,4,0,Placed
+Combined test,Update position only,No,Banana,5,10,Placed
+Combined test,Update position only,No,Banana,6,10,Lift failed
+Combined test,Update position only,No,Banana,7,10,Hold failed
+Combined test,Update position only,No,Banana,8,10,Placed
+Combined test,Update position only,No,Sponge,1,0,Placed
+Combined test,Update position only,No,Sponge,2,0,Lift failed
+Combined test,Update position only,No,Sponge,3,0,Placed
+Combined test,Update position only,No,Sponge,4,0,Placed
+Combined test,Update position only,No,Sponge,5,10,Placed
+Combined test,Update position only,No,Sponge,6,10,Lift failed
+Combined test,Update position only,No,Sponge,7,10,Lift failed
+Combined test,Update position only,No,Sponge,8,10,Placed
+Combined test,Update position only,No,Power drill,1,0,Hold failed
+Combined test,Update position only,No,Power drill,2,0,Placed
+Combined test,Update position only,No,Power drill,3,0,Hold failed
+Combined test,Update position only,No,Power drill,4,0,Placed
+Combined test,Update position only,No,Power drill,5,10,Placement failed
+Combined test,Update position only,No,Power drill,6,10,Placed
+Combined test,Update position only,No,Power drill,7,10,Placed
+Combined test,Update position only,No,Power drill,8,10,Transfer failed
+Combined test,Update position only,No,Clamp,1,0,Placed
+Combined test,Update position only,No,Clamp,2,0,Placed
+Combined test,Update position only,No,Clamp,3,0,Transfer failed
+Combined test,Update position only,No,Clamp,4,0,Placed
+Combined test,Update position only,No,Clamp,5,10,Hold failed
+Combined test,Update position only,No,Clamp,6,10,Placed
+Combined test,Update position only,No,Clamp,7,10,Placed
+Combined test,Update position only,No,Clamp,8,10,Placed
+Combined test,Reselect grip only,Yes,Banana,1,0,Placed
+Combined test,Reselect grip only,Yes,Banana,2,0,Placed
+Combined test,Reselect grip only,Yes,Banana,3,0,Placed
+Combined test,Reselect grip only,Yes,Banana,4,0,Placed
+Combined test,Reselect grip only,Yes,Banana,5,10,Placed
+Combined test,Reselect grip only,Yes,Banana,6,10,Placed
+Combined test,Reselect grip only,Yes,Banana,7,10,Placed
+Combined test,Reselect grip only,Yes,Banana,8,10,Placed
+Combined test,Reselect grip only,Yes,Sponge,1,0,Placed
+Combined test,Reselect grip only,Yes,Sponge,2,0,Placed
+Combined test,Reselect grip only,Yes,Sponge,3,0,Placed
+Combined test,Reselect grip only,Yes,Sponge,4,0,Placed
+Combined test,Reselect grip only,Yes,Sponge,5,10,Lift failed
+Combined test,Reselect grip only,Yes,Sponge,6,10,Lift failed
+Combined test,Reselect grip only,Yes,Sponge,7,10,Transfer failed
+Combined test,Reselect grip only,Yes,Sponge,8,10,Placed
+Combined test,Reselect grip only,Yes,Power drill,1,0,Placed
+Combined test,Reselect grip only,Yes,Power drill,2,0,Placed
+Combined test,Reselect grip only,Yes,Power drill,3,0,Placed
+Combined test,Reselect grip only,Yes,Power drill,4,0,Placed
+Combined test,Reselect grip only,Yes,Power drill,5,10,Placed
+Combined test,Reselect grip only,Yes,Power drill,6,10,Placed
+Combined test,Reselect grip only,Yes,Power drill,7,10,Placed
+Combined test,Reselect grip only,Yes,Power drill,8,10,Hold failed
+Combined test,Reselect grip only,Yes,Clamp,1,0,Placed
+Combined test,Reselect grip only,Yes,Clamp,2,0,Placed
+Combined test,Reselect grip only,Yes,Clamp,3,0,Lift failed
+Combined test,Reselect grip only,Yes,Clamp,4,0,Placed
+Combined test,Reselect grip only,Yes,Clamp,5,10,Lift failed
+Combined test,Reselect grip only,Yes,Clamp,6,10,Lift failed
+Combined test,Reselect grip only,Yes,Clamp,7,10,Hold failed
+Combined test,Reselect grip only,Yes,Clamp,8,10,Placed
+Combined test,Reselect grip only,No,Banana,1,0,Placed
+Combined test,Reselect grip only,No,Banana,2,0,Placed
+Combined test,Reselect grip only,No,Banana,3,0,Placed
+Combined test,Reselect grip only,No,Banana,4,0,Placed
+Combined test,Reselect grip only,No,Banana,5,10,Placed
+Combined test,Reselect grip only,No,Banana,6,10,Placed
+Combined test,Reselect grip only,No,Banana,7,10,Placed
+Combined test,Reselect grip only,No,Banana,8,10,Placed
+Combined test,Reselect grip only,No,Sponge,1,0,Hold failed
+Combined test,Reselect grip only,No,Sponge,2,0,Placed
+Combined test,Reselect grip only,No,Sponge,3,0,Placed
+Combined test,Reselect grip only,No,Sponge,4,0,Placed
+Combined test,Reselect grip only,No,Sponge,5,10,Lift failed
+Combined test,Reselect grip only,No,Sponge,6,10,Lift failed
+Combined test,Reselect grip only,No,Sponge,7,10,Placed
+Combined test,Reselect grip only,No,Sponge,8,10,Placed
+Combined test,Reselect grip only,No,Power drill,1,0,Placed
+Combined test,Reselect grip only,No,Power drill,2,0,Placed
+Combined test,Reselect grip only,No,Power drill,3,0,Placed
+Combined test,Reselect grip only,No,Power drill,4,0,Placed
+Combined test,Reselect grip only,No,Power drill,5,10,Placed
+Combined test,Reselect grip only,No,Power drill,6,10,Placed
+Combined test,Reselect grip only,No,Power drill,7,10,Placed
+Combined test,Reselect grip only,No,Power drill,8,10,Transfer failed
+Combined test,Reselect grip only,No,Clamp,1,0,Placed
+Combined test,Reselect grip only,No,Clamp,2,0,Placed
+Combined test,Reselect grip only,No,Clamp,3,0,Lift failed
+Combined test,Reselect grip only,No,Clamp,4,0,Placed
+Combined test,Reselect grip only,No,Clamp,5,10,Lift failed
+Combined test,Reselect grip only,No,Clamp,6,10,Lift failed
+Combined test,Reselect grip only,No,Clamp,7,10,Placed
+Combined test,Reselect grip only,No,Clamp,8,10,Placed
+Combined test,Combined,Yes,Banana,1,0,Placed
+Combined test,Combined,Yes,Banana,2,0,Placed
+Combined test,Combined,Yes,Banana,3,0,Hold failed
+Combined test,Combined,Yes,Banana,4,0,Placed
+Combined test,Combined,Yes,Banana,5,10,Placed
+Combined test,Combined,Yes,Banana,6,10,Placed
+Combined test,Combined,Yes,Banana,7,10,Placed
+Combined test,Combined,Yes,Banana,8,10,Placed
+Combined test,Combined,Yes,Sponge,1,0,Hold failed
+Combined test,Combined,Yes,Sponge,2,0,Placed
+Combined test,Combined,Yes,Sponge,3,0,Placed
+Combined test,Combined,Yes,Sponge,4,0,Placed
+Combined test,Combined,Yes,Sponge,5,10,Placed
+Combined test,Combined,Yes,Sponge,6,10,Hold failed
+Combined test,Combined,Yes,Sponge,7,10,Hold failed
+Combined test,Combined,Yes,Sponge,8,10,Placed
+Combined test,Combined,Yes,Power drill,1,0,Placed
+Combined test,Combined,Yes,Power drill,2,0,Placed
+Combined test,Combined,Yes,Power drill,3,0,Hold failed
+Combined test,Combined,Yes,Power drill,4,0,Placed
+Combined test,Combined,Yes,Power drill,5,10,Placed
+Combined test,Combined,Yes,Power drill,6,10,Placed
+Combined test,Combined,Yes,Power drill,7,10,Placed
+Combined test,Combined,Yes,Power drill,8,10,Placed
+Combined test,Combined,Yes,Clamp,1,0,Placed
+Combined test,Combined,Yes,Clamp,2,0,Placed
+Combined test,Combined,Yes,Clamp,3,0,Lift failed
+Combined test,Combined,Yes,Clamp,4,0,Placed
+Combined test,Combined,Yes,Clamp,5,10,Lift failed
+Combined test,Combined,Yes,Clamp,6,10,Placed
+Combined test,Combined,Yes,Clamp,7,10,Placed
+Combined test,Combined,Yes,Clamp,8,10,Hold failed
+Combined test,Combined,No,Banana,1,0,Placed
+Combined test,Combined,No,Banana,2,0,Placed
+Combined test,Combined,No,Banana,3,0,Placed
+Combined test,Combined,No,Banana,4,0,Placed
+Combined test,Combined,No,Banana,5,10,Placed
+Combined test,Combined,No,Banana,6,10,Placed
+Combined test,Combined,No,Banana,7,10,Placed
+Combined test,Combined,No,Banana,8,10,Placed
+Combined test,Combined,No,Sponge,1,0,Placed
+Combined test,Combined,No,Sponge,2,0,Placed
+Combined test,Combined,No,Sponge,3,0,Placed
+Combined test,Combined,No,Sponge,4,0,Placed
+Combined test,Combined,No,Sponge,5,10,Placed
+Combined test,Combined,No,Sponge,6,10,Placed
+Combined test,Combined,No,Sponge,7,10,Placed
+Combined test,Combined,No,Sponge,8,10,Placed
+Combined test,Combined,No,Power drill,1,0,Placed
+Combined test,Combined,No,Power drill,2,0,Placed
+Combined test,Combined,No,Power drill,3,0,Placed
+Combined test,Combined,No,Power drill,4,0,Placed
+Combined test,Combined,No,Power drill,5,10,Placed
+Combined test,Combined,No,Power drill,6,10,Placed
+Combined test,Combined,No,Power drill,7,10,Placed
+Combined test,Combined,No,Power drill,8,10,Placed
+Combined test,Combined,No,Clamp,1,0,Placed
+Combined test,Combined,No,Clamp,2,0,Placed
+Combined test,Combined,No,Clamp,3,0,Lift failed
+Combined test,Combined,No,Clamp,4,0,Placed
+Combined test,Combined,No,Clamp,5,10,Lift failed
+Combined test,Combined,No,Clamp,6,10,Placed
+Combined test,Combined,No,Clamp,7,10,Placed
+Combined test,Combined,No,Clamp,8,10,Placed
+Combined test,Combined repeat,Yes,Banana,1,0,Placed
+Combined test,Combined repeat,Yes,Banana,2,0,Placed
+Combined test,Combined repeat,Yes,Banana,3,0,Hold failed
+Combined test,Combined repeat,Yes,Banana,4,0,Placed
+Combined test,Combined repeat,Yes,Banana,5,10,Placed
+Combined test,Combined repeat,Yes,Banana,6,10,Placed
+Combined test,Combined repeat,Yes,Banana,7,10,Placed
+Combined test,Combined repeat,Yes,Banana,8,10,Placed
+Combined test,Combined repeat,Yes,Sponge,1,0,Hold failed
+Combined test,Combined repeat,Yes,Sponge,2,0,Placed
+Combined test,Combined repeat,Yes,Sponge,3,0,Placed
+Combined test,Combined repeat,Yes,Sponge,4,0,Placed
+Combined test,Combined repeat,Yes,Sponge,5,10,Placed
+Combined test,Combined repeat,Yes,Sponge,6,10,Transfer failed
+Combined test,Combined repeat,Yes,Sponge,7,10,Hold failed
+Combined test,Combined repeat,Yes,Sponge,8,10,Placed
+Combined test,Combined repeat,Yes,Power drill,1,0,Placed
+Combined test,Combined repeat,Yes,Power drill,2,0,Placed
+Combined test,Combined repeat,Yes,Power drill,3,0,Hold failed
+Combined test,Combined repeat,Yes,Power drill,4,0,Placed
+Combined test,Combined repeat,Yes,Power drill,5,10,Placed
+Combined test,Combined repeat,Yes,Power drill,6,10,Placed
+Combined test,Combined repeat,Yes,Power drill,7,10,Placed
+Combined test,Combined repeat,Yes,Power drill,8,10,Placed
+Combined test,Combined repeat,Yes,Clamp,1,0,Placed
+Combined test,Combined repeat,Yes,Clamp,2,0,Placed
+Combined test,Combined repeat,Yes,Clamp,3,0,Lift failed
+Combined test,Combined repeat,Yes,Clamp,4,0,Placed
+Combined test,Combined repeat,Yes,Clamp,5,10,Lift failed
+Combined test,Combined repeat,Yes,Clamp,6,10,Placed
+Combined test,Combined repeat,Yes,Clamp,7,10,Placed
+Combined test,Combined repeat,Yes,Clamp,8,10,Hold failed
+Combined test,Combined repeat,No,Banana,1,0,Placed
+Combined test,Combined repeat,No,Banana,2,0,Placed
+Combined test,Combined repeat,No,Banana,3,0,Placed
+Combined test,Combined repeat,No,Banana,4,0,Placed
+Combined test,Combined repeat,No,Banana,5,10,Placed
+Combined test,Combined repeat,No,Banana,6,10,Placed
+Combined test,Combined repeat,No,Banana,7,10,Placed
+Combined test,Combined repeat,No,Banana,8,10,Placed
+Combined test,Combined repeat,No,Sponge,1,0,Placed
+Combined test,Combined repeat,No,Sponge,2,0,Placed
+Combined test,Combined repeat,No,Sponge,3,0,Placed
+Combined test,Combined repeat,No,Sponge,4,0,Placed
+Combined test,Combined repeat,No,Sponge,5,10,Placed
+Combined test,Combined repeat,No,Sponge,6,10,Placed
+Combined test,Combined repeat,No,Sponge,7,10,Placed
+Combined test,Combined repeat,No,Sponge,8,10,Placed
+Combined test,Combined repeat,No,Power drill,1,0,Placed
+Combined test,Combined repeat,No,Power drill,2,0,Placed
+Combined test,Combined repeat,No,Power drill,3,0,Placed
+Combined test,Combined repeat,No,Power drill,4,0,Placed
+Combined test,Combined repeat,No,Power drill,5,10,Placed
+Combined test,Combined repeat,No,Power drill,6,10,Placed
+Combined test,Combined repeat,No,Power drill,7,10,Placed
+Combined test,Combined repeat,No,Power drill,8,10,Placed
+Combined test,Combined repeat,No,Clamp,1,0,Placed
+Combined test,Combined repeat,No,Clamp,2,0,Placed
+Combined test,Combined repeat,No,Clamp,3,0,Lift failed
+Combined test,Combined repeat,No,Clamp,4,0,Placed
+Combined test,Combined repeat,No,Clamp,5,10,Lift failed
+Combined test,Combined repeat,No,Clamp,6,10,Placed
+Combined test,Combined repeat,No,Clamp,7,10,Placed
+Combined test,Combined repeat,No,Clamp,8,10,Placed
+Combined test,Delayed tightening,Yes,Banana,1,0,Placed
+Combined test,Delayed tightening,Yes,Banana,2,0,Placed
+Combined test,Delayed tightening,Yes,Banana,3,0,Hold failed
+Combined test,Delayed tightening,Yes,Banana,4,0,Placed
+Combined test,Delayed tightening,Yes,Banana,5,10,Placed
+Combined test,Delayed tightening,Yes,Banana,6,10,Placed
+Combined test,Delayed tightening,Yes,Banana,7,10,Placed
+Combined test,Delayed tightening,Yes,Banana,8,10,Placed
+Combined test,Delayed tightening,Yes,Sponge,1,0,Hold failed
+Combined test,Delayed tightening,Yes,Sponge,2,0,Placed
+Combined test,Delayed tightening,Yes,Sponge,3,0,Placed
+Combined test,Delayed tightening,Yes,Sponge,4,0,Placed
+Combined test,Delayed tightening,Yes,Sponge,5,10,Placed
+Combined test,Delayed tightening,Yes,Sponge,6,10,Lift failed
+Combined test,Delayed tightening,Yes,Sponge,7,10,Placed
+Combined test,Delayed tightening,Yes,Sponge,8,10,Placed
+Combined test,Delayed tightening,Yes,Power drill,1,0,Placed
+Combined test,Delayed tightening,Yes,Power drill,2,0,Placed
+Combined test,Delayed tightening,Yes,Power drill,3,0,Hold failed
+Combined test,Delayed tightening,Yes,Power drill,4,0,Placed
+Combined test,Delayed tightening,Yes,Power drill,5,10,Placed
+Combined test,Delayed tightening,Yes,Power drill,6,10,Placed
+Combined test,Delayed tightening,Yes,Power drill,7,10,Placed
+Combined test,Delayed tightening,Yes,Power drill,8,10,Placed
+Combined test,Delayed tightening,Yes,Clamp,1,0,Placed
+Combined test,Delayed tightening,Yes,Clamp,2,0,Placed
+Combined test,Delayed tightening,Yes,Clamp,3,0,Lift failed
+Combined test,Delayed tightening,Yes,Clamp,4,0,Placed
+Combined test,Delayed tightening,Yes,Clamp,5,10,Lift failed
+Combined test,Delayed tightening,Yes,Clamp,6,10,Placed
+Combined test,Delayed tightening,Yes,Clamp,7,10,Placed
+Combined test,Delayed tightening,Yes,Clamp,8,10,Hold failed
+Combined test,Delayed tightening,No,Banana,1,0,Placed
+Combined test,Delayed tightening,No,Banana,2,0,Placed
+Combined test,Delayed tightening,No,Banana,3,0,Placed
+Combined test,Delayed tightening,No,Banana,4,0,Placed
+Combined test,Delayed tightening,No,Banana,5,10,Placed
+Combined test,Delayed tightening,No,Banana,6,10,Placed
+Combined test,Delayed tightening,No,Banana,7,10,Placed
+Combined test,Delayed tightening,No,Banana,8,10,Placed
+Combined test,Delayed tightening,No,Sponge,1,0,Placement failed
+Combined test,Delayed tightening,No,Sponge,2,0,Placed
+Combined test,Delayed tightening,No,Sponge,3,0,Placed
+Combined test,Delayed tightening,No,Sponge,4,0,Placed
+Combined test,Delayed tightening,No,Sponge,5,10,Placed
+Combined test,Delayed tightening,No,Sponge,6,10,Transfer failed
+Combined test,Delayed tightening,No,Sponge,7,10,Placed
+Combined test,Delayed tightening,No,Sponge,8,10,Placed
+Combined test,Delayed tightening,No,Power drill,1,0,Placed
+Combined test,Delayed tightening,No,Power drill,2,0,Placed
+Combined test,Delayed tightening,No,Power drill,3,0,Placed
+Combined test,Delayed tightening,No,Power drill,4,0,Placed
+Combined test,Delayed tightening,No,Power drill,5,10,Placed
+Combined test,Delayed tightening,No,Power drill,6,10,Placed
+Combined test,Delayed tightening,No,Power drill,7,10,Placed
+Combined test,Delayed tightening,No,Power drill,8,10,Placed
+Combined test,Delayed tightening,No,Clamp,1,0,Placed
+Combined test,Delayed tightening,No,Clamp,2,0,Placed
+Combined test,Delayed tightening,No,Clamp,3,0,Lift failed
+Combined test,Delayed tightening,No,Clamp,4,0,Placed
+Combined test,Delayed tightening,No,Clamp,5,10,Lift failed
+Combined test,Delayed tightening,No,Clamp,6,10,Placed
+Combined test,Delayed tightening,No,Clamp,7,10,Placed
+Combined test,Delayed tightening,No,Clamp,8,10,Placed
+Combined test,Load response,Yes,Banana,1,0,Placed
+Combined test,Load response,Yes,Banana,2,0,Placed
+Combined test,Load response,Yes,Banana,3,0,Placed
+Combined test,Load response,Yes,Banana,4,0,Placed
+Combined test,Load response,Yes,Banana,5,10,Placed
+Combined test,Load response,Yes,Banana,6,10,Placed
+Combined test,Load response,Yes,Banana,7,10,Placed
+Combined test,Load response,Yes,Banana,8,10,Placed
+Combined test,Load response,Yes,Sponge,1,0,Hold failed
+Combined test,Load response,Yes,Sponge,2,0,Placed
+Combined test,Load response,Yes,Sponge,3,0,Placed
+Combined test,Load response,Yes,Sponge,4,0,Placed
+Combined test,Load response,Yes,Sponge,5,10,Placed
+Combined test,Load response,Yes,Sponge,6,10,Hold failed
+Combined test,Load response,Yes,Sponge,7,10,Hold failed
+Combined test,Load response,Yes,Sponge,8,10,Placed
+Combined test,Load response,Yes,Power drill,1,0,Placed
+Combined test,Load response,Yes,Power drill,2,0,Placed
+Combined test,Load response,Yes,Power drill,3,0,Hold failed
+Combined test,Load response,Yes,Power drill,4,0,Placed
+Combined test,Load response,Yes,Power drill,5,10,Placed
+Combined test,Load response,Yes,Power drill,6,10,Placed
+Combined test,Load response,Yes,Power drill,7,10,Placed
+Combined test,Load response,Yes,Power drill,8,10,Placed
+Combined test,Load response,Yes,Clamp,1,0,Placed
+Combined test,Load response,Yes,Clamp,2,0,Placed
+Combined test,Load response,Yes,Clamp,3,0,Lift failed
+Combined test,Load response,Yes,Clamp,4,0,Placed
+Combined test,Load response,Yes,Clamp,5,10,Lift failed
+Combined test,Load response,Yes,Clamp,6,10,Placed
+Combined test,Load response,Yes,Clamp,7,10,Placed
+Combined test,Load response,Yes,Clamp,8,10,Hold failed
+Combined test,Load response,No,Banana,1,0,Placed
+Combined test,Load response,No,Banana,2,0,Placed
+Combined test,Load response,No,Banana,3,0,Placed
+Combined test,Load response,No,Banana,4,0,Placed
+Combined test,Load response,No,Banana,5,10,Placed
+Combined test,Load response,No,Banana,6,10,Placed
+Combined test,Load response,No,Banana,7,10,Placed
+Combined test,Load response,No,Banana,8,10,Placed
+Combined test,Load response,No,Sponge,1,0,Placed
+Combined test,Load response,No,Sponge,2,0,Placed
+Combined test,Load response,No,Sponge,3,0,Placed
+Combined test,Load response,No,Sponge,4,0,Placed
+Combined test,Load response,No,Sponge,5,10,Placed
+Combined test,Load response,No,Sponge,6,10,Lift failed
+Combined test,Load response,No,Sponge,7,10,Placed
+Combined test,Load response,No,Sponge,8,10,Placed
+Combined test,Load response,No,Power drill,1,0,Placed
+Combined test,Load response,No,Power drill,2,0,Placed
+Combined test,Load response,No,Power drill,3,0,Placed
+Combined test,Load response,No,Power drill,4,0,Placed
+Combined test,Load response,No,Power drill,5,10,Placed
+Combined test,Load response,No,Power drill,6,10,Placed
+Combined test,Load response,No,Power drill,7,10,Placed
+Combined test,Load response,No,Power drill,8,10,Placed
+Combined test,Load response,No,Clamp,1,0,Placed
+Combined test,Load response,No,Clamp,2,0,Placed
+Combined test,Load response,No,Clamp,3,0,Lift failed
+Combined test,Load response,No,Clamp,4,0,Placed
+Combined test,Load response,No,Clamp,5,10,Lift failed
+Combined test,Load response,No,Clamp,6,10,Placed
+Combined test,Load response,No,Clamp,7,10,Placed
+Combined test,Load response,No,Clamp,8,10,Placed
+Combined test,Gentle start,Yes,Banana,1,0,Placed
+Combined test,Gentle start,Yes,Banana,2,0,Placed
+Combined test,Gentle start,Yes,Banana,3,0,Transfer failed
+Combined test,Gentle start,Yes,Banana,4,0,Placed
+Combined test,Gentle start,Yes,Banana,5,10,Placed
+Combined test,Gentle start,Yes,Banana,6,10,Placed
+Combined test,Gentle start,Yes,Banana,7,10,Placed
+Combined test,Gentle start,Yes,Banana,8,10,Placed
+Combined test,Gentle start,Yes,Sponge,1,0,Placed
+Combined test,Gentle start,Yes,Sponge,2,0,Lift failed
+Combined test,Gentle start,Yes,Sponge,3,0,Placed
+Combined test,Gentle start,Yes,Sponge,4,0,Placed
+Combined test,Gentle start,Yes,Sponge,5,10,Placed
+Combined test,Gentle start,Yes,Sponge,6,10,Lift failed
+Combined test,Gentle start,Yes,Sponge,7,10,Hold failed
+Combined test,Gentle start,Yes,Sponge,8,10,Placed
+Combined test,Gentle start,Yes,Power drill,1,0,Placed
+Combined test,Gentle start,Yes,Power drill,2,0,Placed
+Combined test,Gentle start,Yes,Power drill,3,0,Hold failed
+Combined test,Gentle start,Yes,Power drill,4,0,Placed
+Combined test,Gentle start,Yes,Power drill,5,10,Placed
+Combined test,Gentle start,Yes,Power drill,6,10,Placed
+Combined test,Gentle start,Yes,Power drill,7,10,Placed
+Combined test,Gentle start,Yes,Power drill,8,10,Placed
+Combined test,Gentle start,Yes,Clamp,1,0,Placed
+Combined test,Gentle start,Yes,Clamp,2,0,Placed
+Combined test,Gentle start,Yes,Clamp,3,0,Lift failed
+Combined test,Gentle start,Yes,Clamp,4,0,Placed
+Combined test,Gentle start,Yes,Clamp,5,10,Lift failed
+Combined test,Gentle start,Yes,Clamp,6,10,Placed
+Combined test,Gentle start,Yes,Clamp,7,10,Placed
+Combined test,Gentle start,Yes,Clamp,8,10,Hold failed
+Combined test,Gentle start,No,Banana,1,0,Placed
+Combined test,Gentle start,No,Banana,2,0,Placed
+Combined test,Gentle start,No,Banana,3,0,Placed
+Combined test,Gentle start,No,Banana,4,0,Placed
+Combined test,Gentle start,No,Banana,5,10,Placed
+Combined test,Gentle start,No,Banana,6,10,Placed
+Combined test,Gentle start,No,Banana,7,10,Placed
+Combined test,Gentle start,No,Banana,8,10,Placed
+Combined test,Gentle start,No,Sponge,1,0,Hold failed
+Combined test,Gentle start,No,Sponge,2,0,Lift failed
+Combined test,Gentle start,No,Sponge,3,0,Placed
+Combined test,Gentle start,No,Sponge,4,0,Placed
+Combined test,Gentle start,No,Sponge,5,10,Placed
+Combined test,Gentle start,No,Sponge,6,10,Lift failed
+Combined test,Gentle start,No,Sponge,7,10,Placed
+Combined test,Gentle start,No,Sponge,8,10,Placed
+Combined test,Gentle start,No,Power drill,1,0,Placed
+Combined test,Gentle start,No,Power drill,2,0,Placed
+Combined test,Gentle start,No,Power drill,3,0,Placed
+Combined test,Gentle start,No,Power drill,4,0,Placed
+Combined test,Gentle start,No,Power drill,5,10,Placed
+Combined test,Gentle start,No,Power drill,6,10,Placed
+Combined test,Gentle start,No,Power drill,7,10,Placed
+Combined test,Gentle start,No,Power drill,8,10,Placed
+Combined test,Gentle start,No,Clamp,1,0,Placed
+Combined test,Gentle start,No,Clamp,2,0,Placed
+Combined test,Gentle start,No,Clamp,3,0,Lift failed
+Combined test,Gentle start,No,Clamp,4,0,Placed
+Combined test,Gentle start,No,Clamp,5,10,Lift failed
+Combined test,Gentle start,No,Clamp,6,10,Placed
+Combined test,Gentle start,No,Clamp,7,10,Placed
+Combined test,Gentle start,No,Clamp,8,10,Placed
+Load retest,Combined,Yes,Banana,1,0,Placed
+Load retest,Combined,Yes,Banana,2,0,Placed
+Load retest,Combined,Yes,Banana,3,0,Placed
+Load retest,Combined,Yes,Banana,4,0,Placed
+Load retest,Combined,Yes,Banana,5,10,Placed
+Load retest,Combined,Yes,Banana,6,10,Placed
+Load retest,Combined,Yes,Banana,7,10,Placed
+Load retest,Combined,Yes,Banana,8,10,Transfer failed
+Load retest,Combined,Yes,Sponge,1,0,Placed
+Load retest,Combined,Yes,Sponge,2,0,Transfer failed
+Load retest,Combined,Yes,Sponge,3,0,Lift failed
+Load retest,Combined,Yes,Sponge,4,0,Hold failed
+Load retest,Combined,Yes,Sponge,5,10,Placed
+Load retest,Combined,Yes,Sponge,6,10,Placed
+Load retest,Combined,Yes,Sponge,7,10,Placed
+Load retest,Combined,Yes,Sponge,8,10,Transfer failed
+Load retest,Combined,Yes,Power drill,1,0,Placed
+Load retest,Combined,Yes,Power drill,2,0,Placed
+Load retest,Combined,Yes,Power drill,3,0,Placed
+Load retest,Combined,Yes,Power drill,4,0,Placed
+Load retest,Combined,Yes,Power drill,5,10,Placed
+Load retest,Combined,Yes,Power drill,6,10,Placed
+Load retest,Combined,Yes,Power drill,7,10,Placed
+Load retest,Combined,Yes,Power drill,8,10,Placed
+Load retest,Combined,Yes,Clamp,1,0,Hold failed
+Load retest,Combined,Yes,Clamp,2,0,Placed
+Load retest,Combined,Yes,Clamp,3,0,Lift failed
+Load retest,Combined,Yes,Clamp,4,0,Placed
+Load retest,Combined,Yes,Clamp,5,10,Placed
+Load retest,Combined,Yes,Clamp,6,10,Lift failed
+Load retest,Combined,Yes,Clamp,7,10,Placed
+Load retest,Combined,Yes,Clamp,8,10,Placed
+Load retest,Combined,No,Banana,1,0,Placed
+Load retest,Combined,No,Banana,2,0,Placed
+Load retest,Combined,No,Banana,3,0,Placed
+Load retest,Combined,No,Banana,4,0,Placed
+Load retest,Combined,No,Banana,5,10,Placed
+Load retest,Combined,No,Banana,6,10,Placed
+Load retest,Combined,No,Banana,7,10,Placed
+Load retest,Combined,No,Banana,8,10,Placed
+Load retest,Combined,No,Sponge,1,0,Placed
+Load retest,Combined,No,Sponge,2,0,Transfer failed
+Load retest,Combined,No,Sponge,3,0,Placement failed
+Load retest,Combined,No,Sponge,4,0,Hold failed
+Load retest,Combined,No,Sponge,5,10,Placed
+Load retest,Combined,No,Sponge,6,10,Placed
+Load retest,Combined,No,Sponge,7,10,Transfer failed
+Load retest,Combined,No,Sponge,8,10,Placed
+Load retest,Combined,No,Power drill,1,0,Placed
+Load retest,Combined,No,Power drill,2,0,Placed
+Load retest,Combined,No,Power drill,3,0,Placed
+Load retest,Combined,No,Power drill,4,0,Placed
+Load retest,Combined,No,Power drill,5,10,Placed
+Load retest,Combined,No,Power drill,6,10,Placed
+Load retest,Combined,No,Power drill,7,10,Placed
+Load retest,Combined,No,Power drill,8,10,Placed
+Load retest,Combined,No,Clamp,1,0,Transfer failed
+Load retest,Combined,No,Clamp,2,0,Placed
+Load retest,Combined,No,Clamp,3,0,Lift failed
+Load retest,Combined,No,Clamp,4,0,Placed
+Load retest,Combined,No,Clamp,5,10,Placed
+Load retest,Combined,No,Clamp,6,10,Lift failed
+Load retest,Combined,No,Clamp,7,10,Placed
+Load retest,Combined,No,Clamp,8,10,Placed
+Load retest,Combined repeat,Yes,Banana,1,0,Placed
+Load retest,Combined repeat,Yes,Banana,2,0,Placed
+Load retest,Combined repeat,Yes,Banana,3,0,Placed
+Load retest,Combined repeat,Yes,Banana,4,0,Placed
+Load retest,Combined repeat,Yes,Banana,5,10,Placed
+Load retest,Combined repeat,Yes,Banana,6,10,Placed
+Load retest,Combined repeat,Yes,Banana,7,10,Placed
+Load retest,Combined repeat,Yes,Banana,8,10,Transfer failed
+Load retest,Combined repeat,Yes,Sponge,1,0,Placed
+Load retest,Combined repeat,Yes,Sponge,2,0,Placed
+Load retest,Combined repeat,Yes,Sponge,3,0,Hold failed
+Load retest,Combined repeat,Yes,Sponge,4,0,Lift failed
+Load retest,Combined repeat,Yes,Sponge,5,10,Placed
+Load retest,Combined repeat,Yes,Sponge,6,10,Placed
+Load retest,Combined repeat,Yes,Sponge,7,10,Placed
+Load retest,Combined repeat,Yes,Sponge,8,10,Transfer failed
+Load retest,Combined repeat,Yes,Power drill,1,0,Placed
+Load retest,Combined repeat,Yes,Power drill,2,0,Placed
+Load retest,Combined repeat,Yes,Power drill,3,0,Placed
+Load retest,Combined repeat,Yes,Power drill,4,0,Placed
+Load retest,Combined repeat,Yes,Power drill,5,10,Placed
+Load retest,Combined repeat,Yes,Power drill,6,10,Placed
+Load retest,Combined repeat,Yes,Power drill,7,10,Placed
+Load retest,Combined repeat,Yes,Power drill,8,10,Placed
+Load retest,Combined repeat,Yes,Clamp,1,0,Hold failed
+Load retest,Combined repeat,Yes,Clamp,2,0,Placed
+Load retest,Combined repeat,Yes,Clamp,3,0,Lift failed
+Load retest,Combined repeat,Yes,Clamp,4,0,Placed
+Load retest,Combined repeat,Yes,Clamp,5,10,Placed
+Load retest,Combined repeat,Yes,Clamp,6,10,Lift failed
+Load retest,Combined repeat,Yes,Clamp,7,10,Placed
+Load retest,Combined repeat,Yes,Clamp,8,10,Placed
+Load retest,Combined repeat,No,Banana,1,0,Placed
+Load retest,Combined repeat,No,Banana,2,0,Placed
+Load retest,Combined repeat,No,Banana,3,0,Placed
+Load retest,Combined repeat,No,Banana,4,0,Placed
+Load retest,Combined repeat,No,Banana,5,10,Placed
+Load retest,Combined repeat,No,Banana,6,10,Placed
+Load retest,Combined repeat,No,Banana,7,10,Placed
+Load retest,Combined repeat,No,Banana,8,10,Placed
+Load retest,Combined repeat,No,Sponge,1,0,Placed
+Load retest,Combined repeat,No,Sponge,2,0,Placed
+Load retest,Combined repeat,No,Sponge,3,0,Placement failed
+Load retest,Combined repeat,No,Sponge,4,0,Lift failed
+Load retest,Combined repeat,No,Sponge,5,10,Placed
+Load retest,Combined repeat,No,Sponge,6,10,Placed
+Load retest,Combined repeat,No,Sponge,7,10,Placement failed
+Load retest,Combined repeat,No,Sponge,8,10,Placed
+Load retest,Combined repeat,No,Power drill,1,0,Placed
+Load retest,Combined repeat,No,Power drill,2,0,Placed
+Load retest,Combined repeat,No,Power drill,3,0,Placed
+Load retest,Combined repeat,No,Power drill,4,0,Placed
+Load retest,Combined repeat,No,Power drill,5,10,Placed
+Load retest,Combined repeat,No,Power drill,6,10,Placed
+Load retest,Combined repeat,No,Power drill,7,10,Placed
+Load retest,Combined repeat,No,Power drill,8,10,Placed
+Load retest,Combined repeat,No,Clamp,1,0,Placed
+Load retest,Combined repeat,No,Clamp,2,0,Placed
+Load retest,Combined repeat,No,Clamp,3,0,Lift failed
+Load retest,Combined repeat,No,Clamp,4,0,Placed
+Load retest,Combined repeat,No,Clamp,5,10,Placed
+Load retest,Combined repeat,No,Clamp,6,10,Lift failed
+Load retest,Combined repeat,No,Clamp,7,10,Placed
+Load retest,Combined repeat,No,Clamp,8,10,Placed
+Load retest,Load response,Yes,Banana,1,0,Placed
+Load retest,Load response,Yes,Banana,2,0,Placed
+Load retest,Load response,Yes,Banana,3,0,Placed
+Load retest,Load response,Yes,Banana,4,0,Placed
+Load retest,Load response,Yes,Banana,5,10,Placed
+Load retest,Load response,Yes,Banana,6,10,Placed
+Load retest,Load response,Yes,Banana,7,10,Placed
+Load retest,Load response,Yes,Banana,8,10,Transfer failed
+Load retest,Load response,Yes,Sponge,1,0,Placed
+Load retest,Load response,Yes,Sponge,2,0,Transfer failed
+Load retest,Load response,Yes,Sponge,3,0,Hold failed
+Load retest,Load response,Yes,Sponge,4,0,Lift failed
+Load retest,Load response,Yes,Sponge,5,10,Placed
+Load retest,Load response,Yes,Sponge,6,10,Placed
+Load retest,Load response,Yes,Sponge,7,10,Transfer failed
+Load retest,Load response,Yes,Sponge,8,10,Transfer failed
+Load retest,Load response,Yes,Power drill,1,0,Placed
+Load retest,Load response,Yes,Power drill,2,0,Placed
+Load retest,Load response,Yes,Power drill,3,0,Placed
+Load retest,Load response,Yes,Power drill,4,0,Placed
+Load retest,Load response,Yes,Power drill,5,10,Placed
+Load retest,Load response,Yes,Power drill,6,10,Placed
+Load retest,Load response,Yes,Power drill,7,10,Placed
+Load retest,Load response,Yes,Power drill,8,10,Placed
+Load retest,Load response,Yes,Clamp,1,0,Hold failed
+Load retest,Load response,Yes,Clamp,2,0,Placed
+Load retest,Load response,Yes,Clamp,3,0,Lift failed
+Load retest,Load response,Yes,Clamp,4,0,Placed
+Load retest,Load response,Yes,Clamp,5,10,Placed
+Load retest,Load response,Yes,Clamp,6,10,Lift failed
+Load retest,Load response,Yes,Clamp,7,10,Placed
+Load retest,Load response,Yes,Clamp,8,10,Placed
+Load retest,Load response,No,Banana,1,0,Placed
+Load retest,Load response,No,Banana,2,0,Placed
+Load retest,Load response,No,Banana,3,0,Placed
+Load retest,Load response,No,Banana,4,0,Placed
+Load retest,Load response,No,Banana,5,10,Placed
+Load retest,Load response,No,Banana,6,10,Placed
+Load retest,Load response,No,Banana,7,10,Placed
+Load retest,Load response,No,Banana,8,10,Placed
+Load retest,Load response,No,Sponge,1,0,Placed
+Load retest,Load response,No,Sponge,2,0,Placed
+Load retest,Load response,No,Sponge,3,0,Transfer failed
+Load retest,Load response,No,Sponge,4,0,Lift failed
+Load retest,Load response,No,Sponge,5,10,Placed
+Load retest,Load response,No,Sponge,6,10,Placed
+Load retest,Load response,No,Sponge,7,10,Transfer failed
+Load retest,Load response,No,Sponge,8,10,Placed
+Load retest,Load response,No,Power drill,1,0,Placed
+Load retest,Load response,No,Power drill,2,0,Placed
+Load retest,Load response,No,Power drill,3,0,Placed
+Load retest,Load response,No,Power drill,4,0,Placed
+Load retest,Load response,No,Power drill,5,10,Placed
+Load retest,Load response,No,Power drill,6,10,Placed
+Load retest,Load response,No,Power drill,7,10,Placed
+Load retest,Load response,No,Power drill,8,10,Placed
+Load retest,Load response,No,Clamp,1,0,Placement failed
+Load retest,Load response,No,Clamp,2,0,Placed
+Load retest,Load response,No,Clamp,3,0,Lift failed
+Load retest,Load response,No,Clamp,4,0,Placed
+Load retest,Load response,No,Clamp,5,10,Placed
+Load retest,Load response,No,Clamp,6,10,Lift failed
+Load retest,Load response,No,Clamp,7,10,Placed
+Load retest,Load response,No,Clamp,8,10,Placed
+Load retest,Load response repeat,Yes,Banana,1,0,Placed
+Load retest,Load response repeat,Yes,Banana,2,0,Placed
+Load retest,Load response repeat,Yes,Banana,3,0,Placed
+Load retest,Load response repeat,Yes,Banana,4,0,Placed
+Load retest,Load response repeat,Yes,Banana,5,10,Placed
+Load retest,Load response repeat,Yes,Banana,6,10,Placed
+Load retest,Load response repeat,Yes,Banana,7,10,Placed
+Load retest,Load response repeat,Yes,Banana,8,10,Transfer failed
+Load retest,Load response repeat,Yes,Sponge,1,0,Placed
+Load retest,Load response repeat,Yes,Sponge,2,0,Placed
+Load retest,Load response repeat,Yes,Sponge,3,0,Hold failed
+Load retest,Load response repeat,Yes,Sponge,4,0,Lift failed
+Load retest,Load response repeat,Yes,Sponge,5,10,Placed
+Load retest,Load response repeat,Yes,Sponge,6,10,Placed
+Load retest,Load response repeat,Yes,Sponge,7,10,Transfer failed
+Load retest,Load response repeat,Yes,Sponge,8,10,Transfer failed
+Load retest,Load response repeat,Yes,Power drill,1,0,Placed
+Load retest,Load response repeat,Yes,Power drill,2,0,Placed
+Load retest,Load response repeat,Yes,Power drill,3,0,Placed
+Load retest,Load response repeat,Yes,Power drill,4,0,Placed
+Load retest,Load response repeat,Yes,Power drill,5,10,Placed
+Load retest,Load response repeat,Yes,Power drill,6,10,Placed
+Load retest,Load response repeat,Yes,Power drill,7,10,Placed
+Load retest,Load response repeat,Yes,Power drill,8,10,Placed
+Load retest,Load response repeat,Yes,Clamp,1,0,Hold failed
+Load retest,Load response repeat,Yes,Clamp,2,0,Placed
+Load retest,Load response repeat,Yes,Clamp,3,0,Lift failed
+Load retest,Load response repeat,Yes,Clamp,4,0,Placed
+Load retest,Load response repeat,Yes,Clamp,5,10,Placed
+Load retest,Load response repeat,Yes,Clamp,6,10,Lift failed
+Load retest,Load response repeat,Yes,Clamp,7,10,Placed
+Load retest,Load response repeat,Yes,Clamp,8,10,Placed
+Load retest,Load response repeat,No,Banana,1,0,Placed
+Load retest,Load response repeat,No,Banana,2,0,Placed
+Load retest,Load response repeat,No,Banana,3,0,Placed
+Load retest,Load response repeat,No,Banana,4,0,Placed
+Load retest,Load response repeat,No,Banana,5,10,Placed
+Load retest,Load response repeat,No,Banana,6,10,Placed
+Load retest,Load response repeat,No,Banana,7,10,Placed
+Load retest,Load response repeat,No,Banana,8,10,Placed
+Load retest,Load response repeat,No,Sponge,1,0,Placed
+Load retest,Load response repeat,No,Sponge,2,0,Transfer failed
+Load retest,Load response repeat,No,Sponge,3,0,Transfer failed
+Load retest,Load response repeat,No,Sponge,4,0,Lift failed
+Load retest,Load response repeat,No,Sponge,5,10,Placed
+Load retest,Load response repeat,No,Sponge,6,10,Placed
+Load retest,Load response repeat,No,Sponge,7,10,Transfer failed
+Load retest,Load response repeat,No,Sponge,8,10,Placed
+Load retest,Load response repeat,No,Power drill,1,0,Placed
+Load retest,Load response repeat,No,Power drill,2,0,Placed
+Load retest,Load response repeat,No,Power drill,3,0,Placed
+Load retest,Load response repeat,No,Power drill,4,0,Placed
+Load retest,Load response repeat,No,Power drill,5,10,Placed
+Load retest,Load response repeat,No,Power drill,6,10,Placed
+Load retest,Load response repeat,No,Power drill,7,10,Placed
+Load retest,Load response repeat,No,Power drill,8,10,Placed
+Load retest,Load response repeat,No,Clamp,1,0,Placed
+Load retest,Load response repeat,No,Clamp,2,0,Placed
+Load retest,Load response repeat,No,Clamp,3,0,Lift failed
+Load retest,Load response repeat,No,Clamp,4,0,Placed
+Load retest,Load response repeat,No,Clamp,5,10,Placed
+Load retest,Load response repeat,No,Clamp,6,10,Lift failed
+Load retest,Load response repeat,No,Clamp,7,10,Placed
+Load retest,Load response repeat,No,Clamp,8,10,Placed
+Load retest,Gentle start,Yes,Banana,1,0,Placed
+Load retest,Gentle start,Yes,Banana,2,0,Placed
+Load retest,Gentle start,Yes,Banana,3,0,Placed
+Load retest,Gentle start,Yes,Banana,4,0,Placed
+Load retest,Gentle start,Yes,Banana,5,10,Placed
+Load retest,Gentle start,Yes,Banana,6,10,Placed
+Load retest,Gentle start,Yes,Banana,7,10,Placed
+Load retest,Gentle start,Yes,Banana,8,10,Placement failed
+Load retest,Gentle start,Yes,Sponge,1,0,Placed
+Load retest,Gentle start,Yes,Sponge,2,0,Lift failed
+Load retest,Gentle start,Yes,Sponge,3,0,Lift failed
+Load retest,Gentle start,Yes,Sponge,4,0,Lift failed
+Load retest,Gentle start,Yes,Sponge,5,10,Placed
+Load retest,Gentle start,Yes,Sponge,6,10,Placed
+Load retest,Gentle start,Yes,Sponge,7,10,Lift failed
+Load retest,Gentle start,Yes,Sponge,8,10,Lift failed
+Load retest,Gentle start,Yes,Power drill,1,0,Placed
+Load retest,Gentle start,Yes,Power drill,2,0,Placed
+Load retest,Gentle start,Yes,Power drill,3,0,Placed
+Load retest,Gentle start,Yes,Power drill,4,0,Hold failed
+Load retest,Gentle start,Yes,Power drill,5,10,Placed
+Load retest,Gentle start,Yes,Power drill,6,10,Placed
+Load retest,Gentle start,Yes,Power drill,7,10,Placed
+Load retest,Gentle start,Yes,Power drill,8,10,Placed
+Load retest,Gentle start,Yes,Clamp,1,0,Lift failed
+Load retest,Gentle start,Yes,Clamp,2,0,Placed
+Load retest,Gentle start,Yes,Clamp,3,0,Lift failed
+Load retest,Gentle start,Yes,Clamp,4,0,Placed
+Load retest,Gentle start,Yes,Clamp,5,10,Placed
+Load retest,Gentle start,Yes,Clamp,6,10,Lift failed
+Load retest,Gentle start,Yes,Clamp,7,10,Placed
+Load retest,Gentle start,Yes,Clamp,8,10,Placed
+Load retest,Gentle start,No,Banana,1,0,Placed
+Load retest,Gentle start,No,Banana,2,0,Placed
+Load retest,Gentle start,No,Banana,3,0,Placed
+Load retest,Gentle start,No,Banana,4,0,Placed
+Load retest,Gentle start,No,Banana,5,10,Placed
+Load retest,Gentle start,No,Banana,6,10,Placed
+Load retest,Gentle start,No,Banana,7,10,Placed
+Load retest,Gentle start,No,Banana,8,10,Placed
+Load retest,Gentle start,No,Sponge,1,0,Placed
+Load retest,Gentle start,No,Sponge,2,0,Lift failed
+Load retest,Gentle start,No,Sponge,3,0,Lift failed
+Load retest,Gentle start,No,Sponge,4,0,Lift failed
+Load retest,Gentle start,No,Sponge,5,10,Placed
+Load retest,Gentle start,No,Sponge,6,10,Placed
+Load retest,Gentle start,No,Sponge,7,10,Lift failed
+Load retest,Gentle start,No,Sponge,8,10,Lift failed
+Load retest,Gentle start,No,Power drill,1,0,Placed
+Load retest,Gentle start,No,Power drill,2,0,Placed
+Load retest,Gentle start,No,Power drill,3,0,Placed
+Load retest,Gentle start,No,Power drill,4,0,Placed
+Load retest,Gentle start,No,Power drill,5,10,Placed
+Load retest,Gentle start,No,Power drill,6,10,Placed
+Load retest,Gentle start,No,Power drill,7,10,Placed
+Load retest,Gentle start,No,Power drill,8,10,Placed
+Load retest,Gentle start,No,Clamp,1,0,Lift failed
+Load retest,Gentle start,No,Clamp,2,0,Placed
+Load retest,Gentle start,No,Clamp,3,0,Lift failed
+Load retest,Gentle start,No,Clamp,4,0,Placed
+Load retest,Gentle start,No,Clamp,5,10,Placed
+Load retest,Gentle start,No,Clamp,6,10,Lift failed
+Load retest,Gentle start,No,Clamp,7,10,Placed
+Load retest,Gentle start,No,Clamp,8,10,Placed
+Load retest,Delayed tightening,Yes,Banana,1,0,Placed
+Load retest,Delayed tightening,Yes,Banana,2,0,Placed
+Load retest,Delayed tightening,Yes,Banana,3,0,Placed
+Load retest,Delayed tightening,Yes,Banana,4,0,Placed
+Load retest,Delayed tightening,Yes,Banana,5,10,Placed
+Load retest,Delayed tightening,Yes,Banana,6,10,Placed
+Load retest,Delayed tightening,Yes,Banana,7,10,Placed
+Load retest,Delayed tightening,Yes,Banana,8,10,Hold failed
+Load retest,Delayed tightening,Yes,Sponge,1,0,Placed
+Load retest,Delayed tightening,Yes,Sponge,2,0,Placement failed
+Load retest,Delayed tightening,Yes,Sponge,3,0,Lift failed
+Load retest,Delayed tightening,Yes,Sponge,4,0,Placed
+Load retest,Delayed tightening,Yes,Sponge,5,10,Placed
+Load retest,Delayed tightening,Yes,Sponge,6,10,Placed
+Load retest,Delayed tightening,Yes,Sponge,7,10,Placement failed
+Load retest,Delayed tightening,Yes,Sponge,8,10,Hold failed
+Load retest,Delayed tightening,Yes,Power drill,1,0,Placed
+Load retest,Delayed tightening,Yes,Power drill,2,0,Placed
+Load retest,Delayed tightening,Yes,Power drill,3,0,Placed
+Load retest,Delayed tightening,Yes,Power drill,4,0,Placed
+Load retest,Delayed tightening,Yes,Power drill,5,10,Placed
+Load retest,Delayed tightening,Yes,Power drill,6,10,Placed
+Load retest,Delayed tightening,Yes,Power drill,7,10,Placed
+Load retest,Delayed tightening,Yes,Power drill,8,10,Placed
+Load retest,Delayed tightening,Yes,Clamp,1,0,Hold failed
+Load retest,Delayed tightening,Yes,Clamp,2,0,Placed
+Load retest,Delayed tightening,Yes,Clamp,3,0,Lift failed
+Load retest,Delayed tightening,Yes,Clamp,4,0,Placed
+Load retest,Delayed tightening,Yes,Clamp,5,10,Placed
+Load retest,Delayed tightening,Yes,Clamp,6,10,Lift failed
+Load retest,Delayed tightening,Yes,Clamp,7,10,Placed
+Load retest,Delayed tightening,Yes,Clamp,8,10,Placed
+Load retest,Delayed tightening,No,Banana,1,0,Placed
+Load retest,Delayed tightening,No,Banana,2,0,Placed
+Load retest,Delayed tightening,No,Banana,3,0,Placed
+Load retest,Delayed tightening,No,Banana,4,0,Placed
+Load retest,Delayed tightening,No,Banana,5,10,Placed
+Load retest,Delayed tightening,No,Banana,6,10,Placed
+Load retest,Delayed tightening,No,Banana,7,10,Placed
+Load retest,Delayed tightening,No,Banana,8,10,Placed
+Load retest,Delayed tightening,No,Sponge,1,0,Placed
+Load retest,Delayed tightening,No,Sponge,2,0,Transfer failed
+Load retest,Delayed tightening,No,Sponge,3,0,Lift failed
+Load retest,Delayed tightening,No,Sponge,4,0,Hold failed
+Load retest,Delayed tightening,No,Sponge,5,10,Placed
+Load retest,Delayed tightening,No,Sponge,6,10,Placed
+Load retest,Delayed tightening,No,Sponge,7,10,Transfer failed
+Load retest,Delayed tightening,No,Sponge,8,10,Placement failed
+Load retest,Delayed tightening,No,Power drill,1,0,Placed
+Load retest,Delayed tightening,No,Power drill,2,0,Placed
+Load retest,Delayed tightening,No,Power drill,3,0,Placed
+Load retest,Delayed tightening,No,Power drill,4,0,Placed
+Load retest,Delayed tightening,No,Power drill,5,10,Placed
+Load retest,Delayed tightening,No,Power drill,6,10,Placed
+Load retest,Delayed tightening,No,Power drill,7,10,Placed
+Load retest,Delayed tightening,No,Power drill,8,10,Placed
+Load retest,Delayed tightening,No,Clamp,1,0,Hold failed
+Load retest,Delayed tightening,No,Clamp,2,0,Placed
+Load retest,Delayed tightening,No,Clamp,3,0,Lift failed
+Load retest,Delayed tightening,No,Clamp,4,0,Placed
+Load retest,Delayed tightening,No,Clamp,5,10,Placed
+Load retest,Delayed tightening,No,Clamp,6,10,Lift failed
+Load retest,Delayed tightening,No,Clamp,7,10,Placed
+Load retest,Delayed tightening,No,Clamp,8,10,Placed
+Load retest,Earlier response,Yes,Banana,1,0,Placed
+Load retest,Earlier response,Yes,Banana,2,0,Placed
+Load retest,Earlier response,Yes,Banana,3,0,Placed
+Load retest,Earlier response,Yes,Banana,4,0,Placed
+Load retest,Earlier response,Yes,Banana,5,10,Placed
+Load retest,Earlier response,Yes,Banana,6,10,Placed
+Load retest,Earlier response,Yes,Banana,7,10,Placed
+Load retest,Earlier response,Yes,Banana,8,10,Placed
+Load retest,Earlier response,Yes,Sponge,1,0,Placed
+Load retest,Earlier response,Yes,Sponge,2,0,Transfer failed
+Load retest,Earlier response,Yes,Sponge,3,0,Lift failed
+Load retest,Earlier response,Yes,Sponge,4,0,Hold failed
+Load retest,Earlier response,Yes,Sponge,5,10,Placed
+Load retest,Earlier response,Yes,Sponge,6,10,Placed
+Load retest,Earlier response,Yes,Sponge,7,10,Transfer failed
+Load retest,Earlier response,Yes,Sponge,8,10,Transfer failed
+Load retest,Earlier response,Yes,Power drill,1,0,Placed
+Load retest,Earlier response,Yes,Power drill,2,0,Placed
+Load retest,Earlier response,Yes,Power drill,3,0,Placed
+Load retest,Earlier response,Yes,Power drill,4,0,Hold failed
+Load retest,Earlier response,Yes,Power drill,5,10,Placed
+Load retest,Earlier response,Yes,Power drill,6,10,Placed
+Load retest,Earlier response,Yes,Power drill,7,10,Placed
+Load retest,Earlier response,Yes,Power drill,8,10,Placed
+Load retest,Earlier response,Yes,Clamp,1,0,Hold failed
+Load retest,Earlier response,Yes,Clamp,2,0,Placed
+Load retest,Earlier response,Yes,Clamp,3,0,Lift failed
+Load retest,Earlier response,Yes,Clamp,4,0,Placed
+Load retest,Earlier response,Yes,Clamp,5,10,Placed
+Load retest,Earlier response,Yes,Clamp,6,10,Lift failed
+Load retest,Earlier response,Yes,Clamp,7,10,Placed
+Load retest,Earlier response,Yes,Clamp,8,10,Placed
+Load retest,Earlier response,No,Banana,1,0,Placed
+Load retest,Earlier response,No,Banana,2,0,Placed
+Load retest,Earlier response,No,Banana,3,0,Placed
+Load retest,Earlier response,No,Banana,4,0,Placed
+Load retest,Earlier response,No,Banana,5,10,Placed
+Load retest,Earlier response,No,Banana,6,10,Placed
+Load retest,Earlier response,No,Banana,7,10,Placed
+Load retest,Earlier response,No,Banana,8,10,Placed
+Load retest,Earlier response,No,Sponge,1,0,Placed
+Load retest,Earlier response,No,Sponge,2,0,Transfer failed
+Load retest,Earlier response,No,Sponge,3,0,Lift failed
+Load retest,Earlier response,No,Sponge,4,0,Hold failed
+Load retest,Earlier response,No,Sponge,5,10,Placed
+Load retest,Earlier response,No,Sponge,6,10,Placed
+Load retest,Earlier response,No,Sponge,7,10,Transfer failed
+Load retest,Earlier response,No,Sponge,8,10,Transfer failed
+Load retest,Earlier response,No,Power drill,1,0,Placed
+Load retest,Earlier response,No,Power drill,2,0,Placed
+Load retest,Earlier response,No,Power drill,3,0,Placed
+Load retest,Earlier response,No,Power drill,4,0,Placed
+Load retest,Earlier response,No,Power drill,5,10,Placed
+Load retest,Earlier response,No,Power drill,6,10,Placed
+Load retest,Earlier response,No,Power drill,7,10,Placed
+Load retest,Earlier response,No,Power drill,8,10,Placed
+Load retest,Earlier response,No,Clamp,1,0,Placed
+Load retest,Earlier response,No,Clamp,2,0,Placed
+Load retest,Earlier response,No,Clamp,3,0,Lift failed
+Load retest,Earlier response,No,Clamp,4,0,Placed
+Load retest,Earlier response,No,Clamp,5,10,Placed
+Load retest,Earlier response,No,Clamp,6,10,Lift failed
+Load retest,Earlier response,No,Clamp,7,10,Placed
+Load retest,Earlier response,No,Clamp,8,10,Placed
+Additional thin objects,Original,Yes,Skillet lid,1,0,Lift failed
+Additional thin objects,Original,Yes,Skillet lid,2,0,Lift failed
+Additional thin objects,Original,Yes,Skillet lid,3,0,Lift failed
+Additional thin objects,Original,Yes,Skillet lid,4,0,Lift failed
+Additional thin objects,Original,Yes,Skillet lid,5,0,Lift failed
+Additional thin objects,Original,Yes,Skillet lid,6,0,Lift failed
+Additional thin objects,Original,Yes,Skillet lid,7,0,Lift failed
+Additional thin objects,Original,Yes,Skillet lid,8,0,Lift failed
+Additional thin objects,Original,Yes,Large marker,1,0,Lift failed
+Additional thin objects,Original,Yes,Large marker,2,0,Lift failed
+Additional thin objects,Original,Yes,Large marker,3,0,Lift failed
+Additional thin objects,Original,Yes,Large marker,4,0,Lift failed
+Additional thin objects,Original,Yes,Large marker,5,0,Lift failed
+Additional thin objects,Original,Yes,Large marker,6,0,Lift failed
+Additional thin objects,Original,Yes,Large marker,7,0,Lift failed
+Additional thin objects,Original,Yes,Large marker,8,0,Lift failed
+Additional thin objects,Original,Yes,Nine-hole board,1,0,Lift failed
+Additional thin objects,Original,Yes,Nine-hole board,2,0,Lift failed
+Additional thin objects,Original,Yes,Nine-hole board,3,0,Lift failed
+Additional thin objects,Original,Yes,Nine-hole board,4,0,Lift failed
+Additional thin objects,Original,Yes,Nine-hole board,5,0,Lift failed
+Additional thin objects,Original,Yes,Nine-hole board,6,0,Lift failed
+Additional thin objects,Original,Yes,Nine-hole board,7,0,Lift failed
+Additional thin objects,Original,Yes,Nine-hole board,8,0,Lift failed
+Additional thin objects,Original,No,Skillet lid,1,0,Lift failed
+Additional thin objects,Original,No,Skillet lid,2,0,Lift failed
+Additional thin objects,Original,No,Skillet lid,3,0,Lift failed
+Additional thin objects,Original,No,Skillet lid,4,0,Lift failed
+Additional thin objects,Original,No,Skillet lid,5,0,Lift failed
+Additional thin objects,Original,No,Skillet lid,6,0,Lift failed
+Additional thin objects,Original,No,Skillet lid,7,0,Lift failed
+Additional thin objects,Original,No,Skillet lid,8,0,Lift failed
+Additional thin objects,Original,No,Large marker,1,0,Lift failed
+Additional thin objects,Original,No,Large marker,2,0,Lift failed
+Additional thin objects,Original,No,Large marker,3,0,Lift failed
+Additional thin objects,Original,No,Large marker,4,0,Lift failed
+Additional thin objects,Original,No,Large marker,5,0,Lift failed
+Additional thin objects,Original,No,Large marker,6,0,Lift failed
+Additional thin objects,Original,No,Large marker,7,0,Lift failed
+Additional thin objects,Original,No,Large marker,8,0,Lift failed
+Additional thin objects,Original,No,Nine-hole board,1,0,Lift failed
+Additional thin objects,Original,No,Nine-hole board,2,0,Lift failed
+Additional thin objects,Original,No,Nine-hole board,3,0,Lift failed
+Additional thin objects,Original,No,Nine-hole board,4,0,Lift failed
+Additional thin objects,Original,No,Nine-hole board,5,0,Lift failed
+Additional thin objects,Original,No,Nine-hole board,6,0,Lift failed
+Additional thin objects,Original,No,Nine-hole board,7,0,Lift failed
+Additional thin objects,Original,No,Nine-hole board,8,0,Lift failed
+Additional thin objects,Selected grip,Yes,Skillet lid,1,0,Lift failed
+Additional thin objects,Selected grip,Yes,Skillet lid,2,0,Lift failed
+Additional thin objects,Selected grip,Yes,Skillet lid,3,0,Lift failed
+Additional thin objects,Selected grip,Yes,Skillet lid,4,0,Lift failed
+Additional thin objects,Selected grip,Yes,Skillet lid,5,0,Placed
+Additional thin objects,Selected grip,Yes,Skillet lid,6,0,Lift failed
+Additional thin objects,Selected grip,Yes,Skillet lid,7,0,Lift failed
+Additional thin objects,Selected grip,Yes,Skillet lid,8,0,Lift failed
+Additional thin objects,Selected grip,Yes,Large marker,1,0,Lift failed
+Additional thin objects,Selected grip,Yes,Large marker,2,0,Hold failed
+Additional thin objects,Selected grip,Yes,Large marker,3,0,Lift failed
+Additional thin objects,Selected grip,Yes,Large marker,4,0,Lift failed
+Additional thin objects,Selected grip,Yes,Large marker,5,0,Lift failed
+Additional thin objects,Selected grip,Yes,Large marker,6,0,Hold failed
+Additional thin objects,Selected grip,Yes,Large marker,7,0,Hold failed
+Additional thin objects,Selected grip,Yes,Large marker,8,0,Hold failed
+Additional thin objects,Selected grip,Yes,Nine-hole board,1,0,Placed
+Additional thin objects,Selected grip,Yes,Nine-hole board,2,0,Placed
+Additional thin objects,Selected grip,Yes,Nine-hole board,3,0,Placed
+Additional thin objects,Selected grip,Yes,Nine-hole board,4,0,Placed
+Additional thin objects,Selected grip,Yes,Nine-hole board,5,0,Placed
+Additional thin objects,Selected grip,Yes,Nine-hole board,6,0,Placed
+Additional thin objects,Selected grip,Yes,Nine-hole board,7,0,Placed
+Additional thin objects,Selected grip,Yes,Nine-hole board,8,0,Placed
+Additional thin objects,Selected grip,No,Skillet lid,1,0,Lift failed
+Additional thin objects,Selected grip,No,Skillet lid,2,0,Lift failed
+Additional thin objects,Selected grip,No,Skillet lid,3,0,Lift failed
+Additional thin objects,Selected grip,No,Skillet lid,4,0,Lift failed
+Additional thin objects,Selected grip,No,Skillet lid,5,0,Placed
+Additional thin objects,Selected grip,No,Skillet lid,6,0,Lift failed
+Additional thin objects,Selected grip,No,Skillet lid,7,0,Lift failed
+Additional thin objects,Selected grip,No,Skillet lid,8,0,Lift failed
+Additional thin objects,Selected grip,No,Large marker,1,0,Lift failed
+Additional thin objects,Selected grip,No,Large marker,2,0,Placement failed
+Additional thin objects,Selected grip,No,Large marker,3,0,Lift failed
+Additional thin objects,Selected grip,No,Large marker,4,0,Lift failed
+Additional thin objects,Selected grip,No,Large marker,5,0,Lift failed
+Additional thin objects,Selected grip,No,Large marker,6,0,Placement failed
+Additional thin objects,Selected grip,No,Large marker,7,0,Placement failed
+Additional thin objects,Selected grip,No,Large marker,8,0,Placement failed
+Additional thin objects,Selected grip,No,Nine-hole board,1,0,Placed
+Additional thin objects,Selected grip,No,Nine-hole board,2,0,Placed
+Additional thin objects,Selected grip,No,Nine-hole board,3,0,Placed
+Additional thin objects,Selected grip,No,Nine-hole board,4,0,Placed
+Additional thin objects,Selected grip,No,Nine-hole board,5,0,Placed
+Additional thin objects,Selected grip,No,Nine-hole board,6,0,Placed
+Additional thin objects,Selected grip,No,Nine-hole board,7,0,Placed
+Additional thin objects,Selected grip,No,Nine-hole board,8,0,Placed
+Additional thin objects,Delayed tightening,Yes,Skillet lid,1,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Skillet lid,2,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Skillet lid,3,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Skillet lid,4,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Skillet lid,5,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Skillet lid,6,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Skillet lid,7,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Skillet lid,8,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Large marker,1,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Large marker,2,0,Hold failed
+Additional thin objects,Delayed tightening,Yes,Large marker,3,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Large marker,4,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Large marker,5,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Large marker,6,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Large marker,7,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Large marker,8,0,Lift failed
+Additional thin objects,Delayed tightening,Yes,Nine-hole board,1,0,Placed
+Additional thin objects,Delayed tightening,Yes,Nine-hole board,2,0,Placed
+Additional thin objects,Delayed tightening,Yes,Nine-hole board,3,0,Placed
+Additional thin objects,Delayed tightening,Yes,Nine-hole board,4,0,Placed
+Additional thin objects,Delayed tightening,Yes,Nine-hole board,5,0,Placed
+Additional thin objects,Delayed tightening,Yes,Nine-hole board,6,0,Placed
+Additional thin objects,Delayed tightening,Yes,Nine-hole board,7,0,Placed
+Additional thin objects,Delayed tightening,Yes,Nine-hole board,8,0,Placed
+Additional thin objects,Delayed tightening,No,Skillet lid,1,0,Lift failed
+Additional thin objects,Delayed tightening,No,Skillet lid,2,0,Lift failed
+Additional thin objects,Delayed tightening,No,Skillet lid,3,0,Lift failed
+Additional thin objects,Delayed tightening,No,Skillet lid,4,0,Lift failed
+Additional thin objects,Delayed tightening,No,Skillet lid,5,0,Lift failed
+Additional thin objects,Delayed tightening,No,Skillet lid,6,0,Lift failed
+Additional thin objects,Delayed tightening,No,Skillet lid,7,0,Lift failed
+Additional thin objects,Delayed tightening,No,Skillet lid,8,0,Lift failed
+Additional thin objects,Delayed tightening,No,Large marker,1,0,Lift failed
+Additional thin objects,Delayed tightening,No,Large marker,2,0,Lift failed
+Additional thin objects,Delayed tightening,No,Large marker,3,0,Lift failed
+Additional thin objects,Delayed tightening,No,Large marker,4,0,Lift failed
+Additional thin objects,Delayed tightening,No,Large marker,5,0,Lift failed
+Additional thin objects,Delayed tightening,No,Large marker,6,0,Lift failed
+Additional thin objects,Delayed tightening,No,Large marker,7,0,Lift failed
+Additional thin objects,Delayed tightening,No,Large marker,8,0,Lift failed
+Additional thin objects,Delayed tightening,No,Nine-hole board,1,0,Placed
+Additional thin objects,Delayed tightening,No,Nine-hole board,2,0,Placed
+Additional thin objects,Delayed tightening,No,Nine-hole board,3,0,Placed
+Additional thin objects,Delayed tightening,No,Nine-hole board,4,0,Placed
+Additional thin objects,Delayed tightening,No,Nine-hole board,5,0,Placed
+Additional thin objects,Delayed tightening,No,Nine-hole board,6,0,Placed
+Additional thin objects,Delayed tightening,No,Nine-hole board,7,0,Placed
+Additional thin objects,Delayed tightening,No,Nine-hole board,8,0,Placed
+Additional thin objects,Selected grip repeat,Yes,Skillet lid,1,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Skillet lid,2,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Skillet lid,3,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Skillet lid,4,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Skillet lid,5,0,Placed
+Additional thin objects,Selected grip repeat,Yes,Skillet lid,6,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Skillet lid,7,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Skillet lid,8,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Large marker,1,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Large marker,2,0,Hold failed
+Additional thin objects,Selected grip repeat,Yes,Large marker,3,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Large marker,4,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Large marker,5,0,Lift failed
+Additional thin objects,Selected grip repeat,Yes,Large marker,6,0,Hold failed
+Additional thin objects,Selected grip repeat,Yes,Large marker,7,0,Hold failed
+Additional thin objects,Selected grip repeat,Yes,Large marker,8,0,Hold failed
+Additional thin objects,Selected grip repeat,Yes,Nine-hole board,1,0,Placed
+Additional thin objects,Selected grip repeat,Yes,Nine-hole board,2,0,Placed
+Additional thin objects,Selected grip repeat,Yes,Nine-hole board,3,0,Placed
+Additional thin objects,Selected grip repeat,Yes,Nine-hole board,4,0,Placed
+Additional thin objects,Selected grip repeat,Yes,Nine-hole board,5,0,Placed
+Additional thin objects,Selected grip repeat,Yes,Nine-hole board,6,0,Placed
+Additional thin objects,Selected grip repeat,Yes,Nine-hole board,7,0,Placed
+Additional thin objects,Selected grip repeat,Yes,Nine-hole board,8,0,Placed
+Additional thin objects,Selected grip repeat,No,Skillet lid,1,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Skillet lid,2,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Skillet lid,3,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Skillet lid,4,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Skillet lid,5,0,Placed
+Additional thin objects,Selected grip repeat,No,Skillet lid,6,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Skillet lid,7,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Skillet lid,8,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Large marker,1,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Large marker,2,0,Placement failed
+Additional thin objects,Selected grip repeat,No,Large marker,3,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Large marker,4,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Large marker,5,0,Lift failed
+Additional thin objects,Selected grip repeat,No,Large marker,6,0,Placement failed
+Additional thin objects,Selected grip repeat,No,Large marker,7,0,Placement failed
+Additional thin objects,Selected grip repeat,No,Large marker,8,0,Placement failed
+Additional thin objects,Selected grip repeat,No,Nine-hole board,1,0,Placed
+Additional thin objects,Selected grip repeat,No,Nine-hole board,2,0,Placed
+Additional thin objects,Selected grip repeat,No,Nine-hole board,3,0,Placed
+Additional thin objects,Selected grip repeat,No,Nine-hole board,4,0,Placed
+Additional thin objects,Selected grip repeat,No,Nine-hole board,5,0,Placed
+Additional thin objects,Selected grip repeat,No,Nine-hole board,6,0,Placed
+Additional thin objects,Selected grip repeat,No,Nine-hole board,7,0,Placed
+Additional thin objects,Selected grip repeat,No,Nine-hole board,8,0,Placed
 Previous layouts,Previous grip,Yes,Banana,1,0,Lift failed
 Previous layouts,Previous grip,Yes,Banana,2,0,Lift failed
 Previous layouts,Previous grip,Yes,Banana,3,0,Hold failed

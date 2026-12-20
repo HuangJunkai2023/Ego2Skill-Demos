@@ -4,7 +4,7 @@
  if (!data) return;
  const tabs=[...$('retention-tabs').children];
  const groups=new Map();
- const choices={transfer:'new',diagnosis:'old',vision:'check'};
+ const choices={joint:'both',confirm:'both',hard:'low',transfer:'new',diagnosis:'old',vision:'check'};
  const name=o=>tr(o.en,o.zh);
  const label=push=>push?tr('With push','有推力'):tr('No push','无推力');
  const text=(tag,value,cls)=>{
@@ -17,8 +17,10 @@
  const count=(seq,chars)=>[...seq].filter(c=>chars.includes(c)).length;
 
  // Hide an incomplete comparison rather than count missing layouts as failures.
- function paired(rows,vision) {
+ function paired(rows,key) {
   if (!Array.isArray(rows)||!rows.length) return;
+  const vision=key==='vision';
+  const load=key==='joint'||key==='confirm';
   const objects=rows[0]?.items;
   if (!Array.isArray(objects)||!objects.length||!objects.every(named)) return;
   const layouts=objects[0].seq?.length;
@@ -26,6 +28,7 @@
   const byId=new Map();
   const order=vision?[false]:[true,false];
   for (const r of rows) {
+   if (load&&(!Number.isFinite(r?.peak)||r.peak<0)) return;
    if (!named(r)||!r.id||!order.includes(r.push)||!Array.isArray(r.items)||
        r.items.length!==objects.length||!r.items.every((o,i)=>
         o?.en===objects[i].en&&o?.zh===objects[i].zh&&typeof o.seq==='string'&&
@@ -49,14 +52,14 @@
    variants.set(id,runs);
   }
   const {start,mm}=data.visionOffset||{};
-  const shift=vision&&Number.isInteger(start)&&start>1&&start<=layouts&&Number.isFinite(mm)&&mm>0
+  const shift=(vision||load)&&Number.isInteger(start)&&start>1&&start<=layouts&&Number.isFinite(mm)&&mm>0
    ? {start,mm}:null;
-  return {objects,layouts,n,variants,order,shift};
+  return {objects,layouts,n,variants,order,shift,load,peakMax:load?Math.max(...rows.map(r=>r.peak)):0};
  }
 
  for (const tab of tabs) {
   const key=tab.dataset.study;
-  const parsed=paired(data[key],key==='vision');
+  const parsed=paired(data[key],key);
   tab.hidden=!parsed;
   if (!parsed) continue;
   groups.set(key,parsed);
@@ -64,14 +67,43 @@
   tab.onclick=()=>{study=key; render()};
  }
  if (!groups.size) return;
+ // A shared load scale keeps bar lengths comparable when switching tests.
+ const peakScale=Math.ceil(Math.max(1,...Array.from(groups.values(),g=>g.peakMax))/10)*10;
  let study=groups.keys().next().value;
  const condition=r=>r.push?'rt-push':'rt-quiet';
 
- function chart({variants,n,order,shift,layouts}) {
+ function bar(percent) {
+  const track=document.createElement('i');
+  const fill=document.createElement('i');
+  fill.style.width=percent+'%';
+  track.append(fill);
+  return track;
+ }
+
+ function splitCounts(row,shift,layouts) {
+  return [[0,shift.start-1],[shift.start-1,layouts]].map(([a,b])=>{
+   const seq=row.items.map(o=>o.seq.slice(a,b)).join('');
+   return {placed:count(seq,'P'),n:seq.length};
+  });
+ }
+
+ function chart({variants,n,order,shift,layouts,load}) {
   const grid=$('retention-chart');
-  const columns=shift
+  const split=shift&&!load;
+  const columns=split
    ? [[tr('All','全部'),'rt-all'],['1–'+(shift.start-1),'rt-quiet'],[shift.start+'–'+layouts,'rt-push']]
    : order.map(push=>[label(push),condition({push})]);
+  $('retention-rate').textContent=tr('Stable placements','放稳率');
+  if (load) {
+   $('retention-rate').textContent=tr('Placement rate','放稳率');
+   $('retention-rate').append(text('span',tr(' and peak load (P95)','与峰值载荷（P95）'),'rt-load-key'));
+   $('retention-peak').textContent=tr(
+    'Orange bars span 0–'+peakScale+' N. P95 is the 95th percentile of peak loads across all attempts. Five-finger totals sampled at 20 Hz during closing, lifting and holding can include table contact.',
+    '橙色条的量程为 0–'+peakScale+' N。P95 取所有试次载荷峰值的第 95 百分位数。闭合、抬起和保持期间，每秒采样 20 次五指总载荷，可能包含桌面接触力。'
+   );
+  }
+  $('retention-peak').hidden=!load;
+  grid.classList.toggle('rt-load',load);
   grid.style.setProperty('--conditions',columns.length);
   const header=text('div','','rt-chart-row');
   header.append(text('span',study==='vision'?tr('Approach','起抓方式'):tr('Grip','抓法')));
@@ -86,27 +118,51 @@
    const labels=[title];
    btn.append(text('span',title));
    const rates=runs.map(r=>100*r.placed/n);
-   if (shift) {
-    for (const [a,b] of [[0,shift.start-1],[shift.start-1,layouts]]) {
-     const seq=runs[0].items.map(o=>o.seq.slice(a,b)).join('');
-     rates.push(100*count(seq,'P')/seq.length);
-    }
-   }
+   if (split) for (const r of splitCounts(runs[0],shift,layouts)) rates.push(100*r.placed/r.n);
    columns.forEach(([title,cls],i)=>{
     const pct=rates[i];
     const value=pct.toFixed(1)+'%';
     const cell=text('span',value,cls);
-    const track=document.createElement('i');
-    const fill=document.createElement('i');
-    fill.style.width=pct+'%';
-    track.append(fill);
-    cell.append(track);
+    cell.append(bar(pct));
+    let description=title+' '+value;
+    if (load) {
+     const peak=runs[i].peak;
+     const reading=peak.toFixed(2)+' N';
+     const meter=text('small',reading,'rt-load-key');
+     meter.append(bar(100*peak/peakScale));
+     cell.append(meter);
+     description+=tr(' placed, P95 peak load ',' 放稳，峰值载荷 P95 ')+reading;
+    }
     btn.append(cell);
-    labels.push(title+' '+value);
+    labels.push(description);
    });
    btn.setAttribute('aria-label',labels.join(' · '));
    btn.onclick=()=>{choices[study]=id; show()};
    grid.append(btn);
+  }
+ }
+
+ function placements(rows,{load,shift,layouts}) {
+  const table=$('retention-split');
+  table.replaceChildren();
+  table.hidden=!(load&&shift);
+  if (table.hidden) return;
+  const head=table.createTHead().insertRow();
+  const left='1–'+(shift.start-1), right=shift.start+'–'+layouts;
+  const titles=tr(['Placed','Usual · '+left,'+'+shift.mm+' mm · '+right],
+                  ['放稳次数','常规 · '+left,'偏移 '+shift.mm+' 毫米 · '+right]);
+  for (const title of titles) {
+   const th=text('th',title);
+   th.scope='col';
+   head.append(th);
+  }
+  const body=table.createTBody();
+  for (const r of rows) {
+   const row=body.insertRow();
+   const th=text('th',label(r.push),condition(r));
+   th.scope='row';
+   row.append(th);
+   for (const part of splitCounts(r,shift,layouts)) row.insertCell().textContent=part.placed+'/'+part.n;
   }
  }
 
@@ -186,12 +242,19 @@
   $('retention-picked').textContent=title+tr('\u00a0· Outcomes',' · 各阶段次数');
   counts(rows,group.n);
   matrix(rows,group);
+  placements(rows,group);
  }
  function render() {
   for (const tab of tabs) tab.setAttribute('aria-pressed',String(tab.dataset.study===study));
   const group=groups.get(study);
   const k=group.objects.length, m=group.layouts, s=group.shift;
   const description={
+   joint:tr('The combined grasp uses a reselected grip and an updated pickup point.',
+            '组合测试同时重选抓姿并更新起抓位置。'),
+   confirm:tr('Compare how often the hand places an object and how much force it uses in a separate retest.',
+              '在独立复测中，对比各组的放稳率和五指载荷。'),
+   hard:tr('Compare the original and new grips on a skillet lid, a marker and a nine-hole board.',
+           '对比原抓法和新抓法抓取锅盖、记号笔和九孔板的表现。'),
    transfer:tr('The hand tries new layouts with the same thin objects.','用同一批薄件测试新布局。'),
    diagnosis:tr('The thin objects return to their earlier layouts.','把薄件放回上次测试的布局。'),
    vision:tr('Compare the original and updated pickup points. A final check can also stop the grasp.',
@@ -205,7 +268,13 @@
    'Layouts 1–'+(s.start-1)+' use the usual starting positions. In layouts '+s.start+'–'+m+', objects start an extra '+s.mm+' mm off target. ',
    '布局 1–'+(s.start-1)+' 使用常规起始位置，布局 '+s.start+'–'+m+' 额外偏移 '+s.mm+' 毫米。'
   ):'';
-  $('retention-note').textContent=study==='vision'
+  $('retention-note').textContent=group.load
+   ? split+tr('The two conditions use matching layouts. A grasp can fail before the scheduled push.',
+        '有推和无推使用相同布局。抓取可能在预定施力前就已失败。')
+   : study==='hard'
+   ? tr('Each object has a new grip. The repeat uses the same grip on the same eight layouts.',
+        '三件物体各选出一种新抓法。复跑沿用相同抓法和同一批常规布局。')
+   : study==='vision'
    ? split+tr('All attempts count toward the placement rate, including skipped grasps. There were no pushes.',
         '拒抓也计入放稳率的分母。这组测试不施加推力。')
    : tr('Layouts match across conditions. Some grasps failed before the push. The two force controls kept closure unchanged throughout these holds. Repeat runs show how much results can vary.',

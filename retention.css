@@ -13,7 +13,8 @@
 .retention-grid h4{margin:0;font-size:clamp(19px,1.64vw,25px);line-height:1.3;font-weight:600;text-wrap:balance}
 .retention-note,#retention-legend{font-size:14px;color:var(--muted);text-wrap:pretty}
 .retention-note{margin-top:6px}
-#retention-note{margin-top:15px;max-width:65ch}
+#retention-note,#retention-peak{max-width:65ch}
+#retention-peak,#retention-peak[hidden]+#retention-note{margin-top:15px}
 #retention-chart,#retention-counts,#retention-trials{margin-top:14px}
 .rt-chart-row{display:grid;align-items:center;grid-template-columns:minmax(0,1.32fr) repeat(var(--conditions),minmax(0,1fr));column-gap:5%;width:100%;text-align:right;padding:11px 10px;border-bottom:1px solid var(--line);font-size:15px}
 .rt-chart-row:first-child{color:var(--muted);padding-block:4px 8px;font-size:14px}
@@ -24,10 +25,16 @@
 .rt-chart-row[aria-pressed=true]:hover{background:#1c304e}
 .rt-chart-row i{display:block;height:6px;background:#2c3546;margin-top:4px}
 .rt-chart-row i i{background:currentColor}
+.rt-load-key{color:#ffc381}
+.rt-load button.rt-chart-row{padding-block:8px}
+.rt-load .rt-chart-row>span:not(:first-child){line-height:1.22}
+.rt-load .rt-chart-row i{height:4px;margin-top:3px}
+.rt-load small{display:block;font-size:14px;margin-top:6px}
 .rt-push{color:#9fc6ff}
 .rt-quiet{color:#c5d0db}
-#retention-counts thead{font-size:14px;line-height:1.32;background:none;color:var(--muted)}
-#retention-counts th,#retention-counts td{padding:7px 6px;white-space:nowrap}
+:is(#retention-counts,#retention-split) thead{font-size:14px;line-height:1.32;background:none;color:var(--muted)}
+:is(#retention-counts,#retention-split) :is(th,td){padding:7px 6px;white-space:nowrap}
+#retention-split{margin-top:20px}
 #retention-counts tbody td:nth-child(4){font-weight:600;color:var(--mint)}
 #retention-trials{--object:23%;--condition:83px;font-size:14px}
 .rt-object,.rt-head{display:grid;grid-template-columns:var(--object) minmax(0,1fr);align-items:center}
@@ -67,8 +74,8 @@
  #retention-context{margin-top:14px;font-size:15px}
  .retention-grid{margin-top:18px}
  .rt-chart-row{column-gap:5%;padding-inline:6px;font-size:14px}
- #retention-counts :is(th,td){padding-inline:3px;font-size:14px}
- #retention-counts thead th{font-size:13px}
+ :is(#retention-counts,#retention-split) :is(th,td){padding-inline:3px;font-size:14px}
+ :is(#retention-counts,#retention-split) thead th{font-size:13px}
  #retention-trials{--object:0%;--condition:73px;font-size:13px}
  .rt-object{display:block}
  .rt-object strong{display:block;margin-bottom:6px;font-size:14px}
@@ -83,8 +90,8 @@
  .rt-chart-row{column-gap:3%}
  .rt-chart-row:first-child{font-size:13px}
  .rt-chart-row .rt-all,.rt-chart-row:has(.rt-all) .rt-quiet,.rt-chart-row:has(.rt-all) .rt-push{font-size:13px}
- #retention-counts :is(th,td){padding-inline:1px;font-size:13px}
- #retention-counts thead th{white-space:normal;vertical-align:bottom}
+ :is(#retention-counts,#retention-split) :is(th,td){padding-inline:1px;font-size:13px}
+ :is(#retention-counts,#retention-split) thead th{white-space:normal;vertical-align:bottom}
  #retention-trials{--condition:68px}
  .rt-head,.rt-line{gap:2px}
 }
