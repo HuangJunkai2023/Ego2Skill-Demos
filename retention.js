@@ -4,7 +4,7 @@
  if (!data) return;
  const tabs=[...$('retention-tabs').children];
  const groups=new Map();
- const choices={joint:'both',confirm:'both',hard:'low',transfer:'new',diagnosis:'old',vision:'check'};
+ const choices={carry:'limit',joint:'both',confirm:'both',hard:'low',transfer:'new',diagnosis:'old',vision:'check'};
  const name=o=>tr(o.en,o.zh);
  const label=push=>push?tr('With push','有推力'):tr('No push','无推力');
  const text=(tag,value,cls)=>{
@@ -20,7 +20,8 @@
  function paired(rows,key) {
   if (!Array.isArray(rows)||!rows.length) return;
   const vision=key==='vision';
-  const load=key==='joint'||key==='confirm';
+  const carry=key==='carry';
+  const load=carry||key==='joint'||key==='confirm';
   const objects=rows[0]?.items;
   if (!Array.isArray(objects)||!objects.length||!objects.every(named)) return;
   const layouts=objects[0].seq?.length;
@@ -40,6 +41,11 @@
    if (![lift,hold].every(Number.isInteger)||lift<hold||lift<lifted||hold<held||
        lift>lifted+unsafe||hold>held+unsafe||lift-lifted<hold-held||
        (unsafe&&(r.lift==null||r.hold==null))) return;
+   if (carry) {
+    // Safety failures can mask which stage the hand reached.
+    const moved=count(seq,'RP');
+    if (!Number.isInteger(r.move)||r.move<moved||r.move-moved>hold-held) return;
+   }
    const pair=byId.get(r.id)||new Map();
    if (pair.has(r.push)) return;
    pair.set(r.push,{...r,lift,hold,placed,skipped});
@@ -54,12 +60,14 @@
   const {start,mm}=data.visionOffset||{};
   const shift=(vision||load)&&Number.isInteger(start)&&start>1&&start<=layouts&&Number.isFinite(mm)&&mm>0
    ? {start,mm}:null;
-  return {objects,layouts,n,variants,order,shift,load,peakMax:load?Math.max(...rows.map(r=>r.peak)):0};
+  return {objects,layouts,n,variants,order,shift,load,carry,peakMax:load?Math.max(...rows.map(r=>r.peak)):0};
  }
 
+ const batches=[paired(data.carry,'carry'),paired(data.carryRepeat,'carry')];
+ let batch=batches.findIndex(Boolean);
  for (const tab of tabs) {
   const key=tab.dataset.study;
-  const parsed=paired(data[key],key);
+  const parsed=key==='carry'?batches[batch]:paired(data[key],key);
   tab.hidden=!parsed;
   if (!parsed) continue;
   groups.set(key,parsed);
@@ -67,9 +75,21 @@
   tab.onclick=()=>{study=key; render()};
  }
  if (!groups.size) return;
- // A shared load scale keeps bar lengths comparable when switching tests.
- const peakScale=Math.ceil(Math.max(1,...Array.from(groups.values(),g=>g.peakMax))/10)*10;
+ // Only share a load scale between comparisons with the same sampling window.
+ const scale=peak=>Math.ceil(Math.max(1,peak)/10)*10;
+ const gripScale=scale(Math.max(...Array.from(groups.values(),g=>g.carry?0:g.peakMax)));
+ const carryScale=scale(Math.max(...batches.map(g=>g?.peakMax??0)));
  let study=groups.keys().next().value;
+ const current=()=>study==='carry'?batches[batch]:groups.get(study);
+ const batchButtons=[...document.querySelectorAll('#retention-batches button')];
+ batchButtons.forEach((button,i)=>{
+  button.onclick=()=>{
+   if (!batches[i]) return;
+   batch=i;
+   if (!current().variants.has(choices.carry)) choices.carry=current().variants.keys().next().value;
+   render();
+  };
+ });
  const condition=r=>r.push?'rt-push':'rt-quiet';
 
  function bar(percent) {
@@ -87,8 +107,9 @@
   });
  }
 
- function chart({variants,n,order,shift,layouts,load}) {
+ function chart({variants,n,order,shift,layouts,load,carry}) {
   const grid=$('retention-chart');
+  const peakScale=carry?carryScale:gripScale;
   const split=shift&&!load;
   const columns=split
    ? [[tr('All','全部'),'rt-all'],['1–'+(shift.start-1),'rt-quiet'],[shift.start+'–'+layouts,'rt-push']]
@@ -96,17 +117,23 @@
   $('retention-rate').textContent=tr('Stable placements','放稳率');
   if (load) {
    $('retention-rate').textContent=tr('Placement rate','放稳率');
-   $('retention-rate').append(text('span',tr(' and peak load (P95)','与峰值载荷（P95）'),'rt-load-key'));
-   $('retention-peak').textContent=tr(
-    'Orange bars span 0–'+peakScale+' N. P95 is the 95th percentile of peak loads across all attempts. Five-finger totals sampled at 20 Hz during closing, lifting and holding can include table contact.',
-    '橙色条的量程为 0–'+peakScale+' N。P95 取所有试次载荷峰值的第 95 百分位数。闭合、抬起和保持期间，每秒采样 20 次五指总载荷，可能包含桌面接触力。'
-   );
+   const metric=carry?tr(' and peak carry load (P95)','与搬运峰值载荷（P95）')
+                     :tr(' and peak load (P95)','与峰值载荷（P95）');
+   $('retention-rate').append(text('span',metric,'rt-load-key'));
+   const scaleNote=tr('Orange bars span 0–'+peakScale+' N. ','橙色条的量程为 0–'+peakScale+' N。');
+   $('retention-peak').textContent=scaleNote+(carry?tr(
+    'P95 is the 95th percentile of peak five-finger loads during the carry window. Every attempt counts, even if the object fell before the hand moved.',
+    'P95 取搬运期间五指总载荷峰值的第 95 百分位数。所有试次都计入，包括搬运前物体已掉落的试次。'
+   ):tr(
+    'P95 is the 95th percentile of peak loads across all attempts. Five-finger totals sampled at 20 Hz during closing, lifting and holding can include table contact.',
+    'P95 取所有试次载荷峰值的第 95 百分位数。闭合、抬起和保持期间，每秒采样 20 次五指总载荷，可能包含桌面接触力。'
+   ));
   }
   $('retention-peak').hidden=!load;
   grid.classList.toggle('rt-load',load);
   grid.style.setProperty('--conditions',columns.length);
   const header=text('div','','rt-chart-row');
-  header.append(text('span',study==='vision'?tr('Approach','起抓方式'):tr('Grip','抓法')));
+  header.append(text('span',carry?tr('Carry','搬运方式'):study==='vision'?tr('Approach','起抓方式'):tr('Grip','抓法')));
   columns.forEach(([title,cls])=>header.append(text('span',title,cls)));
   grid.replaceChildren(header);
   for (const [id,runs] of variants) {
@@ -131,7 +158,8 @@
      const meter=text('small',reading,'rt-load-key');
      meter.append(bar(100*peak/peakScale));
      cell.append(meter);
-     description+=tr(' placed, P95 peak load ',' 放稳，峰值载荷 P95 ')+reading;
+     description+=(carry?tr(' placed, P95 peak carry load ',' 放稳，搬运峰值载荷 P95 ')
+                        :tr(' placed, P95 peak load ',' 放稳，峰值载荷 P95 '))+reading;
     }
     btn.append(cell);
     labels.push(description);
@@ -166,12 +194,14 @@
   }
  }
 
- function counts(rows,n) {
+ function counts(rows,{n,carry}) {
   const table=$('retention-counts');
   const skip=study==='vision'||rows.some(r=>r.skipped>0);
   table.replaceChildren();
   const head=table.createTHead().insertRow();
-  const columns=tr(['Condition','Lifted','Held 50 s','Placed'],['条件','抬起','保持 50 秒','放稳']);
+  const columns=tr([carry?'Test':'Condition','Lifted','Held 50\u00a0s'],['条件','抬起','保持 50\u00a0秒']);
+  if (carry) columns.push(tr('Carried','搬运'));
+  columns.push(tr('Placed','放稳'));
   if (skip) columns.push(tr('Skipped','拒抓'));
   for (const key of columns) {
    const th=text('th',key);
@@ -184,7 +214,10 @@
    const th=text('th',label(r.push),condition(r));
    th.scope='row';
    row.append(th);
-   for (const v of [r.lift,r.hold,r.placed]) row.insertCell().textContent=v+'/'+n;
+   for (const v of carry?[r.lift,r.hold,r.move]:[r.lift,r.hold]) row.insertCell().textContent=v+'/'+n;
+   const placed=row.insertCell();
+   placed.className='rt-placed';
+   placed.textContent=r.placed+'/'+n;
    if (skip) row.insertCell().textContent=r.skipped;
   }
  }
@@ -233,22 +266,27 @@
  }
 
  function show() {
-  const group=groups.get(study);
+  const group=current();
   const id=choices[study];
   const rows=group.variants.get(id);
   for (const button of $('retention-chart').querySelectorAll('button'))
    button.setAttribute('aria-pressed',String(button.dataset.choice===id));
   const title=name(rows[0]);
   $('retention-picked').textContent=title+tr('\u00a0· Outcomes',' · 各阶段次数');
-  counts(rows,group.n);
+  counts(rows,group);
   matrix(rows,group);
   placements(rows,group);
  }
  function render() {
   for (const tab of tabs) tab.setAttribute('aria-pressed',String(tab.dataset.study===study));
-  const group=groups.get(study);
+  const group=current();
+  const bothBatches=batches.every(Boolean);
+  if (batchButtons.length) $('retention-batches').hidden=!group.carry||!bothBatches;
+  batchButtons.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===batch)));
   const k=group.objects.length, m=group.layouts, s=group.shift;
   const description={
+   carry:tr('After a 50-second hold, the hand has 1.6 seconds to carry the object. Faster runs wait at the destination before lowering it.',
+            '各组保持 50 秒后开始搬运，1.6 秒后统一下放。快速组提前到达，在目标上方等待。'),
    joint:tr('The combined grasp uses a reselected grip and an updated pickup point.',
             '组合测试同时重选抓姿并更新起抓位置。'),
    confirm:tr('Compare how often the hand places an object and how much force it uses in a separate retest.',
@@ -260,7 +298,8 @@
    vision:tr('Compare the original and updated pickup points. A final check can also stop the grasp.',
              '比较按原位抓取和重新定位后抓取的表现。额外复核可让机械手放弃抓取。')
   };
-  $('retention-context').textContent=description[study]+tr(
+  const prefix=group.carry&&!bothBatches?tr('Layout set '+(batch+1)+' · ','第 '+(batch+1)+' 批布局 · '):'';
+  $('retention-context').textContent=prefix+description[study]+tr(
    ' Each condition tests '+k+' objects across '+m+' simulated layouts.',
    '每种条件下测试 '+k+' 件物体，每件 '+m+' 个仿真布局。'
   );

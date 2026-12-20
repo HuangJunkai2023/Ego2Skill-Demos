@@ -1,4 +1,900 @@
 Simulation,Condition,Push scheduled,Object,Layout,Extra offset (mm),Outcome
+Transport test 1,Original closure,Yes,Banana,1,0,Placed
+Transport test 1,Original closure,Yes,Banana,2,0,Placed
+Transport test 1,Original closure,Yes,Banana,3,0,Placed
+Transport test 1,Original closure,Yes,Banana,4,0,Placed
+Transport test 1,Original closure,Yes,Banana,5,10,Placed
+Transport test 1,Original closure,Yes,Banana,6,10,Placed
+Transport test 1,Original closure,Yes,Banana,7,10,Placed
+Transport test 1,Original closure,Yes,Banana,8,10,Placed
+Transport test 1,Original closure,Yes,Sponge,1,0,Placed
+Transport test 1,Original closure,Yes,Sponge,2,0,Lift failed
+Transport test 1,Original closure,Yes,Sponge,3,0,Placement failed
+Transport test 1,Original closure,Yes,Sponge,4,0,Placed
+Transport test 1,Original closure,Yes,Sponge,5,10,Placed
+Transport test 1,Original closure,Yes,Sponge,6,10,Hold failed
+Transport test 1,Original closure,Yes,Sponge,7,10,Hold failed
+Transport test 1,Original closure,Yes,Sponge,8,10,Placed
+Transport test 1,Original closure,Yes,Power drill,1,0,Hold failed
+Transport test 1,Original closure,Yes,Power drill,2,0,Placed
+Transport test 1,Original closure,Yes,Power drill,3,0,Placed
+Transport test 1,Original closure,Yes,Power drill,4,0,Placed
+Transport test 1,Original closure,Yes,Power drill,5,10,Placed
+Transport test 1,Original closure,Yes,Power drill,6,10,Placed
+Transport test 1,Original closure,Yes,Power drill,7,10,Placed
+Transport test 1,Original closure,Yes,Power drill,8,10,Placed
+Transport test 1,Original closure,Yes,Clamp,1,0,Hold failed
+Transport test 1,Original closure,Yes,Clamp,2,0,Lift failed
+Transport test 1,Original closure,Yes,Clamp,3,0,Placed
+Transport test 1,Original closure,Yes,Clamp,4,0,Placed
+Transport test 1,Original closure,Yes,Clamp,5,10,Placed
+Transport test 1,Original closure,Yes,Clamp,6,10,Placed
+Transport test 1,Original closure,Yes,Clamp,7,10,Lift failed
+Transport test 1,Original closure,Yes,Clamp,8,10,Hold failed
+Transport test 1,Original closure,No,Banana,1,0,Placed
+Transport test 1,Original closure,No,Banana,2,0,Placed
+Transport test 1,Original closure,No,Banana,3,0,Placed
+Transport test 1,Original closure,No,Banana,4,0,Placed
+Transport test 1,Original closure,No,Banana,5,10,Placed
+Transport test 1,Original closure,No,Banana,6,10,Placed
+Transport test 1,Original closure,No,Banana,7,10,Placed
+Transport test 1,Original closure,No,Banana,8,10,Placed
+Transport test 1,Original closure,No,Sponge,1,0,Placed
+Transport test 1,Original closure,No,Sponge,2,0,Lift failed
+Transport test 1,Original closure,No,Sponge,3,0,Placed
+Transport test 1,Original closure,No,Sponge,4,0,Placed
+Transport test 1,Original closure,No,Sponge,5,10,Placed
+Transport test 1,Original closure,No,Sponge,6,10,Placed
+Transport test 1,Original closure,No,Sponge,7,10,Placement failed
+Transport test 1,Original closure,No,Sponge,8,10,Placed
+Transport test 1,Original closure,No,Power drill,1,0,Hold failed
+Transport test 1,Original closure,No,Power drill,2,0,Placed
+Transport test 1,Original closure,No,Power drill,3,0,Placed
+Transport test 1,Original closure,No,Power drill,4,0,Placed
+Transport test 1,Original closure,No,Power drill,5,10,Placed
+Transport test 1,Original closure,No,Power drill,6,10,Placed
+Transport test 1,Original closure,No,Power drill,7,10,Placed
+Transport test 1,Original closure,No,Power drill,8,10,Placed
+Transport test 1,Original closure,No,Clamp,1,0,Placed
+Transport test 1,Original closure,No,Clamp,2,0,Lift failed
+Transport test 1,Original closure,No,Clamp,3,0,Placed
+Transport test 1,Original closure,No,Clamp,4,0,Placed
+Transport test 1,Original closure,No,Clamp,5,10,Placed
+Transport test 1,Original closure,No,Clamp,6,10,Placed
+Transport test 1,Original closure,No,Clamp,7,10,Lift failed
+Transport test 1,Original closure,No,Clamp,8,10,Placed
+Transport test 1,Load response,Yes,Banana,1,0,Placed
+Transport test 1,Load response,Yes,Banana,2,0,Placed
+Transport test 1,Load response,Yes,Banana,3,0,Placed
+Transport test 1,Load response,Yes,Banana,4,0,Placed
+Transport test 1,Load response,Yes,Banana,5,10,Placed
+Transport test 1,Load response,Yes,Banana,6,10,Placed
+Transport test 1,Load response,Yes,Banana,7,10,Placed
+Transport test 1,Load response,Yes,Banana,8,10,Placed
+Transport test 1,Load response,Yes,Sponge,1,0,Placed
+Transport test 1,Load response,Yes,Sponge,2,0,Lift failed
+Transport test 1,Load response,Yes,Sponge,3,0,Placed
+Transport test 1,Load response,Yes,Sponge,4,0,Placed
+Transport test 1,Load response,Yes,Sponge,5,10,Placed
+Transport test 1,Load response,Yes,Sponge,6,10,Hold failed
+Transport test 1,Load response,Yes,Sponge,7,10,Hold failed
+Transport test 1,Load response,Yes,Sponge,8,10,Hold failed
+Transport test 1,Load response,Yes,Power drill,1,0,Lift failed
+Transport test 1,Load response,Yes,Power drill,2,0,Placed
+Transport test 1,Load response,Yes,Power drill,3,0,Placed
+Transport test 1,Load response,Yes,Power drill,4,0,Placed
+Transport test 1,Load response,Yes,Power drill,5,10,Placed
+Transport test 1,Load response,Yes,Power drill,6,10,Placed
+Transport test 1,Load response,Yes,Power drill,7,10,Placed
+Transport test 1,Load response,Yes,Power drill,8,10,Placed
+Transport test 1,Load response,Yes,Clamp,1,0,Hold failed
+Transport test 1,Load response,Yes,Clamp,2,0,Hold failed
+Transport test 1,Load response,Yes,Clamp,3,0,Placed
+Transport test 1,Load response,Yes,Clamp,4,0,Placed
+Transport test 1,Load response,Yes,Clamp,5,10,Placed
+Transport test 1,Load response,Yes,Clamp,6,10,Placed
+Transport test 1,Load response,Yes,Clamp,7,10,Lift failed
+Transport test 1,Load response,Yes,Clamp,8,10,Hold failed
+Transport test 1,Load response,No,Banana,1,0,Placed
+Transport test 1,Load response,No,Banana,2,0,Placed
+Transport test 1,Load response,No,Banana,3,0,Placed
+Transport test 1,Load response,No,Banana,4,0,Placed
+Transport test 1,Load response,No,Banana,5,10,Placed
+Transport test 1,Load response,No,Banana,6,10,Placed
+Transport test 1,Load response,No,Banana,7,10,Placed
+Transport test 1,Load response,No,Banana,8,10,Placed
+Transport test 1,Load response,No,Sponge,1,0,Placed
+Transport test 1,Load response,No,Sponge,2,0,Lift failed
+Transport test 1,Load response,No,Sponge,3,0,Transfer failed
+Transport test 1,Load response,No,Sponge,4,0,Placed
+Transport test 1,Load response,No,Sponge,5,10,Placed
+Transport test 1,Load response,No,Sponge,6,10,Placed
+Transport test 1,Load response,No,Sponge,7,10,Placed
+Transport test 1,Load response,No,Sponge,8,10,Placed
+Transport test 1,Load response,No,Power drill,1,0,Lift failed
+Transport test 1,Load response,No,Power drill,2,0,Placed
+Transport test 1,Load response,No,Power drill,3,0,Placed
+Transport test 1,Load response,No,Power drill,4,0,Placed
+Transport test 1,Load response,No,Power drill,5,10,Placed
+Transport test 1,Load response,No,Power drill,6,10,Placed
+Transport test 1,Load response,No,Power drill,7,10,Placed
+Transport test 1,Load response,No,Power drill,8,10,Placed
+Transport test 1,Load response,No,Clamp,1,0,Placed
+Transport test 1,Load response,No,Clamp,2,0,Hold failed
+Transport test 1,Load response,No,Clamp,3,0,Placed
+Transport test 1,Load response,No,Clamp,4,0,Placed
+Transport test 1,Load response,No,Clamp,5,10,Placed
+Transport test 1,Load response,No,Clamp,6,10,Placed
+Transport test 1,Load response,No,Clamp,7,10,Lift failed
+Transport test 1,Load response,No,Clamp,8,10,Placed
+Transport test 1,Load response repeat,Yes,Banana,1,0,Placed
+Transport test 1,Load response repeat,Yes,Banana,2,0,Placed
+Transport test 1,Load response repeat,Yes,Banana,3,0,Placed
+Transport test 1,Load response repeat,Yes,Banana,4,0,Placed
+Transport test 1,Load response repeat,Yes,Banana,5,10,Placed
+Transport test 1,Load response repeat,Yes,Banana,6,10,Placed
+Transport test 1,Load response repeat,Yes,Banana,7,10,Placed
+Transport test 1,Load response repeat,Yes,Banana,8,10,Placed
+Transport test 1,Load response repeat,Yes,Sponge,1,0,Placed
+Transport test 1,Load response repeat,Yes,Sponge,2,0,Lift failed
+Transport test 1,Load response repeat,Yes,Sponge,3,0,Transfer failed
+Transport test 1,Load response repeat,Yes,Sponge,4,0,Placed
+Transport test 1,Load response repeat,Yes,Sponge,5,10,Placed
+Transport test 1,Load response repeat,Yes,Sponge,6,10,Hold failed
+Transport test 1,Load response repeat,Yes,Sponge,7,10,Hold failed
+Transport test 1,Load response repeat,Yes,Sponge,8,10,Hold failed
+Transport test 1,Load response repeat,Yes,Power drill,1,0,Lift failed
+Transport test 1,Load response repeat,Yes,Power drill,2,0,Placed
+Transport test 1,Load response repeat,Yes,Power drill,3,0,Placed
+Transport test 1,Load response repeat,Yes,Power drill,4,0,Placed
+Transport test 1,Load response repeat,Yes,Power drill,5,10,Placed
+Transport test 1,Load response repeat,Yes,Power drill,6,10,Placed
+Transport test 1,Load response repeat,Yes,Power drill,7,10,Placed
+Transport test 1,Load response repeat,Yes,Power drill,8,10,Placed
+Transport test 1,Load response repeat,Yes,Clamp,1,0,Hold failed
+Transport test 1,Load response repeat,Yes,Clamp,2,0,Hold failed
+Transport test 1,Load response repeat,Yes,Clamp,3,0,Placed
+Transport test 1,Load response repeat,Yes,Clamp,4,0,Placed
+Transport test 1,Load response repeat,Yes,Clamp,5,10,Placed
+Transport test 1,Load response repeat,Yes,Clamp,6,10,Placed
+Transport test 1,Load response repeat,Yes,Clamp,7,10,Lift failed
+Transport test 1,Load response repeat,Yes,Clamp,8,10,Hold failed
+Transport test 1,Load response repeat,No,Banana,1,0,Placed
+Transport test 1,Load response repeat,No,Banana,2,0,Placed
+Transport test 1,Load response repeat,No,Banana,3,0,Placed
+Transport test 1,Load response repeat,No,Banana,4,0,Placed
+Transport test 1,Load response repeat,No,Banana,5,10,Placed
+Transport test 1,Load response repeat,No,Banana,6,10,Placed
+Transport test 1,Load response repeat,No,Banana,7,10,Placed
+Transport test 1,Load response repeat,No,Banana,8,10,Placed
+Transport test 1,Load response repeat,No,Sponge,1,0,Placed
+Transport test 1,Load response repeat,No,Sponge,2,0,Lift failed
+Transport test 1,Load response repeat,No,Sponge,3,0,Transfer failed
+Transport test 1,Load response repeat,No,Sponge,4,0,Placed
+Transport test 1,Load response repeat,No,Sponge,5,10,Placed
+Transport test 1,Load response repeat,No,Sponge,6,10,Placed
+Transport test 1,Load response repeat,No,Sponge,7,10,Placement failed
+Transport test 1,Load response repeat,No,Sponge,8,10,Placed
+Transport test 1,Load response repeat,No,Power drill,1,0,Lift failed
+Transport test 1,Load response repeat,No,Power drill,2,0,Placed
+Transport test 1,Load response repeat,No,Power drill,3,0,Placed
+Transport test 1,Load response repeat,No,Power drill,4,0,Placed
+Transport test 1,Load response repeat,No,Power drill,5,10,Placed
+Transport test 1,Load response repeat,No,Power drill,6,10,Placed
+Transport test 1,Load response repeat,No,Power drill,7,10,Placed
+Transport test 1,Load response repeat,No,Power drill,8,10,Placed
+Transport test 1,Load response repeat,No,Clamp,1,0,Placed
+Transport test 1,Load response repeat,No,Clamp,2,0,Hold failed
+Transport test 1,Load response repeat,No,Clamp,3,0,Placed
+Transport test 1,Load response repeat,No,Clamp,4,0,Placed
+Transport test 1,Load response repeat,No,Clamp,5,10,Placed
+Transport test 1,Load response repeat,No,Clamp,6,10,Placed
+Transport test 1,Load response repeat,No,Clamp,7,10,Lift failed
+Transport test 1,Load response repeat,No,Clamp,8,10,Placed
+Transport test 1,Slower transfer,Yes,Banana,1,0,Placed
+Transport test 1,Slower transfer,Yes,Banana,2,0,Placed
+Transport test 1,Slower transfer,Yes,Banana,3,0,Placed
+Transport test 1,Slower transfer,Yes,Banana,4,0,Placed
+Transport test 1,Slower transfer,Yes,Banana,5,10,Placed
+Transport test 1,Slower transfer,Yes,Banana,6,10,Placed
+Transport test 1,Slower transfer,Yes,Banana,7,10,Placed
+Transport test 1,Slower transfer,Yes,Banana,8,10,Placed
+Transport test 1,Slower transfer,Yes,Sponge,1,0,Placed
+Transport test 1,Slower transfer,Yes,Sponge,2,0,Lift failed
+Transport test 1,Slower transfer,Yes,Sponge,3,0,Transfer failed
+Transport test 1,Slower transfer,Yes,Sponge,4,0,Placed
+Transport test 1,Slower transfer,Yes,Sponge,5,10,Placed
+Transport test 1,Slower transfer,Yes,Sponge,6,10,Hold failed
+Transport test 1,Slower transfer,Yes,Sponge,7,10,Hold failed
+Transport test 1,Slower transfer,Yes,Sponge,8,10,Transfer failed
+Transport test 1,Slower transfer,Yes,Power drill,1,0,Lift failed
+Transport test 1,Slower transfer,Yes,Power drill,2,0,Placed
+Transport test 1,Slower transfer,Yes,Power drill,3,0,Placed
+Transport test 1,Slower transfer,Yes,Power drill,4,0,Placed
+Transport test 1,Slower transfer,Yes,Power drill,5,10,Placed
+Transport test 1,Slower transfer,Yes,Power drill,6,10,Placed
+Transport test 1,Slower transfer,Yes,Power drill,7,10,Placed
+Transport test 1,Slower transfer,Yes,Power drill,8,10,Placed
+Transport test 1,Slower transfer,Yes,Clamp,1,0,Hold failed
+Transport test 1,Slower transfer,Yes,Clamp,2,0,Hold failed
+Transport test 1,Slower transfer,Yes,Clamp,3,0,Placed
+Transport test 1,Slower transfer,Yes,Clamp,4,0,Placed
+Transport test 1,Slower transfer,Yes,Clamp,5,10,Placed
+Transport test 1,Slower transfer,Yes,Clamp,6,10,Placed
+Transport test 1,Slower transfer,Yes,Clamp,7,10,Lift failed
+Transport test 1,Slower transfer,Yes,Clamp,8,10,Hold failed
+Transport test 1,Slower transfer,No,Banana,1,0,Placed
+Transport test 1,Slower transfer,No,Banana,2,0,Placed
+Transport test 1,Slower transfer,No,Banana,3,0,Placed
+Transport test 1,Slower transfer,No,Banana,4,0,Placed
+Transport test 1,Slower transfer,No,Banana,5,10,Placed
+Transport test 1,Slower transfer,No,Banana,6,10,Placed
+Transport test 1,Slower transfer,No,Banana,7,10,Placed
+Transport test 1,Slower transfer,No,Banana,8,10,Placed
+Transport test 1,Slower transfer,No,Sponge,1,0,Placed
+Transport test 1,Slower transfer,No,Sponge,2,0,Lift failed
+Transport test 1,Slower transfer,No,Sponge,3,0,Transfer failed
+Transport test 1,Slower transfer,No,Sponge,4,0,Placed
+Transport test 1,Slower transfer,No,Sponge,5,10,Placed
+Transport test 1,Slower transfer,No,Sponge,6,10,Placed
+Transport test 1,Slower transfer,No,Sponge,7,10,Placement failed
+Transport test 1,Slower transfer,No,Sponge,8,10,Placed
+Transport test 1,Slower transfer,No,Power drill,1,0,Lift failed
+Transport test 1,Slower transfer,No,Power drill,2,0,Placed
+Transport test 1,Slower transfer,No,Power drill,3,0,Placed
+Transport test 1,Slower transfer,No,Power drill,4,0,Placed
+Transport test 1,Slower transfer,No,Power drill,5,10,Placed
+Transport test 1,Slower transfer,No,Power drill,6,10,Placed
+Transport test 1,Slower transfer,No,Power drill,7,10,Placed
+Transport test 1,Slower transfer,No,Power drill,8,10,Placed
+Transport test 1,Slower transfer,No,Clamp,1,0,Placed
+Transport test 1,Slower transfer,No,Clamp,2,0,Hold failed
+Transport test 1,Slower transfer,No,Clamp,3,0,Placed
+Transport test 1,Slower transfer,No,Clamp,4,0,Placed
+Transport test 1,Slower transfer,No,Clamp,5,10,Placed
+Transport test 1,Slower transfer,No,Clamp,6,10,Placed
+Transport test 1,Slower transfer,No,Clamp,7,10,Lift failed
+Transport test 1,Slower transfer,No,Clamp,8,10,Placed
+Transport test 1,Finger adjustment,Yes,Banana,1,0,Placed
+Transport test 1,Finger adjustment,Yes,Banana,2,0,Placed
+Transport test 1,Finger adjustment,Yes,Banana,3,0,Placed
+Transport test 1,Finger adjustment,Yes,Banana,4,0,Placed
+Transport test 1,Finger adjustment,Yes,Banana,5,10,Placed
+Transport test 1,Finger adjustment,Yes,Banana,6,10,Placed
+Transport test 1,Finger adjustment,Yes,Banana,7,10,Placed
+Transport test 1,Finger adjustment,Yes,Banana,8,10,Placed
+Transport test 1,Finger adjustment,Yes,Sponge,1,0,Placed
+Transport test 1,Finger adjustment,Yes,Sponge,2,0,Lift failed
+Transport test 1,Finger adjustment,Yes,Sponge,3,0,Hold failed
+Transport test 1,Finger adjustment,Yes,Sponge,4,0,Placed
+Transport test 1,Finger adjustment,Yes,Sponge,5,10,Placed
+Transport test 1,Finger adjustment,Yes,Sponge,6,10,Hold failed
+Transport test 1,Finger adjustment,Yes,Sponge,7,10,Hold failed
+Transport test 1,Finger adjustment,Yes,Sponge,8,10,Placed
+Transport test 1,Finger adjustment,Yes,Power drill,1,0,Hold failed
+Transport test 1,Finger adjustment,Yes,Power drill,2,0,Placed
+Transport test 1,Finger adjustment,Yes,Power drill,3,0,Placed
+Transport test 1,Finger adjustment,Yes,Power drill,4,0,Placed
+Transport test 1,Finger adjustment,Yes,Power drill,5,10,Placed
+Transport test 1,Finger adjustment,Yes,Power drill,6,10,Placed
+Transport test 1,Finger adjustment,Yes,Power drill,7,10,Placed
+Transport test 1,Finger adjustment,Yes,Power drill,8,10,Placed
+Transport test 1,Finger adjustment,Yes,Clamp,1,0,Hold failed
+Transport test 1,Finger adjustment,Yes,Clamp,2,0,Hold failed
+Transport test 1,Finger adjustment,Yes,Clamp,3,0,Placed
+Transport test 1,Finger adjustment,Yes,Clamp,4,0,Placed
+Transport test 1,Finger adjustment,Yes,Clamp,5,10,Placed
+Transport test 1,Finger adjustment,Yes,Clamp,6,10,Placed
+Transport test 1,Finger adjustment,Yes,Clamp,7,10,Lift failed
+Transport test 1,Finger adjustment,Yes,Clamp,8,10,Hold failed
+Transport test 1,Finger adjustment,No,Banana,1,0,Placed
+Transport test 1,Finger adjustment,No,Banana,2,0,Placed
+Transport test 1,Finger adjustment,No,Banana,3,0,Placed
+Transport test 1,Finger adjustment,No,Banana,4,0,Placed
+Transport test 1,Finger adjustment,No,Banana,5,10,Placed
+Transport test 1,Finger adjustment,No,Banana,6,10,Placed
+Transport test 1,Finger adjustment,No,Banana,7,10,Placed
+Transport test 1,Finger adjustment,No,Banana,8,10,Placed
+Transport test 1,Finger adjustment,No,Sponge,1,0,Placed
+Transport test 1,Finger adjustment,No,Sponge,2,0,Placement failed
+Transport test 1,Finger adjustment,No,Sponge,3,0,Transfer failed
+Transport test 1,Finger adjustment,No,Sponge,4,0,Placed
+Transport test 1,Finger adjustment,No,Sponge,5,10,Placed
+Transport test 1,Finger adjustment,No,Sponge,6,10,Placed
+Transport test 1,Finger adjustment,No,Sponge,7,10,Transfer failed
+Transport test 1,Finger adjustment,No,Sponge,8,10,Placed
+Transport test 1,Finger adjustment,No,Power drill,1,0,Hold failed
+Transport test 1,Finger adjustment,No,Power drill,2,0,Placed
+Transport test 1,Finger adjustment,No,Power drill,3,0,Placed
+Transport test 1,Finger adjustment,No,Power drill,4,0,Placed
+Transport test 1,Finger adjustment,No,Power drill,5,10,Placed
+Transport test 1,Finger adjustment,No,Power drill,6,10,Placed
+Transport test 1,Finger adjustment,No,Power drill,7,10,Placed
+Transport test 1,Finger adjustment,No,Power drill,8,10,Placed
+Transport test 1,Finger adjustment,No,Clamp,1,0,Placed
+Transport test 1,Finger adjustment,No,Clamp,2,0,Hold failed
+Transport test 1,Finger adjustment,No,Clamp,3,0,Placed
+Transport test 1,Finger adjustment,No,Clamp,4,0,Placed
+Transport test 1,Finger adjustment,No,Clamp,5,10,Placed
+Transport test 1,Finger adjustment,No,Clamp,6,10,Placed
+Transport test 1,Finger adjustment,No,Clamp,7,10,Lift failed
+Transport test 1,Finger adjustment,No,Clamp,8,10,Placed
+Transport test 1,Slower + adjustment,Yes,Banana,1,0,Placed
+Transport test 1,Slower + adjustment,Yes,Banana,2,0,Placed
+Transport test 1,Slower + adjustment,Yes,Banana,3,0,Placed
+Transport test 1,Slower + adjustment,Yes,Banana,4,0,Placed
+Transport test 1,Slower + adjustment,Yes,Banana,5,10,Placed
+Transport test 1,Slower + adjustment,Yes,Banana,6,10,Placed
+Transport test 1,Slower + adjustment,Yes,Banana,7,10,Placed
+Transport test 1,Slower + adjustment,Yes,Banana,8,10,Placed
+Transport test 1,Slower + adjustment,Yes,Sponge,1,0,Placed
+Transport test 1,Slower + adjustment,Yes,Sponge,2,0,Hold failed
+Transport test 1,Slower + adjustment,Yes,Sponge,3,0,Hold failed
+Transport test 1,Slower + adjustment,Yes,Sponge,4,0,Placed
+Transport test 1,Slower + adjustment,Yes,Sponge,5,10,Placed
+Transport test 1,Slower + adjustment,Yes,Sponge,6,10,Hold failed
+Transport test 1,Slower + adjustment,Yes,Sponge,7,10,Hold failed
+Transport test 1,Slower + adjustment,Yes,Sponge,8,10,Hold failed
+Transport test 1,Slower + adjustment,Yes,Power drill,1,0,Hold failed
+Transport test 1,Slower + adjustment,Yes,Power drill,2,0,Placed
+Transport test 1,Slower + adjustment,Yes,Power drill,3,0,Placed
+Transport test 1,Slower + adjustment,Yes,Power drill,4,0,Placed
+Transport test 1,Slower + adjustment,Yes,Power drill,5,10,Placed
+Transport test 1,Slower + adjustment,Yes,Power drill,6,10,Placed
+Transport test 1,Slower + adjustment,Yes,Power drill,7,10,Placed
+Transport test 1,Slower + adjustment,Yes,Power drill,8,10,Placed
+Transport test 1,Slower + adjustment,Yes,Clamp,1,0,Hold failed
+Transport test 1,Slower + adjustment,Yes,Clamp,2,0,Hold failed
+Transport test 1,Slower + adjustment,Yes,Clamp,3,0,Placed
+Transport test 1,Slower + adjustment,Yes,Clamp,4,0,Placed
+Transport test 1,Slower + adjustment,Yes,Clamp,5,10,Placed
+Transport test 1,Slower + adjustment,Yes,Clamp,6,10,Placed
+Transport test 1,Slower + adjustment,Yes,Clamp,7,10,Lift failed
+Transport test 1,Slower + adjustment,Yes,Clamp,8,10,Hold failed
+Transport test 1,Slower + adjustment,No,Banana,1,0,Placed
+Transport test 1,Slower + adjustment,No,Banana,2,0,Placed
+Transport test 1,Slower + adjustment,No,Banana,3,0,Placed
+Transport test 1,Slower + adjustment,No,Banana,4,0,Placed
+Transport test 1,Slower + adjustment,No,Banana,5,10,Placed
+Transport test 1,Slower + adjustment,No,Banana,6,10,Placed
+Transport test 1,Slower + adjustment,No,Banana,7,10,Placed
+Transport test 1,Slower + adjustment,No,Banana,8,10,Placed
+Transport test 1,Slower + adjustment,No,Sponge,1,0,Placed
+Transport test 1,Slower + adjustment,No,Sponge,2,0,Placement failed
+Transport test 1,Slower + adjustment,No,Sponge,3,0,Transfer failed
+Transport test 1,Slower + adjustment,No,Sponge,4,0,Placed
+Transport test 1,Slower + adjustment,No,Sponge,5,10,Placed
+Transport test 1,Slower + adjustment,No,Sponge,6,10,Placed
+Transport test 1,Slower + adjustment,No,Sponge,7,10,Transfer failed
+Transport test 1,Slower + adjustment,No,Sponge,8,10,Placed
+Transport test 1,Slower + adjustment,No,Power drill,1,0,Hold failed
+Transport test 1,Slower + adjustment,No,Power drill,2,0,Placed
+Transport test 1,Slower + adjustment,No,Power drill,3,0,Placed
+Transport test 1,Slower + adjustment,No,Power drill,4,0,Placed
+Transport test 1,Slower + adjustment,No,Power drill,5,10,Placed
+Transport test 1,Slower + adjustment,No,Power drill,6,10,Placed
+Transport test 1,Slower + adjustment,No,Power drill,7,10,Placed
+Transport test 1,Slower + adjustment,No,Power drill,8,10,Placed
+Transport test 1,Slower + adjustment,No,Clamp,1,0,Placed
+Transport test 1,Slower + adjustment,No,Clamp,2,0,Hold failed
+Transport test 1,Slower + adjustment,No,Clamp,3,0,Placed
+Transport test 1,Slower + adjustment,No,Clamp,4,0,Placed
+Transport test 1,Slower + adjustment,No,Clamp,5,10,Placed
+Transport test 1,Slower + adjustment,No,Clamp,6,10,Placed
+Transport test 1,Slower + adjustment,No,Clamp,7,10,Lift failed
+Transport test 1,Slower + adjustment,No,Clamp,8,10,Placement failed
+Transport test 1,Fixed easing,Yes,Banana,1,0,Placed
+Transport test 1,Fixed easing,Yes,Banana,2,0,Placed
+Transport test 1,Fixed easing,Yes,Banana,3,0,Placed
+Transport test 1,Fixed easing,Yes,Banana,4,0,Placed
+Transport test 1,Fixed easing,Yes,Banana,5,10,Placed
+Transport test 1,Fixed easing,Yes,Banana,6,10,Placed
+Transport test 1,Fixed easing,Yes,Banana,7,10,Placed
+Transport test 1,Fixed easing,Yes,Banana,8,10,Placed
+Transport test 1,Fixed easing,Yes,Sponge,1,0,Placed
+Transport test 1,Fixed easing,Yes,Sponge,2,0,Hold failed
+Transport test 1,Fixed easing,Yes,Sponge,3,0,Hold failed
+Transport test 1,Fixed easing,Yes,Sponge,4,0,Placed
+Transport test 1,Fixed easing,Yes,Sponge,5,10,Placed
+Transport test 1,Fixed easing,Yes,Sponge,6,10,Hold failed
+Transport test 1,Fixed easing,Yes,Sponge,7,10,Hold failed
+Transport test 1,Fixed easing,Yes,Sponge,8,10,Hold failed
+Transport test 1,Fixed easing,Yes,Power drill,1,0,Hold failed
+Transport test 1,Fixed easing,Yes,Power drill,2,0,Placed
+Transport test 1,Fixed easing,Yes,Power drill,3,0,Placed
+Transport test 1,Fixed easing,Yes,Power drill,4,0,Placed
+Transport test 1,Fixed easing,Yes,Power drill,5,10,Placed
+Transport test 1,Fixed easing,Yes,Power drill,6,10,Placed
+Transport test 1,Fixed easing,Yes,Power drill,7,10,Placed
+Transport test 1,Fixed easing,Yes,Power drill,8,10,Placed
+Transport test 1,Fixed easing,Yes,Clamp,1,0,Hold failed
+Transport test 1,Fixed easing,Yes,Clamp,2,0,Hold failed
+Transport test 1,Fixed easing,Yes,Clamp,3,0,Placed
+Transport test 1,Fixed easing,Yes,Clamp,4,0,Placed
+Transport test 1,Fixed easing,Yes,Clamp,5,10,Placed
+Transport test 1,Fixed easing,Yes,Clamp,6,10,Placed
+Transport test 1,Fixed easing,Yes,Clamp,7,10,Lift failed
+Transport test 1,Fixed easing,Yes,Clamp,8,10,Hold failed
+Transport test 1,Fixed easing,No,Banana,1,0,Placed
+Transport test 1,Fixed easing,No,Banana,2,0,Placed
+Transport test 1,Fixed easing,No,Banana,3,0,Placed
+Transport test 1,Fixed easing,No,Banana,4,0,Placed
+Transport test 1,Fixed easing,No,Banana,5,10,Placed
+Transport test 1,Fixed easing,No,Banana,6,10,Placed
+Transport test 1,Fixed easing,No,Banana,7,10,Placed
+Transport test 1,Fixed easing,No,Banana,8,10,Placed
+Transport test 1,Fixed easing,No,Sponge,1,0,Placed
+Transport test 1,Fixed easing,No,Sponge,2,0,Transfer failed
+Transport test 1,Fixed easing,No,Sponge,3,0,Transfer failed
+Transport test 1,Fixed easing,No,Sponge,4,0,Placed
+Transport test 1,Fixed easing,No,Sponge,5,10,Placed
+Transport test 1,Fixed easing,No,Sponge,6,10,Placed
+Transport test 1,Fixed easing,No,Sponge,7,10,Placement failed
+Transport test 1,Fixed easing,No,Sponge,8,10,Placed
+Transport test 1,Fixed easing,No,Power drill,1,0,Hold failed
+Transport test 1,Fixed easing,No,Power drill,2,0,Placed
+Transport test 1,Fixed easing,No,Power drill,3,0,Placed
+Transport test 1,Fixed easing,No,Power drill,4,0,Placed
+Transport test 1,Fixed easing,No,Power drill,5,10,Placed
+Transport test 1,Fixed easing,No,Power drill,6,10,Placed
+Transport test 1,Fixed easing,No,Power drill,7,10,Placed
+Transport test 1,Fixed easing,No,Power drill,8,10,Placed
+Transport test 1,Fixed easing,No,Clamp,1,0,Placed
+Transport test 1,Fixed easing,No,Clamp,2,0,Hold failed
+Transport test 1,Fixed easing,No,Clamp,3,0,Placed
+Transport test 1,Fixed easing,No,Clamp,4,0,Placed
+Transport test 1,Fixed easing,No,Clamp,5,10,Placed
+Transport test 1,Fixed easing,No,Clamp,6,10,Placed
+Transport test 1,Fixed easing,No,Clamp,7,10,Lift failed
+Transport test 1,Fixed easing,No,Clamp,8,10,Placed
+Transport test 2,Original closure,Yes,Banana,1,0,Transfer failed
+Transport test 2,Original closure,Yes,Banana,2,0,Placed
+Transport test 2,Original closure,Yes,Banana,3,0,Placed
+Transport test 2,Original closure,Yes,Banana,4,0,Placed
+Transport test 2,Original closure,Yes,Banana,5,10,Placed
+Transport test 2,Original closure,Yes,Banana,6,10,Placed
+Transport test 2,Original closure,Yes,Banana,7,10,Placed
+Transport test 2,Original closure,Yes,Banana,8,10,Placed
+Transport test 2,Original closure,Yes,Sponge,1,0,Placed
+Transport test 2,Original closure,Yes,Sponge,2,0,Placed
+Transport test 2,Original closure,Yes,Sponge,3,0,Lift failed
+Transport test 2,Original closure,Yes,Sponge,4,0,Placed
+Transport test 2,Original closure,Yes,Sponge,5,10,Placed
+Transport test 2,Original closure,Yes,Sponge,6,10,Lift failed
+Transport test 2,Original closure,Yes,Sponge,7,10,Placed
+Transport test 2,Original closure,Yes,Sponge,8,10,Placed
+Transport test 2,Original closure,Yes,Power drill,1,0,Placed
+Transport test 2,Original closure,Yes,Power drill,2,0,Placed
+Transport test 2,Original closure,Yes,Power drill,3,0,Placed
+Transport test 2,Original closure,Yes,Power drill,4,0,Placed
+Transport test 2,Original closure,Yes,Power drill,5,10,Placed
+Transport test 2,Original closure,Yes,Power drill,6,10,Placed
+Transport test 2,Original closure,Yes,Power drill,7,10,Placed
+Transport test 2,Original closure,Yes,Power drill,8,10,Placed
+Transport test 2,Original closure,Yes,Clamp,1,0,Placed
+Transport test 2,Original closure,Yes,Clamp,2,0,Hold failed
+Transport test 2,Original closure,Yes,Clamp,3,0,Placed
+Transport test 2,Original closure,Yes,Clamp,4,0,Lift failed
+Transport test 2,Original closure,Yes,Clamp,5,10,Placed
+Transport test 2,Original closure,Yes,Clamp,6,10,Lift failed
+Transport test 2,Original closure,Yes,Clamp,7,10,Placed
+Transport test 2,Original closure,Yes,Clamp,8,10,Hold failed
+Transport test 2,Original closure,No,Banana,1,0,Placement failed
+Transport test 2,Original closure,No,Banana,2,0,Placed
+Transport test 2,Original closure,No,Banana,3,0,Placed
+Transport test 2,Original closure,No,Banana,4,0,Placed
+Transport test 2,Original closure,No,Banana,5,10,Placed
+Transport test 2,Original closure,No,Banana,6,10,Placed
+Transport test 2,Original closure,No,Banana,7,10,Placed
+Transport test 2,Original closure,No,Banana,8,10,Placed
+Transport test 2,Original closure,No,Sponge,1,0,Placed
+Transport test 2,Original closure,No,Sponge,2,0,Placed
+Transport test 2,Original closure,No,Sponge,3,0,Lift failed
+Transport test 2,Original closure,No,Sponge,4,0,Placed
+Transport test 2,Original closure,No,Sponge,5,10,Placed
+Transport test 2,Original closure,No,Sponge,6,10,Lift failed
+Transport test 2,Original closure,No,Sponge,7,10,Placed
+Transport test 2,Original closure,No,Sponge,8,10,Placed
+Transport test 2,Original closure,No,Power drill,1,0,Placed
+Transport test 2,Original closure,No,Power drill,2,0,Placed
+Transport test 2,Original closure,No,Power drill,3,0,Placed
+Transport test 2,Original closure,No,Power drill,4,0,Placed
+Transport test 2,Original closure,No,Power drill,5,10,Placed
+Transport test 2,Original closure,No,Power drill,6,10,Placed
+Transport test 2,Original closure,No,Power drill,7,10,Placed
+Transport test 2,Original closure,No,Power drill,8,10,Placed
+Transport test 2,Original closure,No,Clamp,1,0,Placed
+Transport test 2,Original closure,No,Clamp,2,0,Placed
+Transport test 2,Original closure,No,Clamp,3,0,Placed
+Transport test 2,Original closure,No,Clamp,4,0,Lift failed
+Transport test 2,Original closure,No,Clamp,5,10,Placed
+Transport test 2,Original closure,No,Clamp,6,10,Lift failed
+Transport test 2,Original closure,No,Clamp,7,10,Placed
+Transport test 2,Original closure,No,Clamp,8,10,Transfer failed
+Transport test 2,Load response,Yes,Banana,1,0,Hold failed
+Transport test 2,Load response,Yes,Banana,2,0,Placed
+Transport test 2,Load response,Yes,Banana,3,0,Placed
+Transport test 2,Load response,Yes,Banana,4,0,Placed
+Transport test 2,Load response,Yes,Banana,5,10,Placed
+Transport test 2,Load response,Yes,Banana,6,10,Placed
+Transport test 2,Load response,Yes,Banana,7,10,Placed
+Transport test 2,Load response,Yes,Banana,8,10,Placed
+Transport test 2,Load response,Yes,Sponge,1,0,Placed
+Transport test 2,Load response,Yes,Sponge,2,0,Placed
+Transport test 2,Load response,Yes,Sponge,3,0,Lift failed
+Transport test 2,Load response,Yes,Sponge,4,0,Placed
+Transport test 2,Load response,Yes,Sponge,5,10,Placed
+Transport test 2,Load response,Yes,Sponge,6,10,Hold failed
+Transport test 2,Load response,Yes,Sponge,7,10,Placed
+Transport test 2,Load response,Yes,Sponge,8,10,Placed
+Transport test 2,Load response,Yes,Power drill,1,0,Placed
+Transport test 2,Load response,Yes,Power drill,2,0,Placed
+Transport test 2,Load response,Yes,Power drill,3,0,Placed
+Transport test 2,Load response,Yes,Power drill,4,0,Placed
+Transport test 2,Load response,Yes,Power drill,5,10,Placed
+Transport test 2,Load response,Yes,Power drill,6,10,Placed
+Transport test 2,Load response,Yes,Power drill,7,10,Placed
+Transport test 2,Load response,Yes,Power drill,8,10,Placed
+Transport test 2,Load response,Yes,Clamp,1,0,Placed
+Transport test 2,Load response,Yes,Clamp,2,0,Hold failed
+Transport test 2,Load response,Yes,Clamp,3,0,Placed
+Transport test 2,Load response,Yes,Clamp,4,0,Lift failed
+Transport test 2,Load response,Yes,Clamp,5,10,Placed
+Transport test 2,Load response,Yes,Clamp,6,10,Lift failed
+Transport test 2,Load response,Yes,Clamp,7,10,Placed
+Transport test 2,Load response,Yes,Clamp,8,10,Hold failed
+Transport test 2,Load response,No,Banana,1,0,Transfer failed
+Transport test 2,Load response,No,Banana,2,0,Placed
+Transport test 2,Load response,No,Banana,3,0,Placed
+Transport test 2,Load response,No,Banana,4,0,Placed
+Transport test 2,Load response,No,Banana,5,10,Placed
+Transport test 2,Load response,No,Banana,6,10,Placed
+Transport test 2,Load response,No,Banana,7,10,Placed
+Transport test 2,Load response,No,Banana,8,10,Placed
+Transport test 2,Load response,No,Sponge,1,0,Placed
+Transport test 2,Load response,No,Sponge,2,0,Placed
+Transport test 2,Load response,No,Sponge,3,0,Lift failed
+Transport test 2,Load response,No,Sponge,4,0,Placed
+Transport test 2,Load response,No,Sponge,5,10,Placed
+Transport test 2,Load response,No,Sponge,6,10,Placement failed
+Transport test 2,Load response,No,Sponge,7,10,Placed
+Transport test 2,Load response,No,Sponge,8,10,Placed
+Transport test 2,Load response,No,Power drill,1,0,Placed
+Transport test 2,Load response,No,Power drill,2,0,Placed
+Transport test 2,Load response,No,Power drill,3,0,Placed
+Transport test 2,Load response,No,Power drill,4,0,Placed
+Transport test 2,Load response,No,Power drill,5,10,Placed
+Transport test 2,Load response,No,Power drill,6,10,Placed
+Transport test 2,Load response,No,Power drill,7,10,Placed
+Transport test 2,Load response,No,Power drill,8,10,Placed
+Transport test 2,Load response,No,Clamp,1,0,Placed
+Transport test 2,Load response,No,Clamp,2,0,Placed
+Transport test 2,Load response,No,Clamp,3,0,Placed
+Transport test 2,Load response,No,Clamp,4,0,Lift failed
+Transport test 2,Load response,No,Clamp,5,10,Placed
+Transport test 2,Load response,No,Clamp,6,10,Lift failed
+Transport test 2,Load response,No,Clamp,7,10,Placed
+Transport test 2,Load response,No,Clamp,8,10,Transfer failed
+Transport test 2,Load response repeat,Yes,Banana,1,0,Hold failed
+Transport test 2,Load response repeat,Yes,Banana,2,0,Placed
+Transport test 2,Load response repeat,Yes,Banana,3,0,Placed
+Transport test 2,Load response repeat,Yes,Banana,4,0,Placed
+Transport test 2,Load response repeat,Yes,Banana,5,10,Placed
+Transport test 2,Load response repeat,Yes,Banana,6,10,Placed
+Transport test 2,Load response repeat,Yes,Banana,7,10,Placed
+Transport test 2,Load response repeat,Yes,Banana,8,10,Placed
+Transport test 2,Load response repeat,Yes,Sponge,1,0,Placed
+Transport test 2,Load response repeat,Yes,Sponge,2,0,Placed
+Transport test 2,Load response repeat,Yes,Sponge,3,0,Lift failed
+Transport test 2,Load response repeat,Yes,Sponge,4,0,Placed
+Transport test 2,Load response repeat,Yes,Sponge,5,10,Placed
+Transport test 2,Load response repeat,Yes,Sponge,6,10,Hold failed
+Transport test 2,Load response repeat,Yes,Sponge,7,10,Placed
+Transport test 2,Load response repeat,Yes,Sponge,8,10,Placed
+Transport test 2,Load response repeat,Yes,Power drill,1,0,Placed
+Transport test 2,Load response repeat,Yes,Power drill,2,0,Placed
+Transport test 2,Load response repeat,Yes,Power drill,3,0,Placed
+Transport test 2,Load response repeat,Yes,Power drill,4,0,Placed
+Transport test 2,Load response repeat,Yes,Power drill,5,10,Placed
+Transport test 2,Load response repeat,Yes,Power drill,6,10,Placed
+Transport test 2,Load response repeat,Yes,Power drill,7,10,Placed
+Transport test 2,Load response repeat,Yes,Power drill,8,10,Placed
+Transport test 2,Load response repeat,Yes,Clamp,1,0,Placed
+Transport test 2,Load response repeat,Yes,Clamp,2,0,Hold failed
+Transport test 2,Load response repeat,Yes,Clamp,3,0,Placed
+Transport test 2,Load response repeat,Yes,Clamp,4,0,Lift failed
+Transport test 2,Load response repeat,Yes,Clamp,5,10,Placed
+Transport test 2,Load response repeat,Yes,Clamp,6,10,Lift failed
+Transport test 2,Load response repeat,Yes,Clamp,7,10,Placed
+Transport test 2,Load response repeat,Yes,Clamp,8,10,Hold failed
+Transport test 2,Load response repeat,No,Banana,1,0,Transfer failed
+Transport test 2,Load response repeat,No,Banana,2,0,Placed
+Transport test 2,Load response repeat,No,Banana,3,0,Placed
+Transport test 2,Load response repeat,No,Banana,4,0,Placed
+Transport test 2,Load response repeat,No,Banana,5,10,Placed
+Transport test 2,Load response repeat,No,Banana,6,10,Placed
+Transport test 2,Load response repeat,No,Banana,7,10,Placed
+Transport test 2,Load response repeat,No,Banana,8,10,Placed
+Transport test 2,Load response repeat,No,Sponge,1,0,Placed
+Transport test 2,Load response repeat,No,Sponge,2,0,Placed
+Transport test 2,Load response repeat,No,Sponge,3,0,Lift failed
+Transport test 2,Load response repeat,No,Sponge,4,0,Placed
+Transport test 2,Load response repeat,No,Sponge,5,10,Placed
+Transport test 2,Load response repeat,No,Sponge,6,10,Placement failed
+Transport test 2,Load response repeat,No,Sponge,7,10,Placed
+Transport test 2,Load response repeat,No,Sponge,8,10,Placed
+Transport test 2,Load response repeat,No,Power drill,1,0,Placed
+Transport test 2,Load response repeat,No,Power drill,2,0,Placed
+Transport test 2,Load response repeat,No,Power drill,3,0,Placed
+Transport test 2,Load response repeat,No,Power drill,4,0,Placed
+Transport test 2,Load response repeat,No,Power drill,5,10,Placed
+Transport test 2,Load response repeat,No,Power drill,6,10,Placed
+Transport test 2,Load response repeat,No,Power drill,7,10,Placed
+Transport test 2,Load response repeat,No,Power drill,8,10,Placed
+Transport test 2,Load response repeat,No,Clamp,1,0,Placed
+Transport test 2,Load response repeat,No,Clamp,2,0,Placed
+Transport test 2,Load response repeat,No,Clamp,3,0,Placed
+Transport test 2,Load response repeat,No,Clamp,4,0,Lift failed
+Transport test 2,Load response repeat,No,Clamp,5,10,Placed
+Transport test 2,Load response repeat,No,Clamp,6,10,Lift failed
+Transport test 2,Load response repeat,No,Clamp,7,10,Placed
+Transport test 2,Load response repeat,No,Clamp,8,10,Transfer failed
+Transport test 2,Slower transfer,Yes,Banana,1,0,Hold failed
+Transport test 2,Slower transfer,Yes,Banana,2,0,Placed
+Transport test 2,Slower transfer,Yes,Banana,3,0,Placed
+Transport test 2,Slower transfer,Yes,Banana,4,0,Placed
+Transport test 2,Slower transfer,Yes,Banana,5,10,Placed
+Transport test 2,Slower transfer,Yes,Banana,6,10,Placed
+Transport test 2,Slower transfer,Yes,Banana,7,10,Placed
+Transport test 2,Slower transfer,Yes,Banana,8,10,Placed
+Transport test 2,Slower transfer,Yes,Sponge,1,0,Placed
+Transport test 2,Slower transfer,Yes,Sponge,2,0,Placed
+Transport test 2,Slower transfer,Yes,Sponge,3,0,Lift failed
+Transport test 2,Slower transfer,Yes,Sponge,4,0,Placement failed
+Transport test 2,Slower transfer,Yes,Sponge,5,10,Placed
+Transport test 2,Slower transfer,Yes,Sponge,6,10,Hold failed
+Transport test 2,Slower transfer,Yes,Sponge,7,10,Placed
+Transport test 2,Slower transfer,Yes,Sponge,8,10,Placed
+Transport test 2,Slower transfer,Yes,Power drill,1,0,Placed
+Transport test 2,Slower transfer,Yes,Power drill,2,0,Placed
+Transport test 2,Slower transfer,Yes,Power drill,3,0,Placed
+Transport test 2,Slower transfer,Yes,Power drill,4,0,Placed
+Transport test 2,Slower transfer,Yes,Power drill,5,10,Placed
+Transport test 2,Slower transfer,Yes,Power drill,6,10,Placed
+Transport test 2,Slower transfer,Yes,Power drill,7,10,Placed
+Transport test 2,Slower transfer,Yes,Power drill,8,10,Placed
+Transport test 2,Slower transfer,Yes,Clamp,1,0,Placed
+Transport test 2,Slower transfer,Yes,Clamp,2,0,Hold failed
+Transport test 2,Slower transfer,Yes,Clamp,3,0,Placed
+Transport test 2,Slower transfer,Yes,Clamp,4,0,Lift failed
+Transport test 2,Slower transfer,Yes,Clamp,5,10,Placed
+Transport test 2,Slower transfer,Yes,Clamp,6,10,Lift failed
+Transport test 2,Slower transfer,Yes,Clamp,7,10,Placed
+Transport test 2,Slower transfer,Yes,Clamp,8,10,Hold failed
+Transport test 2,Slower transfer,No,Banana,1,0,Transfer failed
+Transport test 2,Slower transfer,No,Banana,2,0,Placed
+Transport test 2,Slower transfer,No,Banana,3,0,Placed
+Transport test 2,Slower transfer,No,Banana,4,0,Placed
+Transport test 2,Slower transfer,No,Banana,5,10,Placed
+Transport test 2,Slower transfer,No,Banana,6,10,Placed
+Transport test 2,Slower transfer,No,Banana,7,10,Placed
+Transport test 2,Slower transfer,No,Banana,8,10,Placed
+Transport test 2,Slower transfer,No,Sponge,1,0,Placed
+Transport test 2,Slower transfer,No,Sponge,2,0,Lift failed
+Transport test 2,Slower transfer,No,Sponge,3,0,Lift failed
+Transport test 2,Slower transfer,No,Sponge,4,0,Placed
+Transport test 2,Slower transfer,No,Sponge,5,10,Placed
+Transport test 2,Slower transfer,No,Sponge,6,10,Placement failed
+Transport test 2,Slower transfer,No,Sponge,7,10,Placed
+Transport test 2,Slower transfer,No,Sponge,8,10,Placed
+Transport test 2,Slower transfer,No,Power drill,1,0,Placed
+Transport test 2,Slower transfer,No,Power drill,2,0,Placed
+Transport test 2,Slower transfer,No,Power drill,3,0,Placed
+Transport test 2,Slower transfer,No,Power drill,4,0,Placed
+Transport test 2,Slower transfer,No,Power drill,5,10,Placed
+Transport test 2,Slower transfer,No,Power drill,6,10,Placed
+Transport test 2,Slower transfer,No,Power drill,7,10,Placed
+Transport test 2,Slower transfer,No,Power drill,8,10,Placed
+Transport test 2,Slower transfer,No,Clamp,1,0,Placed
+Transport test 2,Slower transfer,No,Clamp,2,0,Placed
+Transport test 2,Slower transfer,No,Clamp,3,0,Placed
+Transport test 2,Slower transfer,No,Clamp,4,0,Lift failed
+Transport test 2,Slower transfer,No,Clamp,5,10,Placed
+Transport test 2,Slower transfer,No,Clamp,6,10,Lift failed
+Transport test 2,Slower transfer,No,Clamp,7,10,Placed
+Transport test 2,Slower transfer,No,Clamp,8,10,Transfer failed
+Transport test 2,Finger adjustment,Yes,Banana,1,0,Hold failed
+Transport test 2,Finger adjustment,Yes,Banana,2,0,Placed
+Transport test 2,Finger adjustment,Yes,Banana,3,0,Placed
+Transport test 2,Finger adjustment,Yes,Banana,4,0,Placed
+Transport test 2,Finger adjustment,Yes,Banana,5,10,Placed
+Transport test 2,Finger adjustment,Yes,Banana,6,10,Placed
+Transport test 2,Finger adjustment,Yes,Banana,7,10,Placed
+Transport test 2,Finger adjustment,Yes,Banana,8,10,Placed
+Transport test 2,Finger adjustment,Yes,Sponge,1,0,Placed
+Transport test 2,Finger adjustment,Yes,Sponge,2,0,Placed
+Transport test 2,Finger adjustment,Yes,Sponge,3,0,Lift failed
+Transport test 2,Finger adjustment,Yes,Sponge,4,0,Transfer failed
+Transport test 2,Finger adjustment,Yes,Sponge,5,10,Placed
+Transport test 2,Finger adjustment,Yes,Sponge,6,10,Hold failed
+Transport test 2,Finger adjustment,Yes,Sponge,7,10,Placed
+Transport test 2,Finger adjustment,Yes,Sponge,8,10,Placed
+Transport test 2,Finger adjustment,Yes,Power drill,1,0,Placed
+Transport test 2,Finger adjustment,Yes,Power drill,2,0,Placed
+Transport test 2,Finger adjustment,Yes,Power drill,3,0,Placed
+Transport test 2,Finger adjustment,Yes,Power drill,4,0,Placed
+Transport test 2,Finger adjustment,Yes,Power drill,5,10,Placed
+Transport test 2,Finger adjustment,Yes,Power drill,6,10,Placed
+Transport test 2,Finger adjustment,Yes,Power drill,7,10,Placed
+Transport test 2,Finger adjustment,Yes,Power drill,8,10,Placed
+Transport test 2,Finger adjustment,Yes,Clamp,1,0,Placed
+Transport test 2,Finger adjustment,Yes,Clamp,2,0,Hold failed
+Transport test 2,Finger adjustment,Yes,Clamp,3,0,Placed
+Transport test 2,Finger adjustment,Yes,Clamp,4,0,Lift failed
+Transport test 2,Finger adjustment,Yes,Clamp,5,10,Placed
+Transport test 2,Finger adjustment,Yes,Clamp,6,10,Lift failed
+Transport test 2,Finger adjustment,Yes,Clamp,7,10,Placed
+Transport test 2,Finger adjustment,Yes,Clamp,8,10,Hold failed
+Transport test 2,Finger adjustment,No,Banana,1,0,Transfer failed
+Transport test 2,Finger adjustment,No,Banana,2,0,Placed
+Transport test 2,Finger adjustment,No,Banana,3,0,Placed
+Transport test 2,Finger adjustment,No,Banana,4,0,Placed
+Transport test 2,Finger adjustment,No,Banana,5,10,Placed
+Transport test 2,Finger adjustment,No,Banana,6,10,Placed
+Transport test 2,Finger adjustment,No,Banana,7,10,Placed
+Transport test 2,Finger adjustment,No,Banana,8,10,Placed
+Transport test 2,Finger adjustment,No,Sponge,1,0,Placed
+Transport test 2,Finger adjustment,No,Sponge,2,0,Placed
+Transport test 2,Finger adjustment,No,Sponge,3,0,Lift failed
+Transport test 2,Finger adjustment,No,Sponge,4,0,Placed
+Transport test 2,Finger adjustment,No,Sponge,5,10,Placed
+Transport test 2,Finger adjustment,No,Sponge,6,10,Placement failed
+Transport test 2,Finger adjustment,No,Sponge,7,10,Placed
+Transport test 2,Finger adjustment,No,Sponge,8,10,Placed
+Transport test 2,Finger adjustment,No,Power drill,1,0,Placed
+Transport test 2,Finger adjustment,No,Power drill,2,0,Placed
+Transport test 2,Finger adjustment,No,Power drill,3,0,Placed
+Transport test 2,Finger adjustment,No,Power drill,4,0,Placed
+Transport test 2,Finger adjustment,No,Power drill,5,10,Placed
+Transport test 2,Finger adjustment,No,Power drill,6,10,Placed
+Transport test 2,Finger adjustment,No,Power drill,7,10,Placed
+Transport test 2,Finger adjustment,No,Power drill,8,10,Placed
+Transport test 2,Finger adjustment,No,Clamp,1,0,Placed
+Transport test 2,Finger adjustment,No,Clamp,2,0,Placed
+Transport test 2,Finger adjustment,No,Clamp,3,0,Placed
+Transport test 2,Finger adjustment,No,Clamp,4,0,Lift failed
+Transport test 2,Finger adjustment,No,Clamp,5,10,Placed
+Transport test 2,Finger adjustment,No,Clamp,6,10,Lift failed
+Transport test 2,Finger adjustment,No,Clamp,7,10,Placed
+Transport test 2,Finger adjustment,No,Clamp,8,10,Transfer failed
+Transport test 2,Slower + adjustment,Yes,Banana,1,0,Hold failed
+Transport test 2,Slower + adjustment,Yes,Banana,2,0,Placed
+Transport test 2,Slower + adjustment,Yes,Banana,3,0,Placed
+Transport test 2,Slower + adjustment,Yes,Banana,4,0,Placed
+Transport test 2,Slower + adjustment,Yes,Banana,5,10,Placed
+Transport test 2,Slower + adjustment,Yes,Banana,6,10,Placed
+Transport test 2,Slower + adjustment,Yes,Banana,7,10,Placed
+Transport test 2,Slower + adjustment,Yes,Banana,8,10,Placed
+Transport test 2,Slower + adjustment,Yes,Sponge,1,0,Placed
+Transport test 2,Slower + adjustment,Yes,Sponge,2,0,Placed
+Transport test 2,Slower + adjustment,Yes,Sponge,3,0,Lift failed
+Transport test 2,Slower + adjustment,Yes,Sponge,4,0,Placed
+Transport test 2,Slower + adjustment,Yes,Sponge,5,10,Placed
+Transport test 2,Slower + adjustment,Yes,Sponge,6,10,Hold failed
+Transport test 2,Slower + adjustment,Yes,Sponge,7,10,Placed
+Transport test 2,Slower + adjustment,Yes,Sponge,8,10,Placed
+Transport test 2,Slower + adjustment,Yes,Power drill,1,0,Placed
+Transport test 2,Slower + adjustment,Yes,Power drill,2,0,Placed
+Transport test 2,Slower + adjustment,Yes,Power drill,3,0,Placed
+Transport test 2,Slower + adjustment,Yes,Power drill,4,0,Placed
+Transport test 2,Slower + adjustment,Yes,Power drill,5,10,Placed
+Transport test 2,Slower + adjustment,Yes,Power drill,6,10,Placed
+Transport test 2,Slower + adjustment,Yes,Power drill,7,10,Placed
+Transport test 2,Slower + adjustment,Yes,Power drill,8,10,Placed
+Transport test 2,Slower + adjustment,Yes,Clamp,1,0,Placed
+Transport test 2,Slower + adjustment,Yes,Clamp,2,0,Hold failed
+Transport test 2,Slower + adjustment,Yes,Clamp,3,0,Placed
+Transport test 2,Slower + adjustment,Yes,Clamp,4,0,Lift failed
+Transport test 2,Slower + adjustment,Yes,Clamp,5,10,Placed
+Transport test 2,Slower + adjustment,Yes,Clamp,6,10,Lift failed
+Transport test 2,Slower + adjustment,Yes,Clamp,7,10,Placed
+Transport test 2,Slower + adjustment,Yes,Clamp,8,10,Hold failed
+Transport test 2,Slower + adjustment,No,Banana,1,0,Transfer failed
+Transport test 2,Slower + adjustment,No,Banana,2,0,Placed
+Transport test 2,Slower + adjustment,No,Banana,3,0,Placed
+Transport test 2,Slower + adjustment,No,Banana,4,0,Placed
+Transport test 2,Slower + adjustment,No,Banana,5,10,Placed
+Transport test 2,Slower + adjustment,No,Banana,6,10,Placed
+Transport test 2,Slower + adjustment,No,Banana,7,10,Placed
+Transport test 2,Slower + adjustment,No,Banana,8,10,Placed
+Transport test 2,Slower + adjustment,No,Sponge,1,0,Placed
+Transport test 2,Slower + adjustment,No,Sponge,2,0,Placed
+Transport test 2,Slower + adjustment,No,Sponge,3,0,Lift failed
+Transport test 2,Slower + adjustment,No,Sponge,4,0,Placed
+Transport test 2,Slower + adjustment,No,Sponge,5,10,Placed
+Transport test 2,Slower + adjustment,No,Sponge,6,10,Placement failed
+Transport test 2,Slower + adjustment,No,Sponge,7,10,Placed
+Transport test 2,Slower + adjustment,No,Sponge,8,10,Placed
+Transport test 2,Slower + adjustment,No,Power drill,1,0,Placed
+Transport test 2,Slower + adjustment,No,Power drill,2,0,Placed
+Transport test 2,Slower + adjustment,No,Power drill,3,0,Placed
+Transport test 2,Slower + adjustment,No,Power drill,4,0,Placed
+Transport test 2,Slower + adjustment,No,Power drill,5,10,Placed
+Transport test 2,Slower + adjustment,No,Power drill,6,10,Placed
+Transport test 2,Slower + adjustment,No,Power drill,7,10,Placed
+Transport test 2,Slower + adjustment,No,Power drill,8,10,Placed
+Transport test 2,Slower + adjustment,No,Clamp,1,0,Placed
+Transport test 2,Slower + adjustment,No,Clamp,2,0,Placed
+Transport test 2,Slower + adjustment,No,Clamp,3,0,Placed
+Transport test 2,Slower + adjustment,No,Clamp,4,0,Lift failed
+Transport test 2,Slower + adjustment,No,Clamp,5,10,Placed
+Transport test 2,Slower + adjustment,No,Clamp,6,10,Lift failed
+Transport test 2,Slower + adjustment,No,Clamp,7,10,Placed
+Transport test 2,Slower + adjustment,No,Clamp,8,10,Transfer failed
+Transport test 2,Fixed easing,Yes,Banana,1,0,Hold failed
+Transport test 2,Fixed easing,Yes,Banana,2,0,Placed
+Transport test 2,Fixed easing,Yes,Banana,3,0,Placed
+Transport test 2,Fixed easing,Yes,Banana,4,0,Placed
+Transport test 2,Fixed easing,Yes,Banana,5,10,Placed
+Transport test 2,Fixed easing,Yes,Banana,6,10,Placed
+Transport test 2,Fixed easing,Yes,Banana,7,10,Placed
+Transport test 2,Fixed easing,Yes,Banana,8,10,Placed
+Transport test 2,Fixed easing,Yes,Sponge,1,0,Placed
+Transport test 2,Fixed easing,Yes,Sponge,2,0,Placed
+Transport test 2,Fixed easing,Yes,Sponge,3,0,Hold failed
+Transport test 2,Fixed easing,Yes,Sponge,4,0,Placement failed
+Transport test 2,Fixed easing,Yes,Sponge,5,10,Placed
+Transport test 2,Fixed easing,Yes,Sponge,6,10,Hold failed
+Transport test 2,Fixed easing,Yes,Sponge,7,10,Placed
+Transport test 2,Fixed easing,Yes,Sponge,8,10,Placed
+Transport test 2,Fixed easing,Yes,Power drill,1,0,Placed
+Transport test 2,Fixed easing,Yes,Power drill,2,0,Placed
+Transport test 2,Fixed easing,Yes,Power drill,3,0,Placed
+Transport test 2,Fixed easing,Yes,Power drill,4,0,Placed
+Transport test 2,Fixed easing,Yes,Power drill,5,10,Placed
+Transport test 2,Fixed easing,Yes,Power drill,6,10,Placed
+Transport test 2,Fixed easing,Yes,Power drill,7,10,Placed
+Transport test 2,Fixed easing,Yes,Power drill,8,10,Placed
+Transport test 2,Fixed easing,Yes,Clamp,1,0,Placed
+Transport test 2,Fixed easing,Yes,Clamp,2,0,Hold failed
+Transport test 2,Fixed easing,Yes,Clamp,3,0,Placed
+Transport test 2,Fixed easing,Yes,Clamp,4,0,Lift failed
+Transport test 2,Fixed easing,Yes,Clamp,5,10,Placed
+Transport test 2,Fixed easing,Yes,Clamp,6,10,Lift failed
+Transport test 2,Fixed easing,Yes,Clamp,7,10,Placed
+Transport test 2,Fixed easing,Yes,Clamp,8,10,Hold failed
+Transport test 2,Fixed easing,No,Banana,1,0,Placement failed
+Transport test 2,Fixed easing,No,Banana,2,0,Placed
+Transport test 2,Fixed easing,No,Banana,3,0,Placed
+Transport test 2,Fixed easing,No,Banana,4,0,Placed
+Transport test 2,Fixed easing,No,Banana,5,10,Placed
+Transport test 2,Fixed easing,No,Banana,6,10,Placed
+Transport test 2,Fixed easing,No,Banana,7,10,Placed
+Transport test 2,Fixed easing,No,Banana,8,10,Placed
+Transport test 2,Fixed easing,No,Sponge,1,0,Placed
+Transport test 2,Fixed easing,No,Sponge,2,0,Placed
+Transport test 2,Fixed easing,No,Sponge,3,0,Transfer failed
+Transport test 2,Fixed easing,No,Sponge,4,0,Placed
+Transport test 2,Fixed easing,No,Sponge,5,10,Placed
+Transport test 2,Fixed easing,No,Sponge,6,10,Transfer failed
+Transport test 2,Fixed easing,No,Sponge,7,10,Placed
+Transport test 2,Fixed easing,No,Sponge,8,10,Placed
+Transport test 2,Fixed easing,No,Power drill,1,0,Placed
+Transport test 2,Fixed easing,No,Power drill,2,0,Placed
+Transport test 2,Fixed easing,No,Power drill,3,0,Placed
+Transport test 2,Fixed easing,No,Power drill,4,0,Placed
+Transport test 2,Fixed easing,No,Power drill,5,10,Placed
+Transport test 2,Fixed easing,No,Power drill,6,10,Placed
+Transport test 2,Fixed easing,No,Power drill,7,10,Placed
+Transport test 2,Fixed easing,No,Power drill,8,10,Placed
+Transport test 2,Fixed easing,No,Clamp,1,0,Placed
+Transport test 2,Fixed easing,No,Clamp,2,0,Placed
+Transport test 2,Fixed easing,No,Clamp,3,0,Placed
+Transport test 2,Fixed easing,No,Clamp,4,0,Lift failed
+Transport test 2,Fixed easing,No,Clamp,5,10,Placed
+Transport test 2,Fixed easing,No,Clamp,6,10,Lift failed
+Transport test 2,Fixed easing,No,Clamp,7,10,Placed
+Transport test 2,Fixed easing,No,Clamp,8,10,Transfer failed
 Combined test,Original,Yes,Banana,1,0,Placed
 Combined test,Original,Yes,Banana,2,0,Hold failed
 Combined test,Original,Yes,Banana,3,0,Hold failed
