@@ -163,3 +163,144 @@ time{text-align:right}
  .table tbody th,.table thead th:first-child{position:sticky;left:0;background:#141820;z-index:1;min-width:98px;max-width:128px}
 }
 @media(max-width:390px){.ratio{gap:4px}.ratio strong,.ratio span{font-size:14px}.side small{display:none}.ratio b{font-size:32px}.side h3{font-size:13px}#language{font-size:12px}.tags{padding:0}.pair{font-size:10px}}
+
+/* Stage and item comparisons in the household retest. */
+#placements{padding:36px 0 28px;border-bottom:1px solid var(--line)}
+.placement-head,.placement-key,.recovery-note,#placement-sets{display:flex;align-items:center;gap:16px}
+.placement-head,.placement-key{justify-content:space-between}
+.placement-head h3{font-size:clamp(24px,2.25vw,34px)}
+#placement-sets{gap:24px;flex:none}
+#placement-sets button{font-size:16px;color:var(--muted);padding:10px 0;border-bottom:2px solid transparent}
+#placement-sets [aria-pressed=true]{border-color:var(--mint);color:var(--mint)}
+#placement-sets button:hover{color:white}
+.placement-body{display:grid;grid-template-columns:minmax(0,34fr) minmax(0,61fr);gap:5%;margin:20px 0 24px}
+.placement-copy{display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+#placement-context{color:var(--muted);text-wrap:pretty;min-height:3.2em}
+#placement-stages{width:100%}
+#placement-stages>*{display:grid;grid-template-columns:minmax(90px,1.5fr) 1fr 1fr;width:100%;align-items:center;text-align:right;padding:11px 12px;border-bottom:1px solid var(--line)}
+#placement-stages>div{font-size:14px;color:var(--muted);padding-block:8px}
+#placement-stages>*>:first-child{text-align:left}
+#placement-stages button{font-size:17px}
+#placement-stages b{font-weight:550}
+#placement-stages b:last-child{color:var(--mint)}
+#placement-stages button:is(:hover,[aria-pressed=true]){background:#151f31;color:var(--text)}
+#placement-stages [aria-pressed=true]{border-color:var(--mint)}
+#placement-stages [aria-pressed=true] span{color:var(--mint)}
+#placement-note{color:#e5edf9;text-wrap:pretty}
+#placement-more,#placement-recovery{font-size:15px;color:var(--mint);text-decoration:underline;text-underline-offset:5px;line-height:1.5;text-align:left}
+#placement-more{padding:8px 0;margin-top:auto}
+#placement-map{min-width:0}
+.placement-key{gap:10px;margin-bottom:10px}
+.placement-key strong{font-size:19px;font-weight:600}
+.placement-key span{font-size:14px;color:var(--muted);text-align:right}
+.placement-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5%}
+.placement-columns table{table-layout:fixed;font-size:14px}
+.placement-columns th,.placement-columns td{padding:7px 4px}
+.placement-columns th:first-child{width:38%;overflow-wrap:anywhere}
+.placement-columns thead{color:var(--muted);background:none}
+.placement-columns td{white-space:nowrap;color:#c0cbd9}
+.placement-columns :is(td,th):last-child,.placement-changed th{color:var(--mint)}
+.placement-changed{background:#151f31}
+.placement-changed th{font-weight:600}
+.placement-marks{display:inline-grid;grid-template-columns:repeat(4,1fr);width:calc(100% - 21px);gap:3px;margin-right:7px;vertical-align:middle}
+.placement-marks i{border-radius:2px;height:10px;background:#2b3342}
+.placement-marks .filled{background:#819eae}
+td:last-child .placement-marks .filled{background:var(--mint)}
+.recovery-note{color:var(--muted);font-size:15px;border-top:1px solid var(--line);padding-top:20px}
+#placement-recovery{flex:none}
+@media(max-width:1140px){
+ .placement-body{gap:3%;grid-template-columns:minmax(0,35fr) minmax(0,62fr)}
+ .placement-columns{gap:3%}
+ .placement-columns table{font-size:13px}
+ .placement-columns th,.placement-columns td{padding:7px 3px}
+ .placement-marks{gap:2px}
+ #placement-stages button{font-size:16px}
+ #placement-stages>*{padding-inline:6px}
+}
+@media(max-width:960px){
+ .placement-body{display:block}
+ #placement-context{min-height:0}
+ .placement-copy{gap:10px}
+ #placement-map{margin-top:20px}
+ .placement-head,.recovery-note{align-items:flex-start;flex-direction:column;gap:10px}
+ .placement-columns table{font-size:14px}
+}
+@media(max-width:620px){
+ #placements{padding-block:28px}
+ .placement-copy,.recovery-note{font-size:15px}
+ .placement-key strong{font-size:17px}
+ .placement-key span{font-size:13px}
+ .placement-columns{display:block}
+ .placement-columns table+table thead{clip-path:inset(50%);position:absolute;width:1px;height:1px;overflow:hidden}
+ .placement-columns th,.placement-columns td{padding:6px 4px}
+ .placement-marks{gap:3px}
+ #placement-stages>div{font-size:13px}
+ #placement-sets button{font-size:15px}
+}
+
+/* Paired stress trials and measured height, including failed holds. */
+#stress{padding:34px 0 32px;border-bottom:1px solid var(--line)}
+#stress-title{font-size:clamp(25px,2.4vw,36px)}
+.stress-intro{max-width:92ch;margin-top:12px;color:#d1dae8;text-wrap:pretty}
+.stress-finding{max-width:94ch;font-weight:550;color:#a7caff;margin-top:9px;text-wrap:pretty}
+.stress-grid{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,49fr);gap:6%;margin-top:28px}
+#stress-switch,.stress-timebar,.stress-legend,#stress-motion figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#stress-switch{gap:0 12px;justify-content:space-between;border-bottom:1px solid var(--line)}
+#stress-switch button{padding:6px 0 10px;font-weight:550;color:var(--muted);border-bottom:2px solid transparent}
+#stress-switch button[aria-pressed=true]{color:var(--mint);border-color:var(--mint)}
+#stress-switch button:hover{color:white}
+#stress-context,.stress-caption,.stress-note{color:var(--muted);font-size:14px;text-wrap:pretty}
+#stress-context{margin:12px 0 18px;min-height:3.1em}
+.stress-key,.stress-bar{display:grid;grid-template-columns:19% minmax(0,1fr) 22%;gap:4%;align-items:center}
+.stress-key{color:var(--muted);font-size:14px}
+.stress-key span:last-child,.stress-bar>span{text-align:right}
+.stress-bar{padding:11px 0 12px;border-bottom:1px solid var(--line)}
+.stress-bar b{font-weight:500}
+.stress-bar>div>span{font-size:14px;color:#c4cddd}
+.stress-bar strong{float:right;font-size:16px;color:#a2c7ff}
+.stress-bar i,.stress-bar em{height:7px;display:block;background:#28303c;margin-top:5px}
+.stress-bar em{background:#87b6ff}
+.stress-bar:nth-child(2) em{background:#98a6b9}
+.stress-note{margin-top:14px}
+#stress-open,.stress-timebar button{color:var(--mint);padding:8px 0;font-size:15px;text-decoration:underline;text-underline-offset:5px}
+#stress-open{margin-top:8px}
+#stress-motion figcaption{justify-content:space-between;gap:0 12px}
+#stress-motion figcaption strong{font-size:20px;font-weight:600}
+.stress-legend{font-size:14px;margin:18px 0 10px;gap:4px 16px;color:#c2cedf}
+.stress-legend>span{display:flex;align-items:center;gap:6px}
+.stress-legend>span:first-child{margin-right:auto}
+.stress-legend i{width:14px;height:3px;background:#ffc383}
+.stress-legend>span:last-child i{background:#8ec6ff}
+.stress-legend b{font-weight:550;color:var(--text);min-width:3.7em}
+#stress-plot{position:relative}
+#stress-curves{width:100%;height:clamp(150px,15vw,220px);background:linear-gradient(180deg,#142239,#101620);overflow:visible}
+.stress-axis{display:flex;justify-content:space-between;position:relative;color:#bdc9db;font-size:13px;margin-top:5px;line-height:1.4}
+.stress-axis span:not(:first-child,:last-child){position:absolute;transform:translateX(-50%)}
+.stress-axis span:nth-child(2){left:20%}
+.stress-axis span:nth-child(3){left:40%}
+.stress-axis span:nth-child(4){left:60%}
+.stress-axis span:nth-child(5){left:80%}
+#stress-time{position:absolute;inset:0;opacity:0;cursor:ew-resize;margin:0;width:100%;height:100%;touch-action:pan-y}
+#stress-plot:focus-within{outline:2px solid var(--mint);outline-offset:4px}
+.stress-timebar{margin-top:5px;gap:18px}
+#stress-now{margin-right:auto;font-size:21px;font-weight:550}
+#stress-event{margin-top:8px;text-wrap:pretty}
+@media(max-width:960px){
+ .stress-grid{display:block;margin-top:16px}
+ #stress-context{min-height:0}
+ #stress-motion{margin-top:22px}
+ #stress-curves{height:clamp(150px,32vw,230px)}
+}
+@media(max-width:620px){
+ #stress{padding:26px 0}
+ .stress-intro,.stress-finding,#stress-event{font-size:15px}
+ #stress-switch{gap:0 8px}
+ #stress-switch button,.stress-timebar button,#stress-open{font-size:14px}
+ .stress-bar,.stress-bar strong{font-size:14px}
+ .stress-bar>div>span,.stress-key,.stress-legend{font-size:13px}
+ .stress-key,.stress-bar{grid-template-columns:21% minmax(0,1fr) 23%;gap:3%}
+ .stress-legend>span:first-child{display:none}
+ .stress-legend{justify-content:space-between;gap:4px}
+ .stress-timebar{gap:12px}
+ #stress-now{font-size:18px}
+}

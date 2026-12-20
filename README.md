@@ -2,9 +2,34 @@
 
 **From Human Demonstrations to Dexterous Robotic Manipulation**
 
-[English](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en) · [中文](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh) · [Gallery](https://huangjunkai2023.github.io/Ego2Skill-Demos/#gallery) · [Agent comparison](https://huangjunkai2023.github.io/Ego2Skill-Demos/#agents) · [Results](https://huangjunkai2023.github.io/Ego2Skill-Demos/#results)
+[English](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en) · [中文](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh) · [Gallery](https://huangjunkai2023.github.io/Ego2Skill-Demos/#gallery) · [Agent comparison](https://huangjunkai2023.github.io/Ego2Skill-Demos/#agents) · [Results](https://huangjunkai2023.github.io/Ego2Skill-Demos/#results) · [Object comparison](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#placements)
 
-Explore seven simulated tasks and cases, including a missed grasp, a recovery during a 50-second hold, and a seven-step office sequence. The site includes 20 paired sorting trials and 24 evaluation groups. All results are from simulation. The office task uses a fixed sequence and known object locations.
+Explore seven simulated tasks and cases, including a missed grasp, a recovery during a 50-second hold, and a seven-step office sequence. The site includes 20 paired sorting trials and 40 evaluation groups. All results are from simulation. The office task uses a fixed sequence and known object locations.
+
+## 50-second transfers under external pushes
+
+[Compare 32 scaled objects](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#stress) in two layouts and four conditions. A stable placement requires a lift, an uninterrupted 50-second hold, a transfer and a release in one attempt. The final column shows the 95th percentile across 256 trials of the peak total contact force across the five fingers from hand closure through the end of the hold.
+
+| Version | No push | Pushes | Heavier + pushes | Low friction + pushes | Placed overall | Peak contact force P95 (N) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 27/64 | 25/64 | 26/64 | 18/64 | 96/256 | 27.929 |
+| Updated | 35/64 | 31/64 | 30/64 | 20/64 | 116/256 | 27.929 |
+| Firmer | 42/64 | 42/64 | 41/64 | 31/64 | 156/256 | 50.520 |
+| Adaptive | 41/64 | 41/64 | 40/64 | 29/64 | 151/256 | 47.846 |
+
+## Household transfers after a 50-second hold
+
+[Compare all 16 objects](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#placements) at lift, after 50 seconds and after placement. In each set, the updated hand placed the cracker box four more times. The other 15 objects had the same final outcomes in both versions. These results cover scaled objects in simulation.
+
+| Stable placements | Baseline | Updated |
+| --- | ---: | ---: |
+| Four repeat layouts per item, original starting grips | 40/64 | 44/64 |
+| Four fresh layouts per item, standard starting grip | 36/64 | 40/64 |
+| Separate recovery test, eight additional layouts per item | 68/128 | 68/128 |
+
+Neither version attempted a regrasp in the recovery test. Compare versions within rows only. The earlier object tests below used different conditions.
+
+## Earlier evaluations
 
 | Matched evaluation | Baseline | Updated |
 | --- | ---: | ---: |
@@ -18,7 +43,7 @@ Explore seven simulated tasks and cases, including a missed grasp, a recovery du
 
 ## 灵巧手仿真成果
 
-[观看 7 组任务回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/) · [Agent 对比](https://huangjunkai2023.github.io/Ego2Skill-Demos/#agents) · [查看分项评测](https://huangjunkai2023.github.io/Ego2Skill-Demos/#results) · [下载成绩表](results.csv)
+[观看 7 组任务回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/) · [Agent 对比](https://huangjunkai2023.github.io/Ego2Skill-Demos/#agents) · [查看分项评测](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#results) · [日用品逐件对比](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#placements) · [下载成绩表](results.csv)
 
 从一句分拣指令开始，观察灵巧手如何依次搬运方块和圆柱、抓空后重试，以及在快要滑落时重新抓取。拖动高度曲线跳到对应动作，滑动分隔线比较初版和新版。办公回放提供两个视角和七步进度。
 
@@ -33,7 +58,30 @@ Explore seven simulated tasks and cases, including a missed grasp, a recovery du
 
 执行前最多重答一次。两边都完成的 19 组动作相同，共享回放。第 04 场只有 Astra 进入执行。计时包含启动、通信与重试，运行环境不同。仅覆盖双物体分拣。
 
-## 其他任务
+## 外力干扰下的 50 秒搬运
+
+[查看 32 件缩放物体的抗扰结果](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#stress)。每件在两个布局下分别测试四种条件，各版均须一次完成抬起、连续保持 50 秒、搬运和放稳。表中列出放稳次数。接触力一列取每次从手指闭合到保持结束期间五指总接触力的峰值，再计算全部 256 次的第 95 百分位数。
+
+| 版本 | 无外力 | 受外力 | 增重后受外力 | 低摩擦下受外力 | 合计 | 峰值接触力 P95 (N) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 原版 | 27/64 | 25/64 | 26/64 | 18/64 | 96/256 | 27.929 |
+| 更新版 | 35/64 | 31/64 | 30/64 | 20/64 | 116/256 | 27.929 |
+| 加力版 | 42/64 | 42/64 | 41/64 | 31/64 | 156/256 | 50.520 |
+| 自适应版 | 41/64 | 41/64 | 40/64 | 29/64 | 151/256 | 47.846 |
+
+## 保持 50 秒后，日用品能否放稳？
+
+[逐件比较 16 件缩放日用品](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#placements)的抬起、保持和放稳成绩。两组测试各多放稳 4 次，新增成功全部来自同一款饼干盒。其余 15 件物体的最终成败均未改变。
+
+| 最终放稳 | 初版 | 新版 |
+| --- | ---: | ---: |
+| 每件沿用 4 个已测布局和原有起抓姿势 | 40/64 | 44/64 |
+| 每件换用 4 个新布局和统一的起抓姿势 | 36/64 | 40/64 |
+| 独立恢复测试，每件另测 8 个布局 | 68/128 | 68/128 |
+
+独立恢复测试中，两版均未重抓。只比较同一行内的两个版本。下表中的早期日用品测试采用了不同的场景条件。
+
+## 早期评测
 
 | 独立测试 | 初版 | 新版 |
 |---|---:|---:|

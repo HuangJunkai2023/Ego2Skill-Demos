@@ -4,6 +4,9 @@ const paired = 'Both versions use the same objects and layouts. Letters identify
 const stages = 'Version|First lift|Held 1 s|Held 50 s|Placed';
 const variants = 'Baseline|Variant A|Variant B|Variant C|Updated';
 const objects = 'Object|Lift · baseline|Lift · updated|Placed · baseline|Placed · updated';
+const transferStages = 'Version|First lift|Held 1 s|Held 50 s|Transferred|Placed';
+const transferItems = 'Object|Lift · baseline|Lift · updated|Held 50 s · baseline|Held 50 s · updated|Placed · baseline|Placed · updated';
+const scaledItems = 'Cracker box|Pudding box|Strawberry|Orange|Plum|Bowl|Mug|Padlock|Tennis ball|Racquetball|Golf ball|Marble B|Wood block B|Block B|Block D|Puzzle cube';
 const reports = [
  ['Long holds and regrasping','229/240 completed',
  'Six familiar shapes, 40 new layouts each. One regrasp was allowed, restarting the 50-second clock. The updated version recovered 41 trials and lost one. Six holds and five placements still failed.',
@@ -58,14 +61,48 @@ const reports = [
  ['Long transfers by shape','40 layouts each',
  'Counts of completed transfers. Dimensions in shape names are in millimeters.',
  'Shape|Baseline|Updated','Cube 38|Cylinder 38|Cylinder 42|Elliptical cylinder 38|Decagonal prism|Dodecagonal prism'],
- ['Breakdown · 16 scaled items','4 trials each',paired,objects,'Cracker box|Pudding box|Strawberry|Orange|Plum|Bowl|Mug|Padlock|Tennis ball|Racquetball|Golf ball|Marble B|Wood block B|Block B|Block D|Puzzle cube'],
+ ['Breakdown · 16 scaled items','4 trials each',paired,objects,scaledItems],
  ['Breakdown · 37 more scaled items','2 trials each',paired,objects,'Banana|Sponge|Pan lid|Plate|Fork|Spoon|Knife|Spatula|Power drill|Scissors|Marker|Adjustable wrench|Phillips screwdriver|Flat screwdriver|Hammer|Medium clamp|Large clamp|Extra-large clamp|Chain|Marble A|Cup B|Cup C|Cup E|Cup F|Cup H|Cup I|Wood block A|Nine-hole board|Plane A|Plane B|Plane D|Plane E|Block A|Block C|Block E|Block F|Block G'],
  ['Breakdown · 8 native-size items','3 trials each',paired,objects,'Strawberry|Plum|Racquetball|Golf ball|Marble B|Wood block B|Block B|Block D'],
  ['Breakdown · 12 tools and toys','2 trials each',paired,objects,'Fork|Spoon|Knife|Marker|Adjustable wrench|Phillips screwdriver|Flat screwdriver|Plane D|Block A|Block C|Block E|Block F'],
  ['Agents · two-object sorting','20 vs 9 first passes',
  'GPT-6.3 Astra (High) and Qwen2.5-VL 7B received the same images and instructions. One retry was allowed before execution. Time includes startup, communication and retries, excluding robot motion. The systems ran in different environments.',
- 'Scope|First pass|Needed retry|Completed|Median time','All · Astra|All · Qwen|New · Astra|New · Qwen|Retest · Astra|Retest · Qwen']
+ 'Scope|First pass|Needed retry|Completed|Median time','All · Astra|All · Qwen|New · Astra|New · Qwen|Retest · Astra|Retest · Qwen'],
+ ['50-second transfers · repeat layouts','40/64 → 44/64',
+ 'Four previously tested layouts per scaled item, with the original starting grips. All four new placements came from the cracker box. Outcomes for the other 15 items stayed the same. Compare versions within this set.',transferStages,'Baseline|Updated'],
+ ['50-second transfers · fresh layouts','36/64 → 40/64',
+ 'Four new layouts per scaled item with a standard starting grip. The update stayed unchanged. All four new placements came from the cracker box. Outcomes for the other 15 items stayed the same.',transferStages,'Baseline|Updated'],
+ ['50-second transfers · separate recovery test','Both 68/128',
+ 'A separate recovery comparison with eight more layouts for each of the 16 scaled items. Both versions missed 32 lifts and fell short of the upright requirement 28 times. Outcomes matched on every trial. Neither version regrasped an item.',transferStages,'Baseline|Updated'],
+ ['By item · 50-second transfers · repeat layouts','4 trials each',
+ 'The four repeat layouts used the original starting grips. Counts show passes at each stage. The upright requirement also applies to spherical objects.',transferItems,scaledItems],
+ ['By item · 50-second transfers · fresh layouts','4 trials each',
+ 'The four new layouts used a standard starting grip. Counts show passes at each stage. The upright requirement also applies to spherical objects.',transferItems,scaledItems]
 ];
+reports.push(
+ ["Transfer stress test · All conditions", "256 trials per version",
+ "Each of 32 scaled objects had two layouts and four conditions. The hand had to hold for 50 seconds, carry and place the object in one attempt. The test measured total contact force across the five fingers 20 times per second from hand closure to the end of the hold. P95 is the 95th percentile of the trial peaks.", "Version|First lift|Held 1 s|Held 50 s|Carried|Placed|Peak contact force P95 (N)", "Original|Updated|Firmer|Adaptive"],
+ ["Transfer stress test · No push", "64 trials per version",
+ "Each object weighed 55 g. Both layouts had no external pushes during the hold. The test measured total contact force across the five fingers 20 times per second from hand closure to the end of the hold. P95 is the 95th percentile of the trial peaks.", "Version|First lift|Held 1 s|Held 50 s|Carried|Placed|Peak contact force P95 (N)", "Original|Updated|Firmer|Adaptive"],
+ ["Transfer stress test · Pushes", "64 trials per version",
+ "Each 55 g object received a brief push 10 and 30 seconds into the hold. The test measured total contact force across the five fingers 20 times per second from hand closure to the end of the hold. P95 is the 95th percentile of the trial peaks.", "Version|First lift|Held 1 s|Held 50 s|Carried|Placed|Peak contact force P95 (N)", "Original|Updated|Firmer|Adaptive"],
+ ["Transfer stress test · Heavier objects with pushes", "64 trials per version",
+ "Each object weighed 95 g instead of 55 g. Pushes came 10 and 30 seconds into the hold. The test measured total contact force across the five fingers 20 times per second from hand closure to the end of the hold. P95 is the 95th percentile of the trial peaks.", "Version|First lift|Held 1 s|Held 50 s|Carried|Placed|Peak contact force P95 (N)", "Original|Updated|Firmer|Adaptive"],
+ ["Transfer stress test · Low friction with pushes", "64 trials per version",
+ "Each object weighed 55 g and had a more slippery surface. Pushes came 10 and 30 seconds into the hold. The test measured total contact force across the five fingers 20 times per second from hand closure to the end of the hold. P95 is the 95th percentile of the trial peaks.", "Version|First lift|Held 1 s|Held 50 s|Carried|Placed|Peak contact force P95 (N)", "Original|Updated|Firmer|Adaptive"],
+ ["Transfer stress test · First 16 objects", "128 trials per version",
+ "The 16 scaled objects from the earlier test each had two new layouts and four conditions. The test measured total contact force across the five fingers 20 times per second from hand closure to the end of the hold. P95 is the 95th percentile of the trial peaks.", "Version|First lift|Held 1 s|Held 50 s|Carried|Placed|Peak contact force P95 (N)", "Original|Updated|Firmer|Adaptive"],
+ ["Transfer stress test · 16 more objects", "128 trials per version",
+ "The 16 objects added to this test each had two layouts and four conditions. The test measured total contact force across the five fingers 20 times per second from hand closure to the end of the hold. P95 is the 95th percentile of the trial peaks.", "Version|First lift|Held 1 s|Held 50 s|Carried|Placed|Peak contact force P95 (N)", "Original|Updated|Firmer|Adaptive"],
+ ["By item · Stress test · Stable placement", "8 trials per item",
+ "Each count covers two layouts in four conditions. The hand faced no pushes, pushes at the original weight, pushes with added weight and pushes with lower friction. The upright requirement also applies to spherical objects.", "Object|Original|Updated|Firmer|Adaptive", "Cracker box|Pudding box|Strawberry|Orange|Plum|Bowl|Mug|Padlock|Tennis ball|Racquetball|Golf ball|Marble B|Wood block B|Block B|Block D|Puzzle cube|Sugar box|Banana|Bleach bottle|Glass cleaner|Sponge|Power drill|Medium clamp|Marble A|Cup C|Cup I|Wood block A|Plane A|Plane D|Block A|Block E|Block F"],
+ ["By item · Stress test · First lift", "8 trials per item",
+ "Each count covers two layouts in four conditions. The hand faced no pushes, pushes at the original weight, pushes with added weight and pushes with lower friction.", "Object|Original|Updated|Firmer|Adaptive", "Cracker box|Pudding box|Strawberry|Orange|Plum|Bowl|Mug|Padlock|Tennis ball|Racquetball|Golf ball|Marble B|Wood block B|Block B|Block D|Puzzle cube|Sugar box|Banana|Bleach bottle|Glass cleaner|Sponge|Power drill|Medium clamp|Marble A|Cup C|Cup I|Wood block A|Plane A|Plane D|Block A|Block E|Block F"],
+ ["By item · Stress test · Held 50 s", "8 trials per item",
+ "Each count covers two layouts in four conditions. The hand faced no pushes, pushes at the original weight, pushes with added weight and pushes with lower friction.", "Object|Original|Updated|Firmer|Adaptive", "Cracker box|Pudding box|Strawberry|Orange|Plum|Bowl|Mug|Padlock|Tennis ball|Racquetball|Golf ball|Marble B|Wood block B|Block B|Block D|Puzzle cube|Sugar box|Banana|Bleach bottle|Glass cleaner|Sponge|Power drill|Medium clamp|Marble A|Cup C|Cup I|Wood block A|Plane A|Plane D|Block A|Block E|Block F"],
+ ["By item · Stress test · Carried", "8 trials per item",
+ "Each count covers two layouts in four conditions. The hand faced no pushes, pushes at the original weight, pushes with added weight and pushes with lower friction.", "Object|Original|Updated|Firmer|Adaptive", "Cracker box|Pudding box|Strawberry|Orange|Plum|Bowl|Mug|Padlock|Tennis ball|Racquetball|Golf ball|Marble B|Wood block B|Block B|Block D|Puzzle cube|Sugar box|Banana|Bleach bottle|Glass cleaner|Sponge|Power drill|Medium clamp|Marble A|Cup C|Cup I|Wood block A|Plane A|Plane D|Block A|Block E|Block F"]
+);
 const cellsEN={'单项':'Individual','完整':'Complete','各 5/6':'5/6 each','未单列':'Not reported separately','新布局':'New layouts','同组复查':'Same batch','阶段':'Stage','全任务':'Full task','含 1 个已知场景':'Includes 1 known scene','仅开屏':'Opening only','开发尝试':'Development','未测':'Not tested'};
 const resultsEN = reports.map(([title,summary,notes,cols,names],i)=>{
  const items=names.split('|');
