@@ -9,11 +9,13 @@
 <link rel="icon" href="mark.svg"><link rel="preload" href="media/studio.jpg" as="image">
 <link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="studio.css?v=4"><link rel="stylesheet" href="arc.css?v=1">
 <link rel="stylesheet" href="balance.css?v=1">
+<link rel="stylesheet" href="retention.css?v=1">
 <script defer src="results.js?v=4"></script><script defer src="replays.js"></script><script defer src="measure.js"></script>
-<script defer src="english.js?v=4"></script><script defer src="gallery.js?v=9"></script><script defer src="compare.js?v=2"></script><script defer src="charts.js?v=4"></script>
+<script defer src="english.js?v=4"></script><script defer src="gallery.js?v=10"></script><script defer src="compare.js?v=2"></script><script defer src="charts.js?v=4"></script>
 <script defer src="height.js?v=4"></script><script defer src="stress.js?v=4"></script>
 <script defer src="arc-data.js?v=1"></script><script defer src="arc.js?v=1"></script>
 <script defer src="balance-data.js?v=1"></script><script defer src="holds-data.js?v=1"></script><script defer src="balance.js?v=1"></script>
+<script defer src="retention-data.js?v=1"></script><script defer src="retention.js?v=1"></script>
 </head>
 <body id="top">
 <header><div class="bar">
@@ -168,6 +170,34 @@
 <p class="balance-local-note" data-zh="喷雾瓶在起抓前已移位，首次 64 次测试的水平偏移中位数为 37.3 毫米。本次复测排除喷雾瓶，原失败记录保留在上表。">The spray bottle shifted before the hand approached. Its median horizontal displacement was 37.3 mm across the first 64 attempts. This retest excludes it. The original failures remain in the table above.</p>
 </section>
 </details>
+</section>
+<section id="retention" aria-labelledby="retention-title" hidden>
+<div class="retention-top">
+<h3 id="retention-title" data-zh="从起抓到放稳，哪一步会失败？">Where do attempts fail?</h3>
+<a id="retention-download" href="retention.csv" download data-zh="本组数据 ↓">Trial data ↓</a>
+</div>
+<div id="retention-tabs" role="group" aria-label="Choose a comparison" data-label="选择对照组">
+<button type="button" data-study="transfer" aria-controls="retention-view" data-zh="新布局">New layouts</button>
+<button type="button" data-study="diagnosis" aria-controls="retention-view" data-zh="原布局复测">Retest</button>
+<button type="button" data-study="vision" aria-controls="retention-view" data-zh="起抓前复核">Before pickup</button>
+</div>
+<div id="retention-view">
+<p id="retention-context"></p>
+<div class="retention-grid">
+<div>
+<h4 id="retention-rate" data-zh="放稳率">Stable placements</h4>
+<p class="retention-note" data-zh="选择一行，查看每次尝试的结果。">Select a row to see every attempt.</p>
+<div id="retention-chart" role="group" aria-labelledby="retention-rate"></div>
+<p class="retention-note" id="retention-note"></p>
+</div>
+<div id="retention-breakdown">
+<h4 id="retention-picked" aria-live="polite" aria-atomic="true"></h4>
+<table id="retention-counts" aria-labelledby="retention-picked"></table>
+<div id="retention-trials"></div>
+<ul id="retention-legend" aria-label="Outcome key" data-label="结果图例"></ul>
+</div>
+</div>
+</div>
 </section>
 <section id="arc" aria-labelledby="arc-title" hidden>
 <div class="arc-top">

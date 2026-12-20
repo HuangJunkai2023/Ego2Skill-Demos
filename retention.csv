@@ -1,0 +1,897 @@
+Simulation,Condition,Push scheduled,Object,Layout,Extra offset (mm),Outcome
+Previous layouts,Previous grip,Yes,Banana,1,0,Lift failed
+Previous layouts,Previous grip,Yes,Banana,2,0,Lift failed
+Previous layouts,Previous grip,Yes,Banana,3,0,Hold failed
+Previous layouts,Previous grip,Yes,Banana,4,0,Lift failed
+Previous layouts,Previous grip,Yes,Banana,5,0,Hold failed
+Previous layouts,Previous grip,Yes,Banana,6,0,Lift failed
+Previous layouts,Previous grip,Yes,Sponge,1,0,Lift failed
+Previous layouts,Previous grip,Yes,Sponge,2,0,Hold failed
+Previous layouts,Previous grip,Yes,Sponge,3,0,Lift failed
+Previous layouts,Previous grip,Yes,Sponge,4,0,Lift failed
+Previous layouts,Previous grip,Yes,Sponge,5,0,Lift failed
+Previous layouts,Previous grip,Yes,Sponge,6,0,Lift failed
+Previous layouts,Previous grip,Yes,Power drill,1,0,Lift failed
+Previous layouts,Previous grip,Yes,Power drill,2,0,Hold failed
+Previous layouts,Previous grip,Yes,Power drill,3,0,Hold failed
+Previous layouts,Previous grip,Yes,Power drill,4,0,Placed
+Previous layouts,Previous grip,Yes,Power drill,5,0,Lift failed
+Previous layouts,Previous grip,Yes,Power drill,6,0,Lift failed
+Previous layouts,Previous grip,Yes,Clamp,1,0,Hold failed
+Previous layouts,Previous grip,Yes,Clamp,2,0,Placed
+Previous layouts,Previous grip,Yes,Clamp,3,0,Hold failed
+Previous layouts,Previous grip,Yes,Clamp,4,0,Hold failed
+Previous layouts,Previous grip,Yes,Clamp,5,0,Placed
+Previous layouts,Previous grip,Yes,Clamp,6,0,Placed
+Previous layouts,Previous grip,No,Banana,1,0,Lift failed
+Previous layouts,Previous grip,No,Banana,2,0,Lift failed
+Previous layouts,Previous grip,No,Banana,3,0,Placed
+Previous layouts,Previous grip,No,Banana,4,0,Lift failed
+Previous layouts,Previous grip,No,Banana,5,0,Placement failed
+Previous layouts,Previous grip,No,Banana,6,0,Lift failed
+Previous layouts,Previous grip,No,Sponge,1,0,Lift failed
+Previous layouts,Previous grip,No,Sponge,2,0,Placed
+Previous layouts,Previous grip,No,Sponge,3,0,Lift failed
+Previous layouts,Previous grip,No,Sponge,4,0,Lift failed
+Previous layouts,Previous grip,No,Sponge,5,0,Lift failed
+Previous layouts,Previous grip,No,Sponge,6,0,Lift failed
+Previous layouts,Previous grip,No,Power drill,1,0,Lift failed
+Previous layouts,Previous grip,No,Power drill,2,0,Hold failed
+Previous layouts,Previous grip,No,Power drill,3,0,Placed
+Previous layouts,Previous grip,No,Power drill,4,0,Placed
+Previous layouts,Previous grip,No,Power drill,5,0,Lift failed
+Previous layouts,Previous grip,No,Power drill,6,0,Lift failed
+Previous layouts,Previous grip,No,Clamp,1,0,Placement failed
+Previous layouts,Previous grip,No,Clamp,2,0,Placed
+Previous layouts,Previous grip,No,Clamp,3,0,Placed
+Previous layouts,Previous grip,No,Clamp,4,0,Transfer failed
+Previous layouts,Previous grip,No,Clamp,5,0,Placed
+Previous layouts,Previous grip,No,Clamp,6,0,Placed
+Previous layouts,Previous grip repeat,Yes,Banana,1,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Banana,2,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Banana,3,0,Hold failed
+Previous layouts,Previous grip repeat,Yes,Banana,4,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Banana,5,0,Hold failed
+Previous layouts,Previous grip repeat,Yes,Banana,6,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Sponge,1,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Sponge,2,0,Hold failed
+Previous layouts,Previous grip repeat,Yes,Sponge,3,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Sponge,4,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Sponge,5,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Sponge,6,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Power drill,1,0,Hold failed
+Previous layouts,Previous grip repeat,Yes,Power drill,2,0,Hold failed
+Previous layouts,Previous grip repeat,Yes,Power drill,3,0,Hold failed
+Previous layouts,Previous grip repeat,Yes,Power drill,4,0,Placed
+Previous layouts,Previous grip repeat,Yes,Power drill,5,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Power drill,6,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Clamp,1,0,Hold failed
+Previous layouts,Previous grip repeat,Yes,Clamp,2,0,Placed
+Previous layouts,Previous grip repeat,Yes,Clamp,3,0,Hold failed
+Previous layouts,Previous grip repeat,Yes,Clamp,4,0,Lift failed
+Previous layouts,Previous grip repeat,Yes,Clamp,5,0,Placed
+Previous layouts,Previous grip repeat,Yes,Clamp,6,0,Placed
+Previous layouts,Previous grip repeat,No,Banana,1,0,Lift failed
+Previous layouts,Previous grip repeat,No,Banana,2,0,Lift failed
+Previous layouts,Previous grip repeat,No,Banana,3,0,Placed
+Previous layouts,Previous grip repeat,No,Banana,4,0,Lift failed
+Previous layouts,Previous grip repeat,No,Banana,5,0,Placement failed
+Previous layouts,Previous grip repeat,No,Banana,6,0,Lift failed
+Previous layouts,Previous grip repeat,No,Sponge,1,0,Lift failed
+Previous layouts,Previous grip repeat,No,Sponge,2,0,Lift failed
+Previous layouts,Previous grip repeat,No,Sponge,3,0,Lift failed
+Previous layouts,Previous grip repeat,No,Sponge,4,0,Lift failed
+Previous layouts,Previous grip repeat,No,Sponge,5,0,Lift failed
+Previous layouts,Previous grip repeat,No,Sponge,6,0,Lift failed
+Previous layouts,Previous grip repeat,No,Power drill,1,0,Lift failed
+Previous layouts,Previous grip repeat,No,Power drill,2,0,Hold failed
+Previous layouts,Previous grip repeat,No,Power drill,3,0,Placed
+Previous layouts,Previous grip repeat,No,Power drill,4,0,Placed
+Previous layouts,Previous grip repeat,No,Power drill,5,0,Lift failed
+Previous layouts,Previous grip repeat,No,Power drill,6,0,Lift failed
+Previous layouts,Previous grip repeat,No,Clamp,1,0,Placement failed
+Previous layouts,Previous grip repeat,No,Clamp,2,0,Placed
+Previous layouts,Previous grip repeat,No,Clamp,3,0,Placed
+Previous layouts,Previous grip repeat,No,Clamp,4,0,Hold failed
+Previous layouts,Previous grip repeat,No,Clamp,5,0,Placed
+Previous layouts,Previous grip repeat,No,Clamp,6,0,Placed
+Previous layouts,Limited force reduction,Yes,Banana,1,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Banana,2,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Banana,3,0,Hold failed
+Previous layouts,Limited force reduction,Yes,Banana,4,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Banana,5,0,Placed
+Previous layouts,Limited force reduction,Yes,Banana,6,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Sponge,1,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Sponge,2,0,Hold failed
+Previous layouts,Limited force reduction,Yes,Sponge,3,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Sponge,4,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Sponge,5,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Sponge,6,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Power drill,1,0,Hold failed
+Previous layouts,Limited force reduction,Yes,Power drill,2,0,Hold failed
+Previous layouts,Limited force reduction,Yes,Power drill,3,0,Hold failed
+Previous layouts,Limited force reduction,Yes,Power drill,4,0,Placed
+Previous layouts,Limited force reduction,Yes,Power drill,5,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Power drill,6,0,Lift failed
+Previous layouts,Limited force reduction,Yes,Clamp,1,0,Hold failed
+Previous layouts,Limited force reduction,Yes,Clamp,2,0,Placed
+Previous layouts,Limited force reduction,Yes,Clamp,3,0,Hold failed
+Previous layouts,Limited force reduction,Yes,Clamp,4,0,Hold failed
+Previous layouts,Limited force reduction,Yes,Clamp,5,0,Placed
+Previous layouts,Limited force reduction,Yes,Clamp,6,0,Placed
+Previous layouts,Limited force reduction,No,Banana,1,0,Lift failed
+Previous layouts,Limited force reduction,No,Banana,2,0,Lift failed
+Previous layouts,Limited force reduction,No,Banana,3,0,Placed
+Previous layouts,Limited force reduction,No,Banana,4,0,Lift failed
+Previous layouts,Limited force reduction,No,Banana,5,0,Placed
+Previous layouts,Limited force reduction,No,Banana,6,0,Placement failed
+Previous layouts,Limited force reduction,No,Sponge,1,0,Lift failed
+Previous layouts,Limited force reduction,No,Sponge,2,0,Hold failed
+Previous layouts,Limited force reduction,No,Sponge,3,0,Lift failed
+Previous layouts,Limited force reduction,No,Sponge,4,0,Lift failed
+Previous layouts,Limited force reduction,No,Sponge,5,0,Lift failed
+Previous layouts,Limited force reduction,No,Sponge,6,0,Lift failed
+Previous layouts,Limited force reduction,No,Power drill,1,0,Transfer failed
+Previous layouts,Limited force reduction,No,Power drill,2,0,Hold failed
+Previous layouts,Limited force reduction,No,Power drill,3,0,Placed
+Previous layouts,Limited force reduction,No,Power drill,4,0,Placed
+Previous layouts,Limited force reduction,No,Power drill,5,0,Lift failed
+Previous layouts,Limited force reduction,No,Power drill,6,0,Lift failed
+Previous layouts,Limited force reduction,No,Clamp,1,0,Placement failed
+Previous layouts,Limited force reduction,No,Clamp,2,0,Placed
+Previous layouts,Limited force reduction,No,Clamp,3,0,Placed
+Previous layouts,Limited force reduction,No,Clamp,4,0,Hold failed
+Previous layouts,Limited force reduction,No,Clamp,5,0,Placed
+Previous layouts,Limited force reduction,No,Clamp,6,0,Placed
+Previous layouts,Load adjustment,Yes,Banana,1,0,Lift failed
+Previous layouts,Load adjustment,Yes,Banana,2,0,Lift failed
+Previous layouts,Load adjustment,Yes,Banana,3,0,Hold failed
+Previous layouts,Load adjustment,Yes,Banana,4,0,Lift failed
+Previous layouts,Load adjustment,Yes,Banana,5,0,Placed
+Previous layouts,Load adjustment,Yes,Banana,6,0,Hold failed
+Previous layouts,Load adjustment,Yes,Sponge,1,0,Lift failed
+Previous layouts,Load adjustment,Yes,Sponge,2,0,Hold failed
+Previous layouts,Load adjustment,Yes,Sponge,3,0,Lift failed
+Previous layouts,Load adjustment,Yes,Sponge,4,0,Lift failed
+Previous layouts,Load adjustment,Yes,Sponge,5,0,Lift failed
+Previous layouts,Load adjustment,Yes,Sponge,6,0,Lift failed
+Previous layouts,Load adjustment,Yes,Power drill,1,0,Hold failed
+Previous layouts,Load adjustment,Yes,Power drill,2,0,Hold failed
+Previous layouts,Load adjustment,Yes,Power drill,3,0,Hold failed
+Previous layouts,Load adjustment,Yes,Power drill,4,0,Placed
+Previous layouts,Load adjustment,Yes,Power drill,5,0,Lift failed
+Previous layouts,Load adjustment,Yes,Power drill,6,0,Lift failed
+Previous layouts,Load adjustment,Yes,Clamp,1,0,Hold failed
+Previous layouts,Load adjustment,Yes,Clamp,2,0,Placed
+Previous layouts,Load adjustment,Yes,Clamp,3,0,Hold failed
+Previous layouts,Load adjustment,Yes,Clamp,4,0,Hold failed
+Previous layouts,Load adjustment,Yes,Clamp,5,0,Placed
+Previous layouts,Load adjustment,Yes,Clamp,6,0,Placed
+Previous layouts,Load adjustment,No,Banana,1,0,Lift failed
+Previous layouts,Load adjustment,No,Banana,2,0,Lift failed
+Previous layouts,Load adjustment,No,Banana,3,0,Placed
+Previous layouts,Load adjustment,No,Banana,4,0,Lift failed
+Previous layouts,Load adjustment,No,Banana,5,0,Placed
+Previous layouts,Load adjustment,No,Banana,6,0,Lift failed
+Previous layouts,Load adjustment,No,Sponge,1,0,Lift failed
+Previous layouts,Load adjustment,No,Sponge,2,0,Hold failed
+Previous layouts,Load adjustment,No,Sponge,3,0,Lift failed
+Previous layouts,Load adjustment,No,Sponge,4,0,Lift failed
+Previous layouts,Load adjustment,No,Sponge,5,0,Lift failed
+Previous layouts,Load adjustment,No,Sponge,6,0,Lift failed
+Previous layouts,Load adjustment,No,Power drill,1,0,Transfer failed
+Previous layouts,Load adjustment,No,Power drill,2,0,Hold failed
+Previous layouts,Load adjustment,No,Power drill,3,0,Placed
+Previous layouts,Load adjustment,No,Power drill,4,0,Placed
+Previous layouts,Load adjustment,No,Power drill,5,0,Lift failed
+Previous layouts,Load adjustment,No,Power drill,6,0,Lift failed
+Previous layouts,Load adjustment,No,Clamp,1,0,Placement failed
+Previous layouts,Load adjustment,No,Clamp,2,0,Placed
+Previous layouts,Load adjustment,No,Clamp,3,0,Placed
+Previous layouts,Load adjustment,No,Clamp,4,0,Transfer failed
+Previous layouts,Load adjustment,No,Clamp,5,0,Placed
+Previous layouts,Load adjustment,No,Clamp,6,0,Placed
+New layouts,Previous grip,Yes,Banana,1,0,Lift failed
+New layouts,Previous grip,Yes,Banana,2,0,Placed
+New layouts,Previous grip,Yes,Banana,3,0,Placement failed
+New layouts,Previous grip,Yes,Banana,4,0,Hold failed
+New layouts,Previous grip,Yes,Banana,5,0,Lift failed
+New layouts,Previous grip,Yes,Banana,6,0,Hold failed
+New layouts,Previous grip,Yes,Banana,7,0,Lift failed
+New layouts,Previous grip,Yes,Banana,8,0,Placed
+New layouts,Previous grip,Yes,Sponge,1,0,Lift failed
+New layouts,Previous grip,Yes,Sponge,2,0,Lift failed
+New layouts,Previous grip,Yes,Sponge,3,0,Placed
+New layouts,Previous grip,Yes,Sponge,4,0,Placed
+New layouts,Previous grip,Yes,Sponge,5,0,Lift failed
+New layouts,Previous grip,Yes,Sponge,6,0,Lift failed
+New layouts,Previous grip,Yes,Sponge,7,0,Lift failed
+New layouts,Previous grip,Yes,Sponge,8,0,Lift failed
+New layouts,Previous grip,Yes,Power drill,1,0,Placed
+New layouts,Previous grip,Yes,Power drill,2,0,Hold failed
+New layouts,Previous grip,Yes,Power drill,3,0,Lift failed
+New layouts,Previous grip,Yes,Power drill,4,0,Lift failed
+New layouts,Previous grip,Yes,Power drill,5,0,Lift failed
+New layouts,Previous grip,Yes,Power drill,6,0,Lift failed
+New layouts,Previous grip,Yes,Power drill,7,0,Placed
+New layouts,Previous grip,Yes,Power drill,8,0,Placed
+New layouts,Previous grip,Yes,Clamp,1,0,Lift failed
+New layouts,Previous grip,Yes,Clamp,2,0,Placed
+New layouts,Previous grip,Yes,Clamp,3,0,Hold failed
+New layouts,Previous grip,Yes,Clamp,4,0,Placed
+New layouts,Previous grip,Yes,Clamp,5,0,Lift failed
+New layouts,Previous grip,Yes,Clamp,6,0,Lift failed
+New layouts,Previous grip,Yes,Clamp,7,0,Placed
+New layouts,Previous grip,Yes,Clamp,8,0,Placed
+New layouts,Previous grip,No,Banana,1,0,Lift failed
+New layouts,Previous grip,No,Banana,2,0,Placed
+New layouts,Previous grip,No,Banana,3,0,Placed
+New layouts,Previous grip,No,Banana,4,0,Placed
+New layouts,Previous grip,No,Banana,5,0,Lift failed
+New layouts,Previous grip,No,Banana,6,0,Hold failed
+New layouts,Previous grip,No,Banana,7,0,Lift failed
+New layouts,Previous grip,No,Banana,8,0,Placed
+New layouts,Previous grip,No,Sponge,1,0,Lift failed
+New layouts,Previous grip,No,Sponge,2,0,Lift failed
+New layouts,Previous grip,No,Sponge,3,0,Placed
+New layouts,Previous grip,No,Sponge,4,0,Placed
+New layouts,Previous grip,No,Sponge,5,0,Lift failed
+New layouts,Previous grip,No,Sponge,6,0,Lift failed
+New layouts,Previous grip,No,Sponge,7,0,Lift failed
+New layouts,Previous grip,No,Sponge,8,0,Lift failed
+New layouts,Previous grip,No,Power drill,1,0,Placed
+New layouts,Previous grip,No,Power drill,2,0,Placed
+New layouts,Previous grip,No,Power drill,3,0,Lift failed
+New layouts,Previous grip,No,Power drill,4,0,Lift failed
+New layouts,Previous grip,No,Power drill,5,0,Lift failed
+New layouts,Previous grip,No,Power drill,6,0,Lift failed
+New layouts,Previous grip,No,Power drill,7,0,Placed
+New layouts,Previous grip,No,Power drill,8,0,Placed
+New layouts,Previous grip,No,Clamp,1,0,Lift failed
+New layouts,Previous grip,No,Clamp,2,0,Placed
+New layouts,Previous grip,No,Clamp,3,0,Placed
+New layouts,Previous grip,No,Clamp,4,0,Placed
+New layouts,Previous grip,No,Clamp,5,0,Lift failed
+New layouts,Previous grip,No,Clamp,6,0,Lift failed
+New layouts,Previous grip,No,Clamp,7,0,Placed
+New layouts,Previous grip,No,Clamp,8,0,Placed
+New layouts,Previous grip repeat,Yes,Banana,1,0,Lift failed
+New layouts,Previous grip repeat,Yes,Banana,2,0,Placed
+New layouts,Previous grip repeat,Yes,Banana,3,0,Placed
+New layouts,Previous grip repeat,Yes,Banana,4,0,Hold failed
+New layouts,Previous grip repeat,Yes,Banana,5,0,Lift failed
+New layouts,Previous grip repeat,Yes,Banana,6,0,Hold failed
+New layouts,Previous grip repeat,Yes,Banana,7,0,Lift failed
+New layouts,Previous grip repeat,Yes,Banana,8,0,Placed
+New layouts,Previous grip repeat,Yes,Sponge,1,0,Lift failed
+New layouts,Previous grip repeat,Yes,Sponge,2,0,Lift failed
+New layouts,Previous grip repeat,Yes,Sponge,3,0,Placed
+New layouts,Previous grip repeat,Yes,Sponge,4,0,Placed
+New layouts,Previous grip repeat,Yes,Sponge,5,0,Lift failed
+New layouts,Previous grip repeat,Yes,Sponge,6,0,Lift failed
+New layouts,Previous grip repeat,Yes,Sponge,7,0,Lift failed
+New layouts,Previous grip repeat,Yes,Sponge,8,0,Lift failed
+New layouts,Previous grip repeat,Yes,Power drill,1,0,Placed
+New layouts,Previous grip repeat,Yes,Power drill,2,0,Hold failed
+New layouts,Previous grip repeat,Yes,Power drill,3,0,Lift failed
+New layouts,Previous grip repeat,Yes,Power drill,4,0,Lift failed
+New layouts,Previous grip repeat,Yes,Power drill,5,0,Lift failed
+New layouts,Previous grip repeat,Yes,Power drill,6,0,Lift failed
+New layouts,Previous grip repeat,Yes,Power drill,7,0,Placed
+New layouts,Previous grip repeat,Yes,Power drill,8,0,Placed
+New layouts,Previous grip repeat,Yes,Clamp,1,0,Lift failed
+New layouts,Previous grip repeat,Yes,Clamp,2,0,Placed
+New layouts,Previous grip repeat,Yes,Clamp,3,0,Hold failed
+New layouts,Previous grip repeat,Yes,Clamp,4,0,Placed
+New layouts,Previous grip repeat,Yes,Clamp,5,0,Lift failed
+New layouts,Previous grip repeat,Yes,Clamp,6,0,Lift failed
+New layouts,Previous grip repeat,Yes,Clamp,7,0,Placed
+New layouts,Previous grip repeat,Yes,Clamp,8,0,Placed
+New layouts,Previous grip repeat,No,Banana,1,0,Lift failed
+New layouts,Previous grip repeat,No,Banana,2,0,Placed
+New layouts,Previous grip repeat,No,Banana,3,0,Placed
+New layouts,Previous grip repeat,No,Banana,4,0,Placed
+New layouts,Previous grip repeat,No,Banana,5,0,Lift failed
+New layouts,Previous grip repeat,No,Banana,6,0,Hold failed
+New layouts,Previous grip repeat,No,Banana,7,0,Lift failed
+New layouts,Previous grip repeat,No,Banana,8,0,Placed
+New layouts,Previous grip repeat,No,Sponge,1,0,Lift failed
+New layouts,Previous grip repeat,No,Sponge,2,0,Lift failed
+New layouts,Previous grip repeat,No,Sponge,3,0,Placed
+New layouts,Previous grip repeat,No,Sponge,4,0,Placed
+New layouts,Previous grip repeat,No,Sponge,5,0,Lift failed
+New layouts,Previous grip repeat,No,Sponge,6,0,Lift failed
+New layouts,Previous grip repeat,No,Sponge,7,0,Lift failed
+New layouts,Previous grip repeat,No,Sponge,8,0,Lift failed
+New layouts,Previous grip repeat,No,Power drill,1,0,Placed
+New layouts,Previous grip repeat,No,Power drill,2,0,Placed
+New layouts,Previous grip repeat,No,Power drill,3,0,Lift failed
+New layouts,Previous grip repeat,No,Power drill,4,0,Lift failed
+New layouts,Previous grip repeat,No,Power drill,5,0,Lift failed
+New layouts,Previous grip repeat,No,Power drill,6,0,Lift failed
+New layouts,Previous grip repeat,No,Power drill,7,0,Placed
+New layouts,Previous grip repeat,No,Power drill,8,0,Placed
+New layouts,Previous grip repeat,No,Clamp,1,0,Lift failed
+New layouts,Previous grip repeat,No,Clamp,2,0,Placed
+New layouts,Previous grip repeat,No,Clamp,3,0,Placed
+New layouts,Previous grip repeat,No,Clamp,4,0,Placed
+New layouts,Previous grip repeat,No,Clamp,5,0,Lift failed
+New layouts,Previous grip repeat,No,Clamp,6,0,Lift failed
+New layouts,Previous grip repeat,No,Clamp,7,0,Placed
+New layouts,Previous grip repeat,No,Clamp,8,0,Placed
+New layouts,Reselected grip,Yes,Banana,1,0,Placed
+New layouts,Reselected grip,Yes,Banana,2,0,Placed
+New layouts,Reselected grip,Yes,Banana,3,0,Placed
+New layouts,Reselected grip,Yes,Banana,4,0,Placed
+New layouts,Reselected grip,Yes,Banana,5,0,Hold failed
+New layouts,Reselected grip,Yes,Banana,6,0,Placed
+New layouts,Reselected grip,Yes,Banana,7,0,Placed
+New layouts,Reselected grip,Yes,Banana,8,0,Placed
+New layouts,Reselected grip,Yes,Sponge,1,0,Placed
+New layouts,Reselected grip,Yes,Sponge,2,0,Placed
+New layouts,Reselected grip,Yes,Sponge,3,0,Placed
+New layouts,Reselected grip,Yes,Sponge,4,0,Placed
+New layouts,Reselected grip,Yes,Sponge,5,0,Placed
+New layouts,Reselected grip,Yes,Sponge,6,0,Placed
+New layouts,Reselected grip,Yes,Sponge,7,0,Placed
+New layouts,Reselected grip,Yes,Sponge,8,0,Placed
+New layouts,Reselected grip,Yes,Power drill,1,0,Placed
+New layouts,Reselected grip,Yes,Power drill,2,0,Placed
+New layouts,Reselected grip,Yes,Power drill,3,0,Placed
+New layouts,Reselected grip,Yes,Power drill,4,0,Placed
+New layouts,Reselected grip,Yes,Power drill,5,0,Hold failed
+New layouts,Reselected grip,Yes,Power drill,6,0,Placed
+New layouts,Reselected grip,Yes,Power drill,7,0,Placed
+New layouts,Reselected grip,Yes,Power drill,8,0,Placed
+New layouts,Reselected grip,Yes,Clamp,1,0,Placed
+New layouts,Reselected grip,Yes,Clamp,2,0,Hold failed
+New layouts,Reselected grip,Yes,Clamp,3,0,Placed
+New layouts,Reselected grip,Yes,Clamp,4,0,Placed
+New layouts,Reselected grip,Yes,Clamp,5,0,Hold failed
+New layouts,Reselected grip,Yes,Clamp,6,0,Lift failed
+New layouts,Reselected grip,Yes,Clamp,7,0,Placed
+New layouts,Reselected grip,Yes,Clamp,8,0,Placed
+New layouts,Reselected grip,No,Banana,1,0,Placed
+New layouts,Reselected grip,No,Banana,2,0,Placed
+New layouts,Reselected grip,No,Banana,3,0,Placed
+New layouts,Reselected grip,No,Banana,4,0,Placed
+New layouts,Reselected grip,No,Banana,5,0,Placed
+New layouts,Reselected grip,No,Banana,6,0,Placed
+New layouts,Reselected grip,No,Banana,7,0,Placed
+New layouts,Reselected grip,No,Banana,8,0,Placed
+New layouts,Reselected grip,No,Sponge,1,0,Placed
+New layouts,Reselected grip,No,Sponge,2,0,Placed
+New layouts,Reselected grip,No,Sponge,3,0,Placed
+New layouts,Reselected grip,No,Sponge,4,0,Placed
+New layouts,Reselected grip,No,Sponge,5,0,Placed
+New layouts,Reselected grip,No,Sponge,6,0,Placed
+New layouts,Reselected grip,No,Sponge,7,0,Lift failed
+New layouts,Reselected grip,No,Sponge,8,0,Placed
+New layouts,Reselected grip,No,Power drill,1,0,Placed
+New layouts,Reselected grip,No,Power drill,2,0,Placed
+New layouts,Reselected grip,No,Power drill,3,0,Placed
+New layouts,Reselected grip,No,Power drill,4,0,Placed
+New layouts,Reselected grip,No,Power drill,5,0,Placement failed
+New layouts,Reselected grip,No,Power drill,6,0,Placed
+New layouts,Reselected grip,No,Power drill,7,0,Placed
+New layouts,Reselected grip,No,Power drill,8,0,Placed
+New layouts,Reselected grip,No,Clamp,1,0,Placed
+New layouts,Reselected grip,No,Clamp,2,0,Placed
+New layouts,Reselected grip,No,Clamp,3,0,Placed
+New layouts,Reselected grip,No,Clamp,4,0,Placed
+New layouts,Reselected grip,No,Clamp,5,0,Hold failed
+New layouts,Reselected grip,No,Clamp,6,0,Lift failed
+New layouts,Reselected grip,No,Clamp,7,0,Placed
+New layouts,Reselected grip,No,Clamp,8,0,Placed
+New layouts,Reselected repeat,Yes,Banana,1,0,Placed
+New layouts,Reselected repeat,Yes,Banana,2,0,Placed
+New layouts,Reselected repeat,Yes,Banana,3,0,Placed
+New layouts,Reselected repeat,Yes,Banana,4,0,Placed
+New layouts,Reselected repeat,Yes,Banana,5,0,Placement failed
+New layouts,Reselected repeat,Yes,Banana,6,0,Placed
+New layouts,Reselected repeat,Yes,Banana,7,0,Placed
+New layouts,Reselected repeat,Yes,Banana,8,0,Placed
+New layouts,Reselected repeat,Yes,Sponge,1,0,Placed
+New layouts,Reselected repeat,Yes,Sponge,2,0,Placed
+New layouts,Reselected repeat,Yes,Sponge,3,0,Placed
+New layouts,Reselected repeat,Yes,Sponge,4,0,Placed
+New layouts,Reselected repeat,Yes,Sponge,5,0,Placed
+New layouts,Reselected repeat,Yes,Sponge,6,0,Transfer failed
+New layouts,Reselected repeat,Yes,Sponge,7,0,Placed
+New layouts,Reselected repeat,Yes,Sponge,8,0,Placed
+New layouts,Reselected repeat,Yes,Power drill,1,0,Placed
+New layouts,Reselected repeat,Yes,Power drill,2,0,Placed
+New layouts,Reselected repeat,Yes,Power drill,3,0,Placed
+New layouts,Reselected repeat,Yes,Power drill,4,0,Placed
+New layouts,Reselected repeat,Yes,Power drill,5,0,Hold failed
+New layouts,Reselected repeat,Yes,Power drill,6,0,Placed
+New layouts,Reselected repeat,Yes,Power drill,7,0,Placed
+New layouts,Reselected repeat,Yes,Power drill,8,0,Placed
+New layouts,Reselected repeat,Yes,Clamp,1,0,Placed
+New layouts,Reselected repeat,Yes,Clamp,2,0,Hold failed
+New layouts,Reselected repeat,Yes,Clamp,3,0,Placed
+New layouts,Reselected repeat,Yes,Clamp,4,0,Placed
+New layouts,Reselected repeat,Yes,Clamp,5,0,Hold failed
+New layouts,Reselected repeat,Yes,Clamp,6,0,Lift failed
+New layouts,Reselected repeat,Yes,Clamp,7,0,Placed
+New layouts,Reselected repeat,Yes,Clamp,8,0,Placed
+New layouts,Reselected repeat,No,Banana,1,0,Placed
+New layouts,Reselected repeat,No,Banana,2,0,Placed
+New layouts,Reselected repeat,No,Banana,3,0,Placed
+New layouts,Reselected repeat,No,Banana,4,0,Placed
+New layouts,Reselected repeat,No,Banana,5,0,Placed
+New layouts,Reselected repeat,No,Banana,6,0,Placed
+New layouts,Reselected repeat,No,Banana,7,0,Placed
+New layouts,Reselected repeat,No,Banana,8,0,Placed
+New layouts,Reselected repeat,No,Sponge,1,0,Placed
+New layouts,Reselected repeat,No,Sponge,2,0,Placed
+New layouts,Reselected repeat,No,Sponge,3,0,Placed
+New layouts,Reselected repeat,No,Sponge,4,0,Placed
+New layouts,Reselected repeat,No,Sponge,5,0,Placed
+New layouts,Reselected repeat,No,Sponge,6,0,Placed
+New layouts,Reselected repeat,No,Sponge,7,0,Placed
+New layouts,Reselected repeat,No,Sponge,8,0,Placed
+New layouts,Reselected repeat,No,Power drill,1,0,Placed
+New layouts,Reselected repeat,No,Power drill,2,0,Placed
+New layouts,Reselected repeat,No,Power drill,3,0,Placed
+New layouts,Reselected repeat,No,Power drill,4,0,Hold failed
+New layouts,Reselected repeat,No,Power drill,5,0,Placement failed
+New layouts,Reselected repeat,No,Power drill,6,0,Placed
+New layouts,Reselected repeat,No,Power drill,7,0,Placed
+New layouts,Reselected repeat,No,Power drill,8,0,Placed
+New layouts,Reselected repeat,No,Clamp,1,0,Placed
+New layouts,Reselected repeat,No,Clamp,2,0,Placed
+New layouts,Reselected repeat,No,Clamp,3,0,Placed
+New layouts,Reselected repeat,No,Clamp,4,0,Placed
+New layouts,Reselected repeat,No,Clamp,5,0,Hold failed
+New layouts,Reselected repeat,No,Clamp,6,0,Lift failed
+New layouts,Reselected repeat,No,Clamp,7,0,Placed
+New layouts,Reselected repeat,No,Clamp,8,0,Placed
+New layouts,Limited force reduction,Yes,Banana,1,0,Placed
+New layouts,Limited force reduction,Yes,Banana,2,0,Placed
+New layouts,Limited force reduction,Yes,Banana,3,0,Placed
+New layouts,Limited force reduction,Yes,Banana,4,0,Placed
+New layouts,Limited force reduction,Yes,Banana,5,0,Placed
+New layouts,Limited force reduction,Yes,Banana,6,0,Placed
+New layouts,Limited force reduction,Yes,Banana,7,0,Placed
+New layouts,Limited force reduction,Yes,Banana,8,0,Placed
+New layouts,Limited force reduction,Yes,Sponge,1,0,Placed
+New layouts,Limited force reduction,Yes,Sponge,2,0,Placed
+New layouts,Limited force reduction,Yes,Sponge,3,0,Placed
+New layouts,Limited force reduction,Yes,Sponge,4,0,Placed
+New layouts,Limited force reduction,Yes,Sponge,5,0,Placed
+New layouts,Limited force reduction,Yes,Sponge,6,0,Transfer failed
+New layouts,Limited force reduction,Yes,Sponge,7,0,Placed
+New layouts,Limited force reduction,Yes,Sponge,8,0,Placed
+New layouts,Limited force reduction,Yes,Power drill,1,0,Placed
+New layouts,Limited force reduction,Yes,Power drill,2,0,Placed
+New layouts,Limited force reduction,Yes,Power drill,3,0,Placed
+New layouts,Limited force reduction,Yes,Power drill,4,0,Hold failed
+New layouts,Limited force reduction,Yes,Power drill,5,0,Hold failed
+New layouts,Limited force reduction,Yes,Power drill,6,0,Placed
+New layouts,Limited force reduction,Yes,Power drill,7,0,Placed
+New layouts,Limited force reduction,Yes,Power drill,8,0,Placed
+New layouts,Limited force reduction,Yes,Clamp,1,0,Placed
+New layouts,Limited force reduction,Yes,Clamp,2,0,Hold failed
+New layouts,Limited force reduction,Yes,Clamp,3,0,Placed
+New layouts,Limited force reduction,Yes,Clamp,4,0,Placed
+New layouts,Limited force reduction,Yes,Clamp,5,0,Hold failed
+New layouts,Limited force reduction,Yes,Clamp,6,0,Lift failed
+New layouts,Limited force reduction,Yes,Clamp,7,0,Placed
+New layouts,Limited force reduction,Yes,Clamp,8,0,Placed
+New layouts,Limited force reduction,No,Banana,1,0,Placed
+New layouts,Limited force reduction,No,Banana,2,0,Placed
+New layouts,Limited force reduction,No,Banana,3,0,Placed
+New layouts,Limited force reduction,No,Banana,4,0,Placed
+New layouts,Limited force reduction,No,Banana,5,0,Placed
+New layouts,Limited force reduction,No,Banana,6,0,Placed
+New layouts,Limited force reduction,No,Banana,7,0,Placed
+New layouts,Limited force reduction,No,Banana,8,0,Placed
+New layouts,Limited force reduction,No,Sponge,1,0,Placed
+New layouts,Limited force reduction,No,Sponge,2,0,Placed
+New layouts,Limited force reduction,No,Sponge,3,0,Placed
+New layouts,Limited force reduction,No,Sponge,4,0,Placed
+New layouts,Limited force reduction,No,Sponge,5,0,Placed
+New layouts,Limited force reduction,No,Sponge,6,0,Placed
+New layouts,Limited force reduction,No,Sponge,7,0,Lift failed
+New layouts,Limited force reduction,No,Sponge,8,0,Placed
+New layouts,Limited force reduction,No,Power drill,1,0,Placed
+New layouts,Limited force reduction,No,Power drill,2,0,Placed
+New layouts,Limited force reduction,No,Power drill,3,0,Placed
+New layouts,Limited force reduction,No,Power drill,4,0,Hold failed
+New layouts,Limited force reduction,No,Power drill,5,0,Placement failed
+New layouts,Limited force reduction,No,Power drill,6,0,Placed
+New layouts,Limited force reduction,No,Power drill,7,0,Placed
+New layouts,Limited force reduction,No,Power drill,8,0,Placed
+New layouts,Limited force reduction,No,Clamp,1,0,Placed
+New layouts,Limited force reduction,No,Clamp,2,0,Placed
+New layouts,Limited force reduction,No,Clamp,3,0,Placed
+New layouts,Limited force reduction,No,Clamp,4,0,Placed
+New layouts,Limited force reduction,No,Clamp,5,0,Hold failed
+New layouts,Limited force reduction,No,Clamp,6,0,Lift failed
+New layouts,Limited force reduction,No,Clamp,7,0,Placed
+New layouts,Limited force reduction,No,Clamp,8,0,Placed
+New layouts,Load adjustment,Yes,Banana,1,0,Placed
+New layouts,Load adjustment,Yes,Banana,2,0,Placed
+New layouts,Load adjustment,Yes,Banana,3,0,Placed
+New layouts,Load adjustment,Yes,Banana,4,0,Placed
+New layouts,Load adjustment,Yes,Banana,5,0,Placed
+New layouts,Load adjustment,Yes,Banana,6,0,Placed
+New layouts,Load adjustment,Yes,Banana,7,0,Placed
+New layouts,Load adjustment,Yes,Banana,8,0,Placed
+New layouts,Load adjustment,Yes,Sponge,1,0,Placed
+New layouts,Load adjustment,Yes,Sponge,2,0,Placed
+New layouts,Load adjustment,Yes,Sponge,3,0,Placed
+New layouts,Load adjustment,Yes,Sponge,4,0,Placed
+New layouts,Load adjustment,Yes,Sponge,5,0,Placed
+New layouts,Load adjustment,Yes,Sponge,6,0,Transfer failed
+New layouts,Load adjustment,Yes,Sponge,7,0,Lift failed
+New layouts,Load adjustment,Yes,Sponge,8,0,Placed
+New layouts,Load adjustment,Yes,Power drill,1,0,Placed
+New layouts,Load adjustment,Yes,Power drill,2,0,Placed
+New layouts,Load adjustment,Yes,Power drill,3,0,Placed
+New layouts,Load adjustment,Yes,Power drill,4,0,Hold failed
+New layouts,Load adjustment,Yes,Power drill,5,0,Hold failed
+New layouts,Load adjustment,Yes,Power drill,6,0,Placed
+New layouts,Load adjustment,Yes,Power drill,7,0,Placed
+New layouts,Load adjustment,Yes,Power drill,8,0,Placed
+New layouts,Load adjustment,Yes,Clamp,1,0,Placed
+New layouts,Load adjustment,Yes,Clamp,2,0,Hold failed
+New layouts,Load adjustment,Yes,Clamp,3,0,Placed
+New layouts,Load adjustment,Yes,Clamp,4,0,Placed
+New layouts,Load adjustment,Yes,Clamp,5,0,Hold failed
+New layouts,Load adjustment,Yes,Clamp,6,0,Lift failed
+New layouts,Load adjustment,Yes,Clamp,7,0,Placed
+New layouts,Load adjustment,Yes,Clamp,8,0,Placed
+New layouts,Load adjustment,No,Banana,1,0,Placed
+New layouts,Load adjustment,No,Banana,2,0,Placed
+New layouts,Load adjustment,No,Banana,3,0,Placed
+New layouts,Load adjustment,No,Banana,4,0,Placed
+New layouts,Load adjustment,No,Banana,5,0,Placed
+New layouts,Load adjustment,No,Banana,6,0,Placed
+New layouts,Load adjustment,No,Banana,7,0,Placed
+New layouts,Load adjustment,No,Banana,8,0,Placed
+New layouts,Load adjustment,No,Sponge,1,0,Placed
+New layouts,Load adjustment,No,Sponge,2,0,Placed
+New layouts,Load adjustment,No,Sponge,3,0,Placed
+New layouts,Load adjustment,No,Sponge,4,0,Placed
+New layouts,Load adjustment,No,Sponge,5,0,Placed
+New layouts,Load adjustment,No,Sponge,6,0,Placed
+New layouts,Load adjustment,No,Sponge,7,0,Lift failed
+New layouts,Load adjustment,No,Sponge,8,0,Placed
+New layouts,Load adjustment,No,Power drill,1,0,Placed
+New layouts,Load adjustment,No,Power drill,2,0,Placed
+New layouts,Load adjustment,No,Power drill,3,0,Placed
+New layouts,Load adjustment,No,Power drill,4,0,Hold failed
+New layouts,Load adjustment,No,Power drill,5,0,Placement failed
+New layouts,Load adjustment,No,Power drill,6,0,Placed
+New layouts,Load adjustment,No,Power drill,7,0,Placed
+New layouts,Load adjustment,No,Power drill,8,0,Placed
+New layouts,Load adjustment,No,Clamp,1,0,Placed
+New layouts,Load adjustment,No,Clamp,2,0,Placed
+New layouts,Load adjustment,No,Clamp,3,0,Placed
+New layouts,Load adjustment,No,Clamp,4,0,Placed
+New layouts,Load adjustment,No,Clamp,5,0,Hold failed
+New layouts,Load adjustment,No,Clamp,6,0,Lift failed
+New layouts,Load adjustment,No,Clamp,7,0,Placed
+New layouts,Load adjustment,No,Clamp,8,0,Placed
+Before pickup,Original position,No,Spray bottle,1,0,Lift failed
+Before pickup,Original position,No,Spray bottle,2,0,Lift failed
+Before pickup,Original position,No,Spray bottle,3,0,Lift failed
+Before pickup,Original position,No,Spray bottle,4,0,Lift failed
+Before pickup,Original position,No,Spray bottle,5,10,Lift failed
+Before pickup,Original position,No,Spray bottle,6,10,Lift failed
+Before pickup,Original position,No,Spray bottle,7,10,Lift failed
+Before pickup,Original position,No,Spray bottle,8,10,Lift failed
+Before pickup,Original position,No,Skillet lid,1,0,Lift failed
+Before pickup,Original position,No,Skillet lid,2,0,Lift failed
+Before pickup,Original position,No,Skillet lid,3,0,Lift failed
+Before pickup,Original position,No,Skillet lid,4,0,Lift failed
+Before pickup,Original position,No,Skillet lid,5,10,Lift failed
+Before pickup,Original position,No,Skillet lid,6,10,Lift failed
+Before pickup,Original position,No,Skillet lid,7,10,Lift failed
+Before pickup,Original position,No,Skillet lid,8,10,Lift failed
+Before pickup,Original position,No,Large marker,1,0,Lift failed
+Before pickup,Original position,No,Large marker,2,0,Lift failed
+Before pickup,Original position,No,Large marker,3,0,Lift failed
+Before pickup,Original position,No,Large marker,4,0,Lift failed
+Before pickup,Original position,No,Large marker,5,10,Lift failed
+Before pickup,Original position,No,Large marker,6,10,Lift failed
+Before pickup,Original position,No,Large marker,7,10,Lift failed
+Before pickup,Original position,No,Large marker,8,10,Lift failed
+Before pickup,Original position,No,Nine-hole board,1,0,Lift failed
+Before pickup,Original position,No,Nine-hole board,2,0,Lift failed
+Before pickup,Original position,No,Nine-hole board,3,0,Lift failed
+Before pickup,Original position,No,Nine-hole board,4,0,Lift failed
+Before pickup,Original position,No,Nine-hole board,5,10,Lift failed
+Before pickup,Original position,No,Nine-hole board,6,10,Lift failed
+Before pickup,Original position,No,Nine-hole board,7,10,Lift failed
+Before pickup,Original position,No,Nine-hole board,8,10,Lift failed
+Before pickup,Original position,No,Pudding box,1,0,Placed
+Before pickup,Original position,No,Pudding box,2,0,Placed
+Before pickup,Original position,No,Pudding box,3,0,Placed
+Before pickup,Original position,No,Pudding box,4,0,Placed
+Before pickup,Original position,No,Pudding box,5,10,Placed
+Before pickup,Original position,No,Pudding box,6,10,Transfer failed
+Before pickup,Original position,No,Pudding box,7,10,Lift failed
+Before pickup,Original position,No,Pudding box,8,10,Placed
+Before pickup,Original position,No,Clamp,1,0,Lift failed
+Before pickup,Original position,No,Clamp,2,0,Lift failed
+Before pickup,Original position,No,Clamp,3,0,Placed
+Before pickup,Original position,No,Clamp,4,0,Lift failed
+Before pickup,Original position,No,Clamp,5,10,Lift failed
+Before pickup,Original position,No,Clamp,6,10,Lift failed
+Before pickup,Original position,No,Clamp,7,10,Lift failed
+Before pickup,Original position,No,Clamp,8,10,Lift failed
+Before pickup,Original position,No,Banana,1,0,Placed
+Before pickup,Original position,No,Banana,2,0,Lift failed
+Before pickup,Original position,No,Banana,3,0,Placed
+Before pickup,Original position,No,Banana,4,0,Lift failed
+Before pickup,Original position,No,Banana,5,10,Lift failed
+Before pickup,Original position,No,Banana,6,10,Lift failed
+Before pickup,Original position,No,Banana,7,10,Lift failed
+Before pickup,Original position,No,Banana,8,10,Lift failed
+Before pickup,Original position,No,Power drill,1,0,Lift failed
+Before pickup,Original position,No,Power drill,2,0,Placed
+Before pickup,Original position,No,Power drill,3,0,Placed
+Before pickup,Original position,No,Power drill,4,0,Lift failed
+Before pickup,Original position,No,Power drill,5,10,Placed
+Before pickup,Original position,No,Power drill,6,10,Transfer failed
+Before pickup,Original position,No,Power drill,7,10,Placed
+Before pickup,Original position,No,Power drill,8,10,Hold failed
+Before pickup,Original position,No,Sponge,1,0,Lift failed
+Before pickup,Original position,No,Sponge,2,0,Placed
+Before pickup,Original position,No,Sponge,3,0,Lift failed
+Before pickup,Original position,No,Sponge,4,0,Lift failed
+Before pickup,Original position,No,Sponge,5,10,Lift failed
+Before pickup,Original position,No,Sponge,6,10,Lift failed
+Before pickup,Original position,No,Sponge,7,10,Lift failed
+Before pickup,Original position,No,Sponge,8,10,Lift failed
+Before pickup,Original position,No,Mustard bottle,1,0,Placed
+Before pickup,Original position,No,Mustard bottle,2,0,Placed
+Before pickup,Original position,No,Mustard bottle,3,0,Placed
+Before pickup,Original position,No,Mustard bottle,4,0,Placed
+Before pickup,Original position,No,Mustard bottle,5,10,Placed
+Before pickup,Original position,No,Mustard bottle,6,10,Placement failed
+Before pickup,Original position,No,Mustard bottle,7,10,Lift failed
+Before pickup,Original position,No,Mustard bottle,8,10,Placed
+Before pickup,Original position repeat,No,Spray bottle,1,0,Lift failed
+Before pickup,Original position repeat,No,Spray bottle,2,0,Lift failed
+Before pickup,Original position repeat,No,Spray bottle,3,0,Lift failed
+Before pickup,Original position repeat,No,Spray bottle,4,0,Lift failed
+Before pickup,Original position repeat,No,Spray bottle,5,10,Lift failed
+Before pickup,Original position repeat,No,Spray bottle,6,10,Lift failed
+Before pickup,Original position repeat,No,Spray bottle,7,10,Lift failed
+Before pickup,Original position repeat,No,Spray bottle,8,10,Lift failed
+Before pickup,Original position repeat,No,Skillet lid,1,0,Lift failed
+Before pickup,Original position repeat,No,Skillet lid,2,0,Lift failed
+Before pickup,Original position repeat,No,Skillet lid,3,0,Lift failed
+Before pickup,Original position repeat,No,Skillet lid,4,0,Lift failed
+Before pickup,Original position repeat,No,Skillet lid,5,10,Lift failed
+Before pickup,Original position repeat,No,Skillet lid,6,10,Lift failed
+Before pickup,Original position repeat,No,Skillet lid,7,10,Lift failed
+Before pickup,Original position repeat,No,Skillet lid,8,10,Lift failed
+Before pickup,Original position repeat,No,Large marker,1,0,Lift failed
+Before pickup,Original position repeat,No,Large marker,2,0,Lift failed
+Before pickup,Original position repeat,No,Large marker,3,0,Lift failed
+Before pickup,Original position repeat,No,Large marker,4,0,Lift failed
+Before pickup,Original position repeat,No,Large marker,5,10,Lift failed
+Before pickup,Original position repeat,No,Large marker,6,10,Lift failed
+Before pickup,Original position repeat,No,Large marker,7,10,Lift failed
+Before pickup,Original position repeat,No,Large marker,8,10,Lift failed
+Before pickup,Original position repeat,No,Nine-hole board,1,0,Lift failed
+Before pickup,Original position repeat,No,Nine-hole board,2,0,Lift failed
+Before pickup,Original position repeat,No,Nine-hole board,3,0,Lift failed
+Before pickup,Original position repeat,No,Nine-hole board,4,0,Lift failed
+Before pickup,Original position repeat,No,Nine-hole board,5,10,Lift failed
+Before pickup,Original position repeat,No,Nine-hole board,6,10,Lift failed
+Before pickup,Original position repeat,No,Nine-hole board,7,10,Lift failed
+Before pickup,Original position repeat,No,Nine-hole board,8,10,Lift failed
+Before pickup,Original position repeat,No,Pudding box,1,0,Placed
+Before pickup,Original position repeat,No,Pudding box,2,0,Placed
+Before pickup,Original position repeat,No,Pudding box,3,0,Placed
+Before pickup,Original position repeat,No,Pudding box,4,0,Placed
+Before pickup,Original position repeat,No,Pudding box,5,10,Placed
+Before pickup,Original position repeat,No,Pudding box,6,10,Placement failed
+Before pickup,Original position repeat,No,Pudding box,7,10,Lift failed
+Before pickup,Original position repeat,No,Pudding box,8,10,Placed
+Before pickup,Original position repeat,No,Clamp,1,0,Lift failed
+Before pickup,Original position repeat,No,Clamp,2,0,Lift failed
+Before pickup,Original position repeat,No,Clamp,3,0,Placed
+Before pickup,Original position repeat,No,Clamp,4,0,Lift failed
+Before pickup,Original position repeat,No,Clamp,5,10,Lift failed
+Before pickup,Original position repeat,No,Clamp,6,10,Lift failed
+Before pickup,Original position repeat,No,Clamp,7,10,Lift failed
+Before pickup,Original position repeat,No,Clamp,8,10,Lift failed
+Before pickup,Original position repeat,No,Banana,1,0,Placed
+Before pickup,Original position repeat,No,Banana,2,0,Lift failed
+Before pickup,Original position repeat,No,Banana,3,0,Placed
+Before pickup,Original position repeat,No,Banana,4,0,Lift failed
+Before pickup,Original position repeat,No,Banana,5,10,Lift failed
+Before pickup,Original position repeat,No,Banana,6,10,Lift failed
+Before pickup,Original position repeat,No,Banana,7,10,Lift failed
+Before pickup,Original position repeat,No,Banana,8,10,Lift failed
+Before pickup,Original position repeat,No,Power drill,1,0,Lift failed
+Before pickup,Original position repeat,No,Power drill,2,0,Placed
+Before pickup,Original position repeat,No,Power drill,3,0,Placed
+Before pickup,Original position repeat,No,Power drill,4,0,Lift failed
+Before pickup,Original position repeat,No,Power drill,5,10,Placed
+Before pickup,Original position repeat,No,Power drill,6,10,Transfer failed
+Before pickup,Original position repeat,No,Power drill,7,10,Placed
+Before pickup,Original position repeat,No,Power drill,8,10,Lift failed
+Before pickup,Original position repeat,No,Sponge,1,0,Lift failed
+Before pickup,Original position repeat,No,Sponge,2,0,Lift failed
+Before pickup,Original position repeat,No,Sponge,3,0,Lift failed
+Before pickup,Original position repeat,No,Sponge,4,0,Lift failed
+Before pickup,Original position repeat,No,Sponge,5,10,Lift failed
+Before pickup,Original position repeat,No,Sponge,6,10,Lift failed
+Before pickup,Original position repeat,No,Sponge,7,10,Lift failed
+Before pickup,Original position repeat,No,Sponge,8,10,Transfer failed
+Before pickup,Original position repeat,No,Mustard bottle,1,0,Placed
+Before pickup,Original position repeat,No,Mustard bottle,2,0,Placed
+Before pickup,Original position repeat,No,Mustard bottle,3,0,Placed
+Before pickup,Original position repeat,No,Mustard bottle,4,0,Placed
+Before pickup,Original position repeat,No,Mustard bottle,5,10,Placed
+Before pickup,Original position repeat,No,Mustard bottle,6,10,Placement failed
+Before pickup,Original position repeat,No,Mustard bottle,7,10,Lift failed
+Before pickup,Original position repeat,No,Mustard bottle,8,10,Placed
+Before pickup,Updated position,No,Spray bottle,1,0,Lift failed
+Before pickup,Updated position,No,Spray bottle,2,0,Lift failed
+Before pickup,Updated position,No,Spray bottle,3,0,Lift failed
+Before pickup,Updated position,No,Spray bottle,4,0,Lift failed
+Before pickup,Updated position,No,Spray bottle,5,10,Lift failed
+Before pickup,Updated position,No,Spray bottle,6,10,Lift failed
+Before pickup,Updated position,No,Spray bottle,7,10,Lift failed
+Before pickup,Updated position,No,Spray bottle,8,10,Lift failed
+Before pickup,Updated position,No,Skillet lid,1,0,Lift failed
+Before pickup,Updated position,No,Skillet lid,2,0,Lift failed
+Before pickup,Updated position,No,Skillet lid,3,0,Lift failed
+Before pickup,Updated position,No,Skillet lid,4,0,Lift failed
+Before pickup,Updated position,No,Skillet lid,5,10,Lift failed
+Before pickup,Updated position,No,Skillet lid,6,10,Lift failed
+Before pickup,Updated position,No,Skillet lid,7,10,Lift failed
+Before pickup,Updated position,No,Skillet lid,8,10,Lift failed
+Before pickup,Updated position,No,Large marker,1,0,Lift failed
+Before pickup,Updated position,No,Large marker,2,0,Lift failed
+Before pickup,Updated position,No,Large marker,3,0,Lift failed
+Before pickup,Updated position,No,Large marker,4,0,Lift failed
+Before pickup,Updated position,No,Large marker,5,10,Lift failed
+Before pickup,Updated position,No,Large marker,6,10,Lift failed
+Before pickup,Updated position,No,Large marker,7,10,Lift failed
+Before pickup,Updated position,No,Large marker,8,10,Lift failed
+Before pickup,Updated position,No,Nine-hole board,1,0,Lift failed
+Before pickup,Updated position,No,Nine-hole board,2,0,Lift failed
+Before pickup,Updated position,No,Nine-hole board,3,0,Lift failed
+Before pickup,Updated position,No,Nine-hole board,4,0,Lift failed
+Before pickup,Updated position,No,Nine-hole board,5,10,Lift failed
+Before pickup,Updated position,No,Nine-hole board,6,10,Lift failed
+Before pickup,Updated position,No,Nine-hole board,7,10,Lift failed
+Before pickup,Updated position,No,Nine-hole board,8,10,Lift failed
+Before pickup,Updated position,No,Pudding box,1,0,Placed
+Before pickup,Updated position,No,Pudding box,2,0,Placed
+Before pickup,Updated position,No,Pudding box,3,0,Placed
+Before pickup,Updated position,No,Pudding box,4,0,Placed
+Before pickup,Updated position,No,Pudding box,5,10,Placed
+Before pickup,Updated position,No,Pudding box,6,10,Placed
+Before pickup,Updated position,No,Pudding box,7,10,Lift failed
+Before pickup,Updated position,No,Pudding box,8,10,Placed
+Before pickup,Updated position,No,Clamp,1,0,Lift failed
+Before pickup,Updated position,No,Clamp,2,0,Hold failed
+Before pickup,Updated position,No,Clamp,3,0,Placed
+Before pickup,Updated position,No,Clamp,4,0,Placed
+Before pickup,Updated position,No,Clamp,5,10,Lift failed
+Before pickup,Updated position,No,Clamp,6,10,Placed
+Before pickup,Updated position,No,Clamp,7,10,Placed
+Before pickup,Updated position,No,Clamp,8,10,Placed
+Before pickup,Updated position,No,Banana,1,0,Placed
+Before pickup,Updated position,No,Banana,2,0,Lift failed
+Before pickup,Updated position,No,Banana,3,0,Placed
+Before pickup,Updated position,No,Banana,4,0,Placed
+Before pickup,Updated position,No,Banana,5,10,Lift failed
+Before pickup,Updated position,No,Banana,6,10,Placed
+Before pickup,Updated position,No,Banana,7,10,Placed
+Before pickup,Updated position,No,Banana,8,10,Placed
+Before pickup,Updated position,No,Power drill,1,0,Lift failed
+Before pickup,Updated position,No,Power drill,2,0,Placement failed
+Before pickup,Updated position,No,Power drill,3,0,Placed
+Before pickup,Updated position,No,Power drill,4,0,Lift failed
+Before pickup,Updated position,No,Power drill,5,10,Placed
+Before pickup,Updated position,No,Power drill,6,10,Lift failed
+Before pickup,Updated position,No,Power drill,7,10,Placed
+Before pickup,Updated position,No,Power drill,8,10,Lift failed
+Before pickup,Updated position,No,Sponge,1,0,Lift failed
+Before pickup,Updated position,No,Sponge,2,0,Placement failed
+Before pickup,Updated position,No,Sponge,3,0,Lift failed
+Before pickup,Updated position,No,Sponge,4,0,Lift failed
+Before pickup,Updated position,No,Sponge,5,10,Lift failed
+Before pickup,Updated position,No,Sponge,6,10,Lift failed
+Before pickup,Updated position,No,Sponge,7,10,Lift failed
+Before pickup,Updated position,No,Sponge,8,10,Transfer failed
+Before pickup,Updated position,No,Mustard bottle,1,0,Placed
+Before pickup,Updated position,No,Mustard bottle,2,0,Placed
+Before pickup,Updated position,No,Mustard bottle,3,0,Placed
+Before pickup,Updated position,No,Mustard bottle,4,0,Placed
+Before pickup,Updated position,No,Mustard bottle,5,10,Placed
+Before pickup,Updated position,No,Mustard bottle,6,10,Placed
+Before pickup,Updated position,No,Mustard bottle,7,10,Placed
+Before pickup,Updated position,No,Mustard bottle,8,10,Placed
+Before pickup,Update and check,No,Spray bottle,1,0,Skipped
+Before pickup,Update and check,No,Spray bottle,2,0,Skipped
+Before pickup,Update and check,No,Spray bottle,3,0,Skipped
+Before pickup,Update and check,No,Spray bottle,4,0,Skipped
+Before pickup,Update and check,No,Spray bottle,5,10,Skipped
+Before pickup,Update and check,No,Spray bottle,6,10,Skipped
+Before pickup,Update and check,No,Spray bottle,7,10,Skipped
+Before pickup,Update and check,No,Spray bottle,8,10,Skipped
+Before pickup,Update and check,No,Skillet lid,1,0,Lift failed
+Before pickup,Update and check,No,Skillet lid,2,0,Lift failed
+Before pickup,Update and check,No,Skillet lid,3,0,Lift failed
+Before pickup,Update and check,No,Skillet lid,4,0,Lift failed
+Before pickup,Update and check,No,Skillet lid,5,10,Lift failed
+Before pickup,Update and check,No,Skillet lid,6,10,Lift failed
+Before pickup,Update and check,No,Skillet lid,7,10,Lift failed
+Before pickup,Update and check,No,Skillet lid,8,10,Lift failed
+Before pickup,Update and check,No,Large marker,1,0,Lift failed
+Before pickup,Update and check,No,Large marker,2,0,Lift failed
+Before pickup,Update and check,No,Large marker,3,0,Lift failed
+Before pickup,Update and check,No,Large marker,4,0,Lift failed
+Before pickup,Update and check,No,Large marker,5,10,Lift failed
+Before pickup,Update and check,No,Large marker,6,10,Lift failed
+Before pickup,Update and check,No,Large marker,7,10,Lift failed
+Before pickup,Update and check,No,Large marker,8,10,Lift failed
+Before pickup,Update and check,No,Nine-hole board,1,0,Lift failed
+Before pickup,Update and check,No,Nine-hole board,2,0,Lift failed
+Before pickup,Update and check,No,Nine-hole board,3,0,Lift failed
+Before pickup,Update and check,No,Nine-hole board,4,0,Lift failed
+Before pickup,Update and check,No,Nine-hole board,5,10,Lift failed
+Before pickup,Update and check,No,Nine-hole board,6,10,Lift failed
+Before pickup,Update and check,No,Nine-hole board,7,10,Lift failed
+Before pickup,Update and check,No,Nine-hole board,8,10,Lift failed
+Before pickup,Update and check,No,Pudding box,1,0,Placed
+Before pickup,Update and check,No,Pudding box,2,0,Placed
+Before pickup,Update and check,No,Pudding box,3,0,Placed
+Before pickup,Update and check,No,Pudding box,4,0,Placed
+Before pickup,Update and check,No,Pudding box,5,10,Placed
+Before pickup,Update and check,No,Pudding box,6,10,Placed
+Before pickup,Update and check,No,Pudding box,7,10,Lift failed
+Before pickup,Update and check,No,Pudding box,8,10,Placed
+Before pickup,Update and check,No,Clamp,1,0,Lift failed
+Before pickup,Update and check,No,Clamp,2,0,Lift failed
+Before pickup,Update and check,No,Clamp,3,0,Placed
+Before pickup,Update and check,No,Clamp,4,0,Placed
+Before pickup,Update and check,No,Clamp,5,10,Lift failed
+Before pickup,Update and check,No,Clamp,6,10,Placed
+Before pickup,Update and check,No,Clamp,7,10,Placed
+Before pickup,Update and check,No,Clamp,8,10,Placed
+Before pickup,Update and check,No,Banana,1,0,Placed
+Before pickup,Update and check,No,Banana,2,0,Lift failed
+Before pickup,Update and check,No,Banana,3,0,Placed
+Before pickup,Update and check,No,Banana,4,0,Placed
+Before pickup,Update and check,No,Banana,5,10,Lift failed
+Before pickup,Update and check,No,Banana,6,10,Placed
+Before pickup,Update and check,No,Banana,7,10,Placed
+Before pickup,Update and check,No,Banana,8,10,Placed
+Before pickup,Update and check,No,Power drill,1,0,Lift failed
+Before pickup,Update and check,No,Power drill,2,0,Placement failed
+Before pickup,Update and check,No,Power drill,3,0,Placed
+Before pickup,Update and check,No,Power drill,4,0,Lift failed
+Before pickup,Update and check,No,Power drill,5,10,Placed
+Before pickup,Update and check,No,Power drill,6,10,Lift failed
+Before pickup,Update and check,No,Power drill,7,10,Placed
+Before pickup,Update and check,No,Power drill,8,10,Lift failed
+Before pickup,Update and check,No,Sponge,1,0,Lift failed
+Before pickup,Update and check,No,Sponge,2,0,Placement failed
+Before pickup,Update and check,No,Sponge,3,0,Lift failed
+Before pickup,Update and check,No,Sponge,4,0,Lift failed
+Before pickup,Update and check,No,Sponge,5,10,Lift failed
+Before pickup,Update and check,No,Sponge,6,10,Lift failed
+Before pickup,Update and check,No,Sponge,7,10,Lift failed
+Before pickup,Update and check,No,Sponge,8,10,Transfer failed
+Before pickup,Update and check,No,Mustard bottle,1,0,Placed
+Before pickup,Update and check,No,Mustard bottle,2,0,Placed
+Before pickup,Update and check,No,Mustard bottle,3,0,Placed
+Before pickup,Update and check,No,Mustard bottle,4,0,Placed
+Before pickup,Update and check,No,Mustard bottle,5,10,Placed
+Before pickup,Update and check,No,Mustard bottle,6,10,Placed
+Before pickup,Update and check,No,Mustard bottle,7,10,Placed
+Before pickup,Update and check,No,Mustard bottle,8,10,Placed
