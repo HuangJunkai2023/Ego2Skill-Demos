@@ -4,7 +4,17 @@
 
 [English](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en) · [中文](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh) · [Gallery](https://huangjunkai2023.github.io/Ego2Skill-Demos/#gallery) · [Agent comparison](https://huangjunkai2023.github.io/Ego2Skill-Demos/#agents) · [Results](https://huangjunkai2023.github.io/Ego2Skill-Demos/#results) · [Object comparison](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#placements)
 
-Explore seven simulated tasks and cases, including a missed grasp, a recovery during a 50-second hold, and a seven-step office sequence. The site includes 20 paired sorting trials and 40 evaluation groups. All results are from simulation. The office task uses a fixed sequence and known object locations.
+Explore seven simulated tasks and cases, including a missed grasp, a recovery during a 50-second hold, and a seven-step office sequence. The site includes 20 paired sorting trials and a library of 40 earlier evaluations. All results are from simulation. The office task uses a fixed sequence and known object locations.
+
+## From first lift to stable placement
+
+[Explore the latest comparisons](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#arc) · [Download trial results](arc-en.csv)
+
+- **One-second grip tests** use a single layout per object. The count covers all passing grips in the selected set. The larger set includes the first 48.
+- **Fifty-second retests** compare starting grips on six difficult objects. These trials also appear in the feedback comparison. Each trial appears once in the download.
+- **Five-finger feedback** compares six grips across 20 objects and three layouts each. Select a stage to see which items passed under varying weight, friction and pushes.
+- **Firmer starts** on three fresh layouts per object yielded 32/60 stable placements. Adjusted starting poses raised that to 35/60. The extra three came from the bowl.
+- [**Single-object requests**](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&view=tasks#arc) show each instruction and the outcome in simulation. First attempts completed 4/6 requests. Two retries brought the total to 5/6. Open a request to see the reconstructed views.
 
 ## 50-second transfers under external pushes
 
@@ -57,6 +67,16 @@ Neither version attempted a regrasp in the recovery test. Compare versions withi
 | Qwen2.5-VL 7B | 9/20 | 19/20 | 16/16 | 10.84 秒 |
 
 执行前最多重答一次。两边都完成的 19 组动作相同，共享回放。第 04 场只有 Astra 进入执行。计时包含启动、通信与重试，运行环境不同。仅覆盖双物体分拣。
+
+## 从抓起到放稳
+
+[查看本轮对比](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#arc) · [下载本轮成绩](arc.csv)
+
+- **1 秒初筛**在每件物体的同一个布局上比较抓姿，按通过数计分。扩展组的成绩包含最初的 48 种。
+- **50 秒复测**比较 6 件难抓物体更换抓姿前后的表现。这些场景来自五指反馈对照，在下载文件中每次只计一行。
+- **五指反馈**对比 6 种抓法。20 件物体各测 3 个布局，改变质量、摩擦和推力。切换阶段可逐件查看通过情况。
+- **加力起抓复测**使用每件物体的三个新布局，调整抓姿前后分别放稳 32/60 和 35/60。新增三次均来自碗。
+- [**按指令搬运**](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh&view=tasks#arc)逐条列出单物体指令。首次完成 4/6，两次重试后累计完成 5/6。展开指令可查看俯视重建图。
 
 ## 外力干扰下的 50 秒搬运
 
