@@ -10,12 +10,14 @@
 <link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="studio.css?v=4"><link rel="stylesheet" href="arc.css?v=1">
 <link rel="stylesheet" href="balance.css?v=1">
 <link rel="stylesheet" href="retention.css?v=3">
+<link rel="stylesheet" href="grips.css?v=1">
 <script defer src="results.js?v=4"></script><script defer src="replays.js"></script><script defer src="measure.js"></script>
-<script defer src="english.js?v=4"></script><script defer src="gallery.js?v=10"></script><script defer src="compare.js?v=2"></script><script defer src="charts.js?v=4"></script>
+<script defer src="english.js?v=4"></script><script defer src="gallery.js?v=11"></script><script defer src="compare.js?v=2"></script><script defer src="charts.js?v=4"></script>
 <script defer src="height.js?v=4"></script><script defer src="stress.js?v=4"></script>
 <script defer src="arc-data.js?v=1"></script><script defer src="arc.js?v=1"></script>
 <script defer src="balance-data.js?v=1"></script><script defer src="holds-data.js?v=1"></script><script defer src="balance.js?v=1"></script>
 <script defer src="retention-data.js?v=3"></script><script defer src="retention.js?v=3"></script>
+<script defer src="grips-data.js?v=1"></script><script defer src="grips.js?v=1"></script>
 </head>
 <body id="top">
 <header><div class="bar">
@@ -169,6 +171,34 @@
 <p id="flat-fallback" class="balance-local-note" hidden data-zh="标有“沿用”的物体没有合格的新抓法，继续使用上次抓法。">Items marked “Reused” kept their previous grip because no new grip qualified.</p>
 <p class="balance-local-note" data-zh="喷雾瓶在起抓前已移位，首次 64 次测试的水平偏移中位数为 37.3 毫米。本次复测排除喷雾瓶，原失败记录保留在上表。">The spray bottle shifted before the hand approached. Its median horizontal displacement was 37.3 mm across the first 64 attempts. This retest excludes it. The original failures remain in the table above.</p>
 </section>
+</details>
+</section>
+<section id="grips" aria-labelledby="grips-title" hidden>
+<div class="balance-top">
+<h3 id="grips-title" data-zh="为每件物品选好抓法，换个布局还有效吗？">Do grip choices hold up in new layouts?</h3>
+<div id="grips-conditions" role="group" aria-label="Push during the hold" data-label="保持期间是否施加推力">
+<button type="button" aria-controls="grips-results grips-details" data-zh="有推力">With pushes</button>
+<button type="button" aria-controls="grips-results grips-details" data-zh="无推力">No pushes</button>
+</div>
+</div>
+<p id="grips-context" data-zh="根据前八个布局的成绩，为每件物品选定抓法，再换八个新布局复测。每次须抬起、保持 50 秒、搬运并放稳。">Results from the first eight layouts determined the grip for each object. Those choices stayed fixed for eight new layouts. Each attempt required a lift, a 50-second hold, a transfer and a stable placement.</p>
+<div id="grips-results">
+<div>
+<h4 data-zh="新布局放稳率">Stable placements in new layouts</h4>
+<div id="grips-rates" aria-live="polite" aria-atomic="true"></div>
+<p id="grips-changes" class="retention-note"></p>
+</div>
+<div>
+<h4 data-zh="同一物品、同一布局下的两次尝试">One pair of attempts per object and layout</h4>
+<div id="grips-pairs"></div>
+<ul id="grips-legend"></ul>
+</div>
+</div>
+<p class="retention-note" data-zh="项目内部仿真。两批测试使用相同的四件已知物品，未使用视觉语言模型。结果仅反映新布局下的表现。">These internal simulations used the same four familiar objects and no vision-language model. The retest measures performance on new layouts only.</p>
+<details id="grips-details">
+<summary><strong data-zh="各抓法的分阶段成绩">Stage results for every grip</strong><span data-zh="两批各 448 次">448 trials per set</span></summary>
+<p class="retention-note" data-zh="有推力和无推力各测 224 次。下表显示当前条件下，每组 32 次尝试中通过各阶段的次数。拒抓也计入总数。">Each set includes 224 attempts with pushes and 224 without. The tables show stage completions out of 32 attempts per row under the selected condition. Skipped grasps count as attempts.</p>
+<div id="grips-tables"></div>
 </details>
 </section>
 <section id="retention" aria-labelledby="retention-title" hidden>
