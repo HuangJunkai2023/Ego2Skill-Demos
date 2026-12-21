@@ -241,8 +241,9 @@ videos.forEach(([id],i)=>{
  $('grid').append(b);
 });
 function localize(){
+ document.querySelectorAll('a.brand').forEach(a=>a.href='./?lang='+(zh?'zh':'en'));
  document.documentElement.lang=tr('en','zh-CN');
- document.title='Ego2Skill · '+tr('Dexterous Robotic Manipulation','灵巧手操作与仿真评测');
+ document.title='Ego2Skill · '+tr('Experiment archive','实验档案');
  for(const node of document.querySelectorAll('[data-zh]')){
   node.dataset.en??=node.innerHTML;
   node.innerHTML=tr(node.dataset.en,node.dataset.zh);

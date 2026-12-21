@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ego2Skill · Experiment archive</title>
+<meta name="description" content="From human demonstrations to dexterous robotic manipulation. Explore simulated robot hands sorting, recovering and handling everyday objects with paired results.">
+<meta name="theme-color" content="#07080a"><meta property="og:title" content="Ego2Skill · Dexterous Robotic Manipulation">
+<meta property="og:image" content="https://huangjunkai2023.github.io/Ego2Skill-Demos/media/studio.jpg">
+<link rel="icon" href="mark.svg"><link rel="preload" href="media/studio.jpg" as="image">
+<link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="studio.css?v=4"><link rel="stylesheet" href="arc.css?v=1">
+<link rel="stylesheet" href="balance.css?v=1">
+<link rel="stylesheet" href="retention.css?v=3">
+<link rel="stylesheet" href="grips.css?v=1">
+<link rel="stylesheet" href="drift.css?v=1">
+<link rel="stylesheet" href="comparison.css?v=1">
+<script defer src="results.js?v=4"></script><script defer src="replays.js"></script><script defer src="measure.js"></script>
+<script defer src="english.js?v=4"></script><script defer src="gallery.js?v=14"></script><script defer src="compare.js?v=2"></script><script defer src="charts.js?v=4"></script>
+<script defer src="height.js?v=4"></script><script defer src="stress.js?v=4"></script>
+<script defer src="arc-data.js?v=1"></script><script defer src="arc.js?v=1"></script>
+<script defer src="balance-data.js?v=1"></script><script defer src="holds-data.js?v=1"></script><script defer src="balance.js?v=1"></script>
+<script defer src="retention-data.js?v=3"></script><script defer src="retention.js?v=3"></script>
+<script defer src="grips-data.js?v=1"></script><script defer src="grips.js?v=1"></script>
+<script defer src="drift.js?v=1"></script>
+<script defer src="comparison-data.js?v=1"></script><script defer src="comparison.js?v=1"></script>
+</head>
+<body id="top">
+<header><div class="bar">
+<a class="brand" href="./"><img src="mark.svg" width="31" height="31" alt="">Ego2Skill</a>
+<nav id="nav"><a href="#demos" data-zh="概览">Overview</a><a href="#gallery" data-zh="演示">Gallery</a><a href="#agents" data-zh="智能体">Agents</a><a href="#results" data-zh="评测">Results</a><a href="#scope" data-zh="范围">Scope</a></nav>
+<div class="tools"><button id="language" aria-label="Switch language / 切换语言"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2 12h20"/></svg><span>EN</span><i>/</i><span lang="zh-CN">中文</span></button>
+<button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-label="菜单"><svg width="24" height="24" stroke="currentColor"><path d="M2 8h20M2 16h20"/></svg></button></div>
+</div></header>
+<main>
+<section id="scene">
+<div id="stage">
+<div class="dock wrap">
+<div id="slot"></div>
+<div id="story">
+<div class="kicker" data-zh="01　/　双物分拣">01　/　Two-object sorting</div>
+<h2 data-zh="一条指令，两件物品。">One instruction, two objects.</h2>
+<p id="instruction" data-zh="“先把橙色方块放到右边。再抓起蓝色圆柱，保持两秒，放到左边。”">“Place the orange cube on the right. Hold the blue cylinder for two seconds, then place it on the left.”</p>
+<div id="steps"></div>
+<div id="trace"></div>
+<p class="small" data-zh="两件均放稳，落点偏差分别为 0.94 和 3.12 毫米。拖动曲线可查看对应动作。">Both objects placed, with errors of 0.94 and 3.12 mm. Scrub the height plot to inspect the motion.</p>
+</div>
+</div>
+<div id="visual">
+<video id="film" muted loop playsinline preload="auto" poster="media/studio.jpg" src="media/studio.mp4" aria-label="Simulated two-object sorting" data-label="双物分拣仿真"></video>
+<div id="shade"></div>
+<div id="controls">
+<button id="play" aria-label="Play"></button><span id="time">0:00</span><input id="seek" type="range" step=".01" min="0" max="18.5" value="0" aria-label="Seek" data-label="进度"><span id="duration">0:18</span>
+<button id="speed">1×</button><button id="full" aria-label="Fullscreen" data-label="全屏"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+</div></div>
+<div class="hero">
+<div class="eyebrow" data-zh="机器人学习　/　仿真研究">Robot Learning　/　Simulation</div>
+<h1>Ego<span>2</span>Skill</h1>
+<p data-zh="从第一视角的人手示范&lt;br&gt;到灵巧手操作">From Human Demonstrations to<br> Dexterous Robotic Manipulation</p>
+<div class="author" data-zh="黄俊凯">Junkai Huang</div>
+<div class="actions">
+<a class="mainbtn" href="#demos"><svg width="15" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.8Q3 .5 4.3 1.2L14 7.1Q15.2 8 14 8.9L4.3 14.8Q3 15.5 3 14.2Z"/></svg><span data-zh="观看演示">Watch demo</span></a>
+<a href="#results"><span data-zh="评测结果">View results</span><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+</div></div>
+<div class="foot">
+<a href="#demos"><svg width="16" height="21" viewBox="0 0 16 21" stroke="currentColor" stroke-width="1.45" fill="none"><path d="M8 2v16m-6-6 6 6 6-6"/></svg><span data-zh="向下滚动探索">Scroll to explore</span></a>
+<div id="mini"><button id="toggle" aria-label="Play"></button><div><span id="phase"></span><div id="segments"></div></div><span id="timer"></span></div>
+</div>
+<button id="retry" hidden data-zh="重新加载回放">Reload video</button>
+</div>
+<div id="demos"></div>
+</section>
+<section id="gallery" class="wrap block">
+<div class="kicker" data-zh="02　/　任务演示">02　/　Gallery</div>
+<h2 data-zh="从抓空重试到双臂协作">Dexterity in action</h2>
+<p class="lead" data-zh="打开仿真回放，查看机器人如何重新抓取、处理日用品，以及在哪一步失手。">Explore recoveries, everyday objects and the moments when a grasp fails. Select a simulation to replay it.</p>
+<div id="grid"></div>
+</section>
+<dialog id="detail" aria-labelledby="name">
+<div class="dialogBar"><h3 id="name"></h3><button id="close" aria-label="Close" data-label="关闭">×</button></div>
+<div class="dialogBody"><div id="cliparea">
+<div id="player">
+<video id="clip" playsinline muted aria-labelledby="name"></video><video id="peer" playsinline muted aria-hidden="true" hidden></video>
+<div id="curtain" hidden><span data-zh="初版">Baseline</span><span data-zh="新版">Updated</span><input type="range" id="divider" min="1" max="99" value="50" aria-label="Compare versions" data-label="拖动对比版本"><b>↔</b></div>
+</div>
+<div class="clipcontrols"><button id="clipplay"></button><span id="cliptime"></span><input id="clipseek" type="range" min="0" max="1" step=".01" value="0" aria-label="Seek" data-label="进度"><button id="rate">1×</button><button id="big" aria-label="Toggle fullscreen" data-label="切换全屏"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+</div><div><div id="variants"></div><p id="task"></p><p id="verdictText"></p><div id="phases"></div><div id="clipTrace"></div><p id="clipnote" class="small"></p></div></div>
+</dialog>
+<section id="agents" class="block"><div class="wrap">
+<div class="kicker" data-zh="03　/　智能体对比">03　/　Agent comparison</div>
+<div class="agenthead"><h2 data-zh="相同指令，两位智能体">Two agents, same instructions</h2><a class="download" href="agents.csv" download data-zh="逐场成绩 ↓">Trials CSV ↓</a></div>
+<p class="lead" data-zh="同一画面、同一分拣指令。比较首次完成和执行前允许重答一次的成绩。">Identical images and sorting requests. Compare first-pass completion with one retry allowed before execution.</p>
+<div class="match"><div class="duel">
+<div class="segrow"><div id="batch"><button data-zh="全部 20">All 20</button><button data-zh="新布局 16">New 16</button><button data-zh="复测 4">Retest 4</button></div>
+<div id="attempt"><button data-zh="首次">First pass</button><button data-zh="允许重答">With retry</button></div></div>
+<div id="scoreline" aria-live="polite"></div>
+<div class="roundhead"><h3 data-zh="选择一场看回放">Replay a trial</h3><span id="counter"></span></div>
+<div id="arena"></div><div id="legend"><span data-zh="首次完成">First pass</span><span data-zh="重答后完成">After retry</span><span data-zh="未执行">No run</span></div>
+<p class="answer" id="finding"></p>
+<div class="pace"><div class="roundhead"><h3 data-zh="回答用时（秒）">Response time (s)</h3><span><b>Astra</b> / <b data-zh="千问">Qwen</b></span></div><div id="latency"></div></div>
+</div>
+<div class="detail"><div class="movie"><video id="run" playsinline muted controls preload="none" poster="media/studio.jpg"></video><span id="replaykind"></span></div>
+<div class="detailbody"><p id="example"></p><div id="verdict"></div><p id="context"></p></div></div></div>
+<details id="rules"><summary data-zh="怎样读这组对比？">How are these trials scored?</summary>
+<p data-zh="20 场双物分拣包括 4 个复测布局、16 个新布局。首次完成要求第一份回答通过检查，且两件物品都成功放置。若未通过，动作前可再回答一次。重答次数与重新抓取次数分开记录。">Four layouts were repeated and 16 were new. First-pass success requires a valid first response and both objects placed correctly. A rejected answer may be revised once before motion begins. Physical regrasping is counted separately.</p>
+<p data-zh="耗时包含启动、通信和重答，不含机械手运动。运行环境不同，耗时只反映本次体验。双方完成的 19 场执行轨迹逐帧相同，共用回放。第 04 场只有 Astra 执行。测试仅覆盖方块、圆柱和相似的两段式指令。">Times include startup, communication and retries, excluding arm motion. Environments differed. The 19 joint successes had identical trajectories and share replays. Only Astra executed trial 04. Coverage is limited to cubes, cylinders and similar two-part requests.</p></details>
+</div></section>
+<section id="results" class="block"><div class="wrap">
+<div class="kicker" data-zh="04　/　量化评测">04　/　Results</div>
+<div class="resulthead"><h2 data-zh="跨场景表现">Performance across tasks</h2><a class="download" href="results.csv" download data-zh="早期评测 ↓">Earlier results ↓</a></div>
+<p class="lead" data-zh="每组使用相同场景比较。不同任务的完成条件各自独立。">Each comparison uses matched scenes. Success criteria vary by task.</p>
+<section id="balance" aria-labelledby="balance-title" hidden>
+<div id="balance-main" hidden>
+<div class="balance-top">
+<h3 id="balance-title" data-zh="同样起抓，触觉有帮助吗？">Does touch help with the same starting grip?</h3>
+<div id="balance-conditions" role="group" aria-label="Test conditions" data-label="测试条件">
+<button data-condition="push" data-zh="有推力">With pushes</button>
+<button data-condition="calm" data-zh="无推力">No pushes</button>
+</div>
+</div>
+<p id="balance-context"></p>
+<div class="balance-grid">
+<div>
+<div class="balance-compare">
+<label for="balance-against" data-zh="五指触觉对比">Compare touch with</label>
+<select id="balance-against"></select>
+</div>
+<div id="balance-pair" aria-live="polite" aria-atomic="true"></div>
+</div>
+<div>
+<table id="balance-table" aria-label="Placement and finger load" data-label="放稳成绩与五指载荷"></table>
+<p id="balance-scope"></p>
+</div>
+</div>
+<button type="button" id="balance-retest" aria-controls="balance-details" hidden></button>
+<div class="balance-foot">
+<details id="balance-details">
+<summary data-zh="查看各轮成绩和失败阶段">See each run and where attempts failed</summary>
+<div class="balance-scroll" role="region" aria-label="Run results and failure counts" data-label="各轮放稳成绩与失败次数" tabindex="0">
+<table id="balance-runs"></table>
+</div>
+<p id="balance-rules"></p>
+<div id="balance-follow" hidden>
+<h4 id="balance-follow-title"></h4>
+<p id="balance-follow-scope"></p>
+<table id="balance-follow-table" aria-labelledby="balance-follow-title" aria-describedby="balance-follow-note"></table>
+<p id="balance-follow-note"></p>
+</div>
+</details>
+<a id="balance-download" href="balance.csv" download data-zh="本组成绩 ↓">Results CSV ↓</a>
+</div>
+<details id="balance-holds" hidden>
+<summary><strong data-zh="50 秒抓持曲线">50-second hold traces</strong><span data-zh="第 1 轮 · 布局 1">Run 1 · Layout 1</span></summary>
+<div class="hold-head">
+<div><label for="hold-object" data-zh="物体">Object</label><select id="hold-object"></select></div>
+<div id="hold-legend"></div>
+</div>
+<div id="hold-charts"></div>
+<div class="hold-nav">
+<output id="hold-now" for="hold-range"></output>
+<input id="hold-range" type="range" min="0" max="99" step="1" value="0" aria-label="Inspect a half-second interval" data-label="查看半秒区间">
+<div id="hold-pushes"></div>
+</div>
+<p id="hold-note"></p>
+</details>
+</div>
+<details id="balance-local" hidden>
+<summary><strong id="balance-local-title" data-zh="独立测试 · 5 件难抓物体">Separate test · Five difficult objects</strong><span data-zh="1 秒初筛与 50 秒复测">1 s screen and 50 s retest</span></summary>
+<p class="balance-local-intro" data-zh="每件物体初筛 64 次，须稳定保持 1 秒并通过安全检查。50 秒复测中，每种抓法各测 15 次，标出放稳次数。三种抓法从左到右均对应相同的布局 1、2、3。">Each object had 64 short trials. A pass required a one-second hold and a safety check. For the 50-second retest, each grip shows placements out of 15 attempts. The same three layouts appear from left to right for each object.</p>
+<div id="balance-local-scores"></div>
+<p class="balance-local-note" data-zh="✓ 表示放稳，× 标出失败阶段。未通过安全检查时优先显示 !。这组测试单独计分，不受上方推力选项影响。">✓ marks a stable placement and × shows the stage that failed. A safety failure (!) takes priority. The push selector above applies only to the earlier comparison.</p>
+<section id="balance-flat" aria-labelledby="flat-title" hidden>
+<h4 id="flat-title" data-zh="独立复测 · 4 件物体，6 个新布局">Four objects in six new layouts</h4>
+<p class="balance-local-intro" data-zh="每件物体另做 32 次初筛。选择抓法，查看同一批新布局的放稳成绩。每组 24 次单独计分，不与上方 3 个布局的成绩合并。">Each object had 32 additional screening attempts. Choose a grip to inspect the same six new layouts. The 24 transfers per grip are scored separately from the earlier three layouts.</p>
+<div id="flat-switch" role="group" aria-label="Select a grip to compare layouts" data-label="选择抓法，比较各布局"></div>
+<div id="flat-results" aria-live="polite"></div>
+<p id="flat-fallback" class="balance-local-note" hidden data-zh="标有“沿用”的物体没有合格的新抓法，继续使用上次抓法。">Items marked “Reused” kept their previous grip because no new grip qualified.</p>
+<p class="balance-local-note" data-zh="喷雾瓶在起抓前已移位，首次 64 次测试的水平偏移中位数为 37.3 毫米。本次复测排除喷雾瓶，原失败记录保留在上表。">The spray bottle shifted before the hand approached. Its median horizontal displacement was 37.3 mm across the first 64 attempts. This retest excludes it. The original failures remain in the table above.</p>
+</section>
+</details>
+</section>
+<section id="training-results" aria-labelledby="training-title" hidden>
+<h3 id="training-title" data-zh="五种训练方式，哪一种更能放稳物品？">Which training approach leads to more stable placements?</h3>
+<p id="training-context" data-zh="本轮训练未使用这 8 件物品。每件物品有 4 种布局，共 32 个固定场景。五组分别用 3 个随机种子训练，每轮评测每组共尝试 96 次。任务要求抬起物品，在推扰下保持 50 秒，再搬到目标处并放稳。">We set aside eight objects from this round of training. Four layouts per object gave 32 fixed scenes. Each approach used three training seeds, giving 96 attempts per evaluation. The hand had to lift the object, hold it for 50 seconds through pushes, then carry it to the target and set it down securely.</p>
+<div class="retention-grid">
+<div>
+<h4 data-zh="训练结束时的各阶段通过率">Stage completion at the end of training</h4>
+<div id="training-stages" role="group" aria-label="Stage reached" data-label="选择任务阶段">
+<button type="button" aria-controls="training-bars" data-zh="抬起">Lift</button>
+<button type="button" aria-controls="training-bars" data-zh="保持 50 秒">Hold 50 s</button>
+<button type="button" aria-controls="training-bars" data-zh="搬运">Carry</button>
+<button type="button" aria-controls="training-bars" data-zh="放稳">Place</button>
+</div>
+<div id="training-bars" aria-live="polite" aria-atomic="true"></div>
+<p class="retention-note" data-zh="各阶段都以全部 96 次尝试为分母，包括起抓失败。">Every stage uses all 96 attempts, including failed lifts.</p>
+</div>
+<div>
+<h4 data-zh="训练前后各轮的放稳次数">Stable placements across training</h4>
+<table id="training-rounds" aria-label="Stable placements out of 96 by evaluation" data-label="每轮评测 96 次尝试中的放稳次数"></table>
+<p class="retention-note" data-zh="第 0 列是训练前的成绩，后面六列是每轮训练后在相同场景中的放稳次数。颜色越亮，放稳次数越多。">Column 0 shows the starting result. Columns 1–6 show placements after each round in the same scenes. Brighter cells indicate more placements.</p>
+</div>
+</div>
+<div id="training-loads">
+<h4 id="training-load-title"></h4>
+<ul id="training-load-list"></ul>
+<p class="retention-note" data-zh="每次尝试取从手指合拢到保持结束的五指合计载荷峰值。每组显示最后一轮 96 次峰值的第 95 百分位数（P95）。">For each attempt we took the highest combined load across the five fingers from closing through the hold. Each value is the 95th percentile (P95) of those 96 peaks in the final evaluation.</p>
+<p id="training-mismatch"></p>
+</div>
+<details id="training-details">
+<summary><strong data-zh="分别查看三个随机种子的最终成绩">Final results by training seed</strong><span data-zh="每次 32 个场景">32 scenes per run</span></summary>
+<table id="training-runs" aria-label="Final stable placements out of 32 by training seed" data-label="每个随机种子最终 32 个场景中的放稳次数"></table>
+</details>
+<p class="retention-note" id="training-reference" data-zh="五指反馈组在训练前和第六轮都放稳了 49/96 次。另一次复测让不同抓法依次使用相同的仿真位置。固定握紧和限制握紧力度各放稳 51/96 次，五指反馈为 49/96 次。限制力度后，超过 34 N 的尝试从 36 次减少到 5 次。">Five-finger feedback finished at 49/96, the same count as before training. In a separate test, each grip used the same set of simulation positions in turn. Fixed and force-limited grips each placed 51/96, compared with 49/96 for feedback. Limiting the grip reduced attempts above 34 N from 36 to 5.</p>
+<p class="retention-note" id="training-scope" data-zh="这组项目内部仿真开发集结果不能替代旧版成绩。三次训练共用相同场景，不能把 96 次尝试视为 96 个独立场景，也不能据此推断对任意新物品的表现。">These internal development results do not replace the previous results. All three runs share the same scenes. The 96 simulation attempts cover 32 distinct scenes and do not establish performance on arbitrary new objects.</p>
+</section>
+<section id="drift" aria-labelledby="drift-title">
+<div class="retention-top">
+<h3 id="drift-title" data-zh="手部指令相同，圆柱会下滑多少？">Same hand commands, different slip?</h3>
+<button type="button" id="drift-film" aria-haspopup="dialog" data-zh="▷ 观看早期重抓录像">▷ Watch the original regrasp</button>
+</div>
+<p id="drift-context" data-zh="从重抓后的同一状态出发，在两种仿真条件下重放完全相同的手部指令。45.95 秒后，圆柱分别下沉 14.982 和 0.398 毫米。两次都抓住了圆柱。">Starting from the same regrasp, we replayed identical hand commands under two simulation conditions. After 45.95 seconds the cylinder had slipped 14.982 mm in one and 0.398 mm in the other. The hand kept hold in both.</p>
+<div class="retention-grid">
+<div>
+<h4 data-zh="圆柱下沉量">Cylinder drop</h4>
+<div id="drift-readings">
+<div><span data-zh="原条件">Original</span><strong id="drift-a">14.982 mm</strong></div>
+<div><span data-zh="对照条件">Comparison</span><strong id="drift-b">0.398 mm</strong></div>
+</div>
+<svg id="drift-chart" viewBox="0 0 436 176" aria-hidden="true"></svg>
+<div class="drift-scrub"><label for="drift-tick" data-zh="查看采样点">Inspect sample</label><input id="drift-tick" type="range" min="0" max="9" value="9"><output id="drift-time" for="drift-tick">45.95 s</output></div>
+<p class="retention-note" data-zh="负值表示圆柱略有上移。演示视频沿用早期录像，图中数据来自单独复测。">Negative readings indicate a slight rise. The video shows the earlier demonstration. The chart shows separate replays.</p>
+</div>
+<div>
+<h4 data-zh="独立校验 · 标准夹具">Separate check · Test fixture</h4>
+<p id="drift-fixture" data-zh="标准夹具在 20 组静态受力测试中都保持了 50 秒，最大漂移为">The fixture held for 50 seconds in all 20 steady-load trials. The largest drift was</p>
+<strong id="drift-max">0.210 mm</strong>
+<ul id="drift-checks">
+<li><span data-zh="静态受力 · 保持">Steady load · held</span><b>20/20</b></li>
+<li><span data-zh="夹力不足 · 滑落">Weak grip · slipped</span><b>20/20</b></li>
+<li><span data-zh="短时过载 · 滑落">Brief overload · slipped</span><b>20/20</b></li>
+</ul>
+<p class="retention-note" data-zh="每格代表一次夹具测试。后两组预期发生滑落。夹具结果单独统计，不计入灵巧手成绩。">Each mark represents one fixture trial. Slips were expected in the last two rows. These checks are scored separately from the hand.</p>
+</div>
+</div>
+<p id="drift-scope" class="retention-note" data-zh="单个案例说明仿真条件会影响下滑量。没有证据表明策略成功率提高，原演示成绩保持不变。">This single case shows how simulated slip can vary. It gives no evidence of a higher success rate. The original demo results stand.</p>
+</section>
+<section id="grips" aria-labelledby="grips-title" hidden>
+<div class="balance-top">
+<h3 id="grips-title" data-zh="为每件物品选好抓法，换个布局还有效吗？">Do grip choices hold up in new layouts?</h3>
+<div id="grips-conditions" role="group" aria-label="Push during the hold" data-label="保持期间是否施加推力">
+<button type="button" aria-controls="grips-results grips-details" data-zh="有推力">With pushes</button>
+<button type="button" aria-controls="grips-results grips-details" data-zh="无推力">No pushes</button>
+</div>
+</div>
+<p id="grips-context" data-zh="根据前八个布局的成绩，为每件物品选定抓法，再换八个新布局复测。每次须抬起、保持 50 秒、搬运并放稳。">Results from the first eight layouts determined the grip for each object. Those choices stayed fixed for eight new layouts. Each attempt required a lift, a 50-second hold, a transfer and a stable placement.</p>
+<div id="grips-results">
+<div>
+<h4 data-zh="新布局放稳率">Stable placements in new layouts</h4>
+<div id="grips-rates" aria-live="polite" aria-atomic="true"></div>
+<p id="grips-changes" class="retention-note"></p>
+</div>
+<div>
+<h4 data-zh="同一物品、同一布局下的两次尝试">One pair of attempts per object and layout</h4>
+<div id="grips-pairs"></div>
+<ul id="grips-legend"></ul>
+</div>
+</div>
+<p class="retention-note" data-zh="项目内部仿真。两批测试使用相同的四件已知物品，未使用视觉语言模型。结果仅反映新布局下的表现。">These internal simulations used the same four familiar objects and no vision-language model. The retest measures performance on new layouts only.</p>
+<details id="grips-details">
+<summary><strong data-zh="各抓法的分阶段成绩">Stage results for every grip</strong><span data-zh="两批各 448 次">448 trials per set</span></summary>
+<p class="retention-note" data-zh="有推力和无推力各测 224 次。下表显示当前条件下，每组 32 次尝试中通过各阶段的次数。拒抓也计入总数。">Each set includes 224 attempts with pushes and 224 without. The tables show stage completions out of 32 attempts per row under the selected condition. Skipped grasps count as attempts.</p>
+<div id="grips-tables"></div>
+</details>
+</section>
+<section id="retention" aria-labelledby="retention-title" hidden>
+<div class="retention-top">
+<h3 id="retention-title" data-zh="从起抓到放稳，哪一步会失败？">Where do attempts fail?</h3>
+<a id="retention-download" href="retention.csv" download data-zh="本组数据 ↓">Trial data ↓</a>
+</div>
+<div id="retention-tabs" role="group" aria-label="Choose a comparison" data-label="选择对照组">
+<button type="button" data-study="carry" aria-controls="retention-view" data-zh="搬运复测" hidden>Carry retest</button>
+<button type="button" data-study="joint" aria-controls="retention-view" data-zh="组合测试" hidden>Combined test</button>
+<button type="button" data-study="confirm" aria-controls="retention-view" data-zh="载荷复测" hidden>Load retest</button>
+<button type="button" data-study="hard" aria-controls="retention-view" data-zh="薄件扩展" hidden>More thin objects</button>
+<button type="button" data-study="transfer" aria-controls="retention-view" data-zh="新布局">New layouts</button>
+<button type="button" data-study="diagnosis" aria-controls="retention-view" data-zh="原布局复测">Earlier layouts</button>
+<button type="button" data-study="vision" aria-controls="retention-view" data-zh="起抓前复核">Before pickup</button>
+</div>
+<div id="retention-view">
+<div id="retention-batches" role="group" aria-label="Choose a set of carry layouts" data-label="选择搬运布局" hidden>
+<button type="button" aria-controls="retention-breakdown retention-chart" data-zh="第一批布局">Layout set 1</button>
+<button type="button" aria-controls="retention-breakdown retention-chart" data-zh="第二批布局">Layout set 2</button>
+<span data-zh="同样的物体，两批布局分开计分。">Same objects, separate scores for each set.</span>
+</div>
+<p id="retention-context"></p>
+<div class="retention-grid">
+<div>
+<h4 id="retention-rate" data-zh="放稳率">Stable placements</h4>
+<p class="retention-note" data-zh="选择一行，查看每次尝试的结果。">Select a row to see every attempt.</p>
+<div id="retention-chart" role="group" aria-labelledby="retention-rate"></div>
+<p class="retention-note" id="retention-peak" hidden></p>
+<p class="retention-note" id="retention-note"></p>
+</div>
+<div id="retention-breakdown">
+<h4 id="retention-picked" aria-live="polite" aria-atomic="true"></h4>
+<table id="retention-counts" aria-labelledby="retention-picked"></table>
+<div id="retention-trials"></div>
+<ul id="retention-legend" aria-label="Outcome key" data-label="结果图例"></ul>
+<table id="retention-split" aria-label="Stable placements by starting position" data-label="各起始位置的放稳次数" hidden></table>
+</div>
+</div>
+</div>
+</section>
+<section id="arc" aria-labelledby="arc-title" hidden>
+<div class="arc-top">
+<h3 id="arc-title" data-zh="从抓起到放稳">From first lift to stable placement</h3>
+<a id="arc-download" href="arc-en.csv" download data-zh="本轮成绩 ↓">Trial data ↓</a>
+</div>
+<div id="arc-views" role="group" aria-label="Select a comparison" data-label="选择对比项目"></div>
+<div id="arc-panel"></div>
+</section>
+<section id="stress" aria-labelledby="stress-title">
+<h3 id="stress-title" data-zh="抓得更紧，能多放稳几次？">Does a firmer grip help?</h3>
+<p class="stress-intro" data-zh="32 件缩放日用品，各用 2 个布局重复测试 4 种条件。每版共 256 次，必须连续保持 50 秒，再搬运并放稳，全程只抓一次。">Each grip gets 256 attempts across 32 scaled everyday objects, two layouts and four conditions. The hand must hold for 50 seconds, move the object and set it down stably in one attempt.</p>
+<p class="stress-finding" data-zh="加力版比原版多放稳 60 次。自适应版比加力版少放稳 5 次，峰值接触力的第 95 百分位降低了 5.3%。">The firmer grip completed 60 more placements than the original. The adaptive grip made five fewer placements than the firmer grip and reduced the 95th percentile of peak force by 5.3%.</p>
+<div class="stress-grid">
+<div>
+<div id="stress-switch" role="group" aria-label="Test condition" data-label="测试条件"></div>
+<p id="stress-context"></p>
+<div id="stress-bars" aria-live="polite"></div>
+<p class="stress-note" data-zh="P95 取自每次试验的五指总接触力峰值，采样从闭合持续到保持结束。仿真数据不代表实物安全限值。">P95 is the 95th percentile of peak total finger force per trial, measured from closure through the hold. These simulation results do not establish safe loads for real objects.</p>
+<button id="stress-open" data-zh="查看各阶段成绩">See all stages</button>
+</div>
+<figure id="stress-motion">
+<figcaption><strong data-zh="玩具飞机 · 两次短暂推力">Toy airplane · Two brief pushes</strong>
+<span data-zh="固定示例 · 55 克常规受推" class="stress-caption">Fixed example · 55 g, standard friction</span></figcaption>
+<div class="stress-legend"><span data-zh="相对高度">Height</span><span><i></i><span data-zh="更新版">Updated</span> <b id="height-a"></b></span><span><i></i><span data-zh="加力版">Firmer</span> <b id="height-b"></b></span></div>
+<div id="stress-plot">
+<svg id="stress-curves" viewBox="0 0 500 200" preserveAspectRatio="none" aria-hidden="true"></svg>
+<div class="stress-axis" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50 s</span></div>
+<input type="range" min="0" max="500" step="1" value="302" id="stress-time" aria-label="Inspect object height" data-label="查看对应时刻的物体高度">
+</div>
+<div class="stress-timebar"><output id="stress-now" for="stress-time"></output><button id="stress-first" data-zh="第一次推力">First push</button><button id="stress-last" data-zh="第二次推力">Second push</button></div>
+<p id="stress-event"></p>
+<p class="stress-note" data-zh="拖动曲线查看记录。按每秒 10 帧展示物体中心相对直立静置时的高度，虚线标出 50 毫米保持门槛。">Drag across the trace to inspect height above the upright resting position, sampled at 10 Hz. The dashed line marks the 50 mm hold threshold.</p>
+</figure>
+</div>
+</section>
+<section id="placements" aria-labelledby="placement-title">
+<div class="placement-head">
+<h3 id="placement-title" data-zh="日用品搬运，两组各多放稳 4 次">Four more placements in each layout set</h3>
+<div id="placement-sets" role="group" aria-label="Test layouts" data-label="选择测试布局">
+<button data-zh="复用布局">Repeat layouts</button><button data-zh="新布局">Fresh layouts</button>
+</div>
+</div>
+<div class="placement-body">
+<div class="placement-copy">
+<p id="placement-context"></p>
+<div id="placement-stages" role="group" aria-label="Compare a stage by object" data-label="选择阶段，比较逐件成绩"></div>
+<p id="placement-note" aria-live="polite"></p>
+<button id="placement-more" data-zh="查看本组明细">View trial totals</button>
+</div>
+<div id="placement-map"></div>
+</div>
+<p class="recovery-note"><button id="placement-recovery" data-zh="独立恢复测试">Separate recovery test</button><span data-zh="同样的 16 件物体各换 8 个布局。两版均在 128 次测试中放稳 68 次，均未重抓。">Both versions completed 68 of 128 trials across eight more layouts per object. Neither attempted a regrasp.</span></p>
+</section>
+<div id="highlights"></div>
+<div class="tablehead"><h3 id="evaluation-count" data-zh="全部评测">All evaluations</h3><button id="expand"></button></div>
+<div class="filters" id="filters"></div><div id="bench"></div>
+<noscript>Enable JavaScript for the interactive charts and replay controls. Raw scores are available in <a href="results-en.csv" download>English</a> or <a href="results.csv" download>中文</a>.</noscript>
+</div></section>
+<section id="scope" class="wrap block">
+<div><div class="kicker" data-zh="05　/　测试范围">05　/　Scope</div><h2 data-zh="测试与局限">Scope and limits</h2></div>
+<div><h3 data-zh="仿真与回放">Simulation and playback</h3>
+<p data-zh="所有结果来自仿真，尚未用真机验证。项目从第一视角人手示范出发，在仿真中评估灵巧操作与指令执行。分拣画面按记录重绘，方框标出目标。部分演示加速或省略等待。视频展示单个案例，成绩以各组完整评测为准。">Ego2Skill starts with first-person human demonstrations and evaluates dexterous skills and instruction following in simulation. Hardware performance remains untested. Sorting replays reconstruct logged motions with target markers. Some clips compress waits or speed up playback. Scores cover the full test sets.</p>
+<h3 data-zh="怎样才算完成？">What counts as success?</h3>
+<p data-zh="长时搬运要求拿稳 50 秒，搬到指定位置再放稳并松手。重抓后重新计时。日用品测试还检查手与桌面的接触，瞬间抬起只计首次抬升。">Long transfers require a 50-second hold, transport to the target and a stable release. A regrasp restarts the timer. Everyday object trials also check hand–table contact. A momentary lift earns only the first-lift score.</p>
+<p><a href="#stress" data-zh="32 件物体的抗扰测试">The 32-object stress test</a><span data-zh="包含 64 个物体与布局组合，每个组合重复测试四种条件。各版均禁止重抓。测试物体包含以前用过的物体，不能据此判断对新类别的泛化能力。"> repeats 64 object and layout pairs under four conditions. No regrasp is allowed. The set includes previously tested objects, so it does not establish performance on unseen categories.</span></p>
+<p><a href="#placements" data-zh="查看 16 件日用品的逐件对比">Compare the 16 objects individually</a><span data-zh="。两组复测的布局和起抓姿势不同，请在各组内比较。">. Starting grips and layouts differ between the two retests, so compare versions within each set.</span></p>
+<h3 data-zh="哪些结果不能直接比较？">Which results stand alone?</h3>
+<p data-zh="分拣、长时搬运、日用品和办公任务分开测试。不同批次可能复用物体或布局。办公任务使用固定顺序和已知场景信息，成绩仅对应所列任务。">Sorting, long transfers, everyday objects and office tasks are separate tests. Batches may reuse layouts or objects. Office tasks use a prescribed order and known scene information. Scores apply only to the listed tasks.</p>
+<details><summary data-zh="素材与署名">Assets and credits</summary>
+<p><a href="https://facebookresearch.github.io/hot3d/">HOT3D</a> <span data-zh="提供人手示范，">provided human demonstrations.</span>
+<a href="https://github.com/SIPAIR-Elastic/DexArena">DexArena</a> <span data-zh="提供机器人和办公场景。日用品扫描模型来自">provided the robot and office scenes. Everyday scans from</span>
+<a href="https://huggingface.co/datasets/ll4ma-lab/ycb-fixed-meshes">ll4ma-lab / YCB</a> <span data-zh="，依据">were simplified, scaled, colored and rendered under</span>
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span data-zh=" 协议进行简化、缩放、着色与仿真渲染。其余素材权利归原作者所有。">. Other assets belong to their respective creators.</span></p></details></div>
+</section>
+</main>
+<footer class="wrap"><a class="brand" href="./"><img src="mark.svg" width="26" height="26" alt="">Ego2Skill</a><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+</body></html>
