@@ -197,7 +197,7 @@ function modalText(){
  $('name').textContent=tr(...name);
  $('task').textContent=tr(...task);
  $('verdictText').textContent=version===2?tr('Drag the divider. Baseline on the left, updated on the right.','拖动中线。左侧初版，右侧新版。'):tr(...(other?baseline:result));
- $('clipnote').textContent=tr('Simulation','仿真回放')+' · '+tr(...note);
+ $('clipnote').textContent=(id==='regrasp'?tr('Original recording','早期仿真录像'):tr('Simulation','仿真回放'))+' · '+tr(...note);
  const opts=office?tr(['Side','Overhead'],['侧面','俯视']):tr(['Updated','Baseline','Compare'],['新版','初版','拖动对比']);
  $('variants').innerHTML=baseline?opts.map((s,i)=>'<button aria-pressed="'+(i===version)+'">'+s+'</button>').join(''):'';
  Array.from($('variants').children).forEach((b,i)=>b.onclick=()=>{
@@ -264,7 +264,7 @@ function localize(){
  measure();
 }
 $('language').onclick=()=>{
- const anchor=Array.from(document.querySelectorAll('.block, #bench details:not([hidden]), #chain, #highlights, #placements, #balance:not([hidden]), #balance-main:not([hidden]) #balance-details, #balance-holds:not([hidden]), #balance-local:not([hidden]), #grips:not([hidden]), #grips:not([hidden]) #grips-details, #retention:not([hidden]), #retention:not([hidden]) #retention-breakdown, #arc:not([hidden]), #arc-details, #stress, #stress-motion, .match')).filter(n=>
+ const anchor=Array.from(document.querySelectorAll('.block, #bench details:not([hidden]), #chain, #highlights, #placements, #balance:not([hidden]), #balance-main:not([hidden]) #balance-details, #balance-holds:not([hidden]), #balance-local:not([hidden]), #training-results:not([hidden]), #training-results:not([hidden]) #training-details, #drift, #grips:not([hidden]), #grips:not([hidden]) #grips-details, #retention:not([hidden]), #retention:not([hidden]) #retention-breakdown, #arc:not([hidden]), #arc-details, #stress, #stress-motion, .match')).filter(n=>
   n.getBoundingClientRect().top<=innerHeight*.35 &&
   (n.id!=='retention-breakdown'||$('retention').getBoundingClientRect().top<0)
  ).at(-1);
