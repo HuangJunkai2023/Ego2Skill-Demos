@@ -1,0 +1,44 @@
+#reach{margin:44px 0 0;border-top:1px solid var(--line);padding-top:38px;font-variant-numeric:tabular-nums}
+.reachTop,.reachTabs,.reachBottom,#reachControl{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+#reach .reachContext{margin-top:15px;line-height:1.65}
+#reachRead{margin-top:8px;line-height:1.6;max-width:83ch}
+#reach h3{font-size:clamp(23px,2.15vw,32px)}
+#reach button{white-space:nowrap}
+#reachOpen{font-size:14px}
+.reachTabs{margin:24px 0 12px}
+#reachMode button{padding:9px 13px;font-size:13px}
+#reachScreen{position:relative;background:#161918;color:#fff;overflow:hidden;border-radius:13px;isolation:isolate}
+#reachTitles{display:grid;grid-template-columns:1fr 1fr;background:#212422}
+#reachTitles span{padding:13px 14px;font-weight:650;font-size:14px;text-align:center}
+#reachTitles span+span{border-left:1px solid #575d59}
+#reachCrop{aspect-ratio:8/3;position:relative;overflow:hidden;width:100%;background:#151617}
+#reachCrop:after{content:"";position:absolute;inset:0 50% 0 auto;background:#151617;width:1.5px;pointer-events:none}
+#reachMovie{position:absolute;inset:0;cursor:pointer;width:100%;height:200%;object-fit:fill;display:block}
+#reachScreen[data-view=wrist] #reachMovie{transform:translateY(-50%)}
+#reachScreen[data-view=run] #reachMovie{height:100%}
+#reachControl{flex-wrap:nowrap;gap:14px;padding:4px 15px}
+#reachControl time{font-size:14px;white-space:nowrap;font-weight:550}
+#reachSeek{margin:0;min-width:30px}
+#reachControl button{height:43px;min-width:37px;display:grid;place-items:center;font-size:14px;font-weight:650}
+#reachControl button:hover{color:#ffa07a}
+#reachControl button:focus-visible{outline-offset:-2px}
+#reachWait,#reachRetry{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);background:#151717e8;color:white;font-size:14px;line-height:1.5;padding:11px 20px;border-radius:6px}
+#reachRetry button{color:white;text-decoration:underline;text-underline-offset:4px}
+.reachBottom{align-items:baseline;margin-top:14px}
+.reachBottom .note{flex:1;min-width:min(100%,36ch);max-width:82ch;line-height:1.7;margin:0}
+#reachJump{font-size:14px;color:var(--hot);min-height:40px;text-decoration:underline;text-underline-offset:4px}
+#reachScreen:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0;align-items:center}
+#reachScreen:fullscreen>*:not(#reachWait,#reachRetry){width:min(100vw,calc((100dvh - 108px)*8/3))}
+@media(max-width:720px){
+ #reach{margin:26px 0 0;padding-top:25px}
+ #reachRead{font-size:14px}
+ .reachTop,.reachTabs{gap:10px}
+ #reachCases button,#reachMode button{padding:8px 10px;font-size:12px;min-height:37px}
+ #reachTitles span{padding:10px 4px;font-size:12px}
+ #reachControl{padding:1px 6px;gap:6px}
+ #reachControl button,#reachControl time{font-size:12px}
+ #reachControl button{min-width:30px}
+ .reachBottom{gap:2px}
+ #reachOpen,#reachJump{font-size:13px}
+}
+@media(max-width:390px){#reachMode button{padding:7px 6px}#reachMode{gap:4px}#reachTitles span{font-size:11px}}

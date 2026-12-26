@@ -42,6 +42,10 @@ Choose **HD** for the larger recordings or open [02](media/parcel/scene02.mp4) a
 
 The rule-based hand delivered 17 cartons in the original 30 runs and 19 with a revised wrist motion. All ten early stops recurred. The same layouts informed the changes. These follow-ups leave the 90 original results intact. Select a layout to compare its scores or download the matched results.
 
+[Watch two approaches](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#reach) · [关阀动作与搬运回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#reach)
+
+In a separate comparison, a camera-guided approach got past the tap in two selected layouts where the original hand had stopped. Layout 09 ended in delivery, while the hand in 07 stopped before release. The paired recordings end at the last shared frame. The dual-camera replays of the revised trials run from 0 to 40 seconds.
+
 ## Watch the hand deliver a carton
 
 The hand shuts off a tap and moves a carton to a dry mat. Open the [synchronized player](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#parcel) to compare the room and wrist views with the carton height. Six development replays include a deliberately missed grasp, a second attempt without a reset, a wait while the clock runs, a cautious stop and a slip onto the mat. The score alone cannot tell an intentional release from that slip.

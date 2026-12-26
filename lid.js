@@ -25,6 +25,7 @@
   [['9 mm · steady','9 毫米 · 匀速'],6,6],[['9 mm · slowing','9 毫米 · 减速'],6,6]
  ];
  const film=$('lidMovie'),seek=$('lidSeek'),toggle=$('lidPlay'),still=$('lidStill'),zoom=$('lidDetail');
+ videos.push(film);
  const ctx=zoom.getContext('2d'),steps=[...$('lidCases').querySelectorAll('button')];
  const win=159, initial=70, fps=40;
  let id=0,frame=initial,mark,rate=1,ticket=null,serial=0,ready=false,auto=false;
@@ -124,6 +125,7 @@
  function start(){
   auto=false;
   film.playbackRate=rate;
+  pauseOthers(film);
   const current=serial;
   film.play().catch(()=>{if(current===serial)buttons()});
   buttons();

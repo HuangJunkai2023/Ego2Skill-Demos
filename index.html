@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="parcel.css?v=50">
 <link rel="stylesheet" href="benchmark.css?v=50">
 <link rel="stylesheet" href="paired.css?v=1">
+<link rel="stylesheet" href="reach.css?v=1">
 <link rel="stylesheet" href="matched.css?v=52">
 <link rel="stylesheet" href="lid.css?v=1">
 <script defer src="evidence.js?v=50"></script>
@@ -25,10 +26,11 @@
 <script defer src="benchmark.js?v=50"></script>
 <script defer src="paired-results.js?v=1"></script>
 <script defer src="paired.js?v=1"></script>
+<script defer src="reach.js?v=1"></script>
 <script defer src="media/parcel/heights.js?v=51"></script>
 <script defer src="matched.js?v=52"></script>
 <script defer src="media/lid/opening.js?v=1"></script>
-<script defer src="lid.js?v=2"></script>
+<script defer src="lid.js?v=3"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -147,6 +149,42 @@
 </div>
 <p id="changeSummary" class="note"></p>
 <p class="note" id="rtScope" data-z="每列是同一个布局，加减号表示相较原始规则组 A 的变化。根据先前的失败改动作后，在相同布局上做了复测。这里没有复测两组视觉智能体，也没有使用新的布局。上方 90 局的原始分数保持不变。">Columns align the same layout across runs. Gains and losses are relative to the original rule-based group A. These changes were informed by failures on the same layouts. Neither visual agent was retested. The original 90 results above remain unchanged.</p>
+<div id="reach" role="region" aria-labelledby="reachTitle" hidden>
+<div class="reachTop">
+<h3 id="reachTitle" data-z="换条路线关水龙头">Two ways to reach the same tap</h3>
+<div id="reachCases" class="tabs" role="group" aria-label="Layout">
+<button type="button" aria-pressed="true" data-z="09 · 交付纸箱">09 · Delivered</button>
+<button type="button" aria-pressed="false" data-z="07 · 未松手">07 · Stopped short</button>
+</div>
+</div>
+<p class="note reachContext" data-z="选取两个曾在关阀时提前停止的布局，另试一次按画面调整路线。两组录像都来自暂停计时的规则组。">In a separate comparison, we revisited two early stops with a camera-guided approach. Both layouts use rule-based decisions with a paused clock.</p>
+<p id="reachRead" aria-live="polite"></p>
+<div class="reachTabs">
+<div id="reachMode" class="tabs" role="group" aria-label="Camera">
+<button type="button" aria-pressed="true" data-z="外部对照">Room view</button>
+<button type="button" aria-pressed="false" data-z="腕部对照">Wrist view</button>
+<button type="button" aria-pressed="false" data-z="看改进后的 40 秒">Watch the revised 40 s</button>
+</div>
+<a class="link" id="reachOpen" href="media/reach/start-09.mp4"><span data-z="打开原速视频">Open at 1×</span><svg><use href="#north"/></svg></a>
+</div>
+<div id="reachScreen" data-view="wrist">
+<div id="reachTitles"><span></span><span></span></div>
+<div id="reachCrop"><video muted playsinline preload="none" id="reachMovie" src="media/reach/start-09.mp4" poster="media/reach/start-09.jpg"></video></div>
+<div id="reachControl">
+<button type="button" id="reachPlay" aria-label="Play"></button>
+<input id="reachSeek" type="range" min="0" max="34" value="0" aria-label="Seek both views">
+<time id="reachTime"></time>
+<button type="button" id="reachSpeed" aria-label="Change speed">0.5×</button>
+<button type="button" id="reachFull" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+</div>
+<div id="reachWait" hidden role="status" data-z="加载中…">Loading…</div>
+<div id="reachRetry" hidden><button type="button" data-z="重试加载">Reload video</button></div>
+</div>
+<div class="reachBottom">
+<p class="note" id="reachDesc"></p>
+<button type="button" id="reachJump"></button>
+</div>
+</div>
 </section>
 <section class="block wrap" id="parcel">
 <div class="heading">
