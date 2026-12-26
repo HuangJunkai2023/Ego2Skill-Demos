@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ego2Skill · Replay credits</title>
+<meta name="theme-color" content="#f8f8f5">
+<link rel="icon" href="symbol.svg">
+<link rel="stylesheet" href="showcase.css?v=50">
+<style>
+main.wrap{max-width:840px;padding-block:clamp(38px,7vw,94px)}
+h1{font-size:clamp(34px,6vw,67px);margin:30px 0}
+h2{font-size:clamp(22px,2.3vw,30px);margin:44px 0 16px}
+p{max-width:72ch;margin:13px 0;color:var(--muted)}
+main a{text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line);color:var(--ink)}
+main a:hover{text-decoration-color:currentColor}
+img#pair{width:100%;border-radius:10px;margin-top:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap mast">
+<a class="brand" id="brand" href="./"><img width="34" height="34" src="symbol.svg" alt="">Ego2Skill</a>
+<a id="lang" href="?lang=zh" lang="zh-CN">中文</a>
+</div></header>
+<main class="wrap">
+<a href="./#parcel" id="back" data-z="返回双视角回放">Back to the two-camera replays</a>
+<h1 data-z="实录与素材署名">Replay credits</h1>
+<p data-z="黄俊凯在仿真中记录了这一组纸箱搬运演示。页面使用原速片段，双视角把同一时刻的外部画面和腕部画面并排展示。另有一段从同一场景开始的前后对照，左右均为外部视角。视频经过截取、裁切与压缩。">Junkai Huang recorded the carton demonstrations in simulation. The paired recordings show the scene and wrist cameras at the same instant. One before-and-after clip synchronizes two external views of the same layout. Clips are trimmed, cropped or compressed and play at simulation speed.</p>
+<img id="pair" src="media/parcel/retry.jpg" alt="" width="1280" style="aspect-ratio:8/3">
+<h2 data-z="任务与房间">Task and setting</h2>
+<p><a href="https://github.com/RLinf/RUABench">RLinf · RUABench</a> — <span data-z="漏水任务、纸箱、扁包、垫子与水龙头。">Leak response task, parcels, mats and tap.</span> <a href="https://huggingface.co/datasets/RLinf/RUABench" data-z="仿真资产与来源说明">Asset collection and notices</a></p>
+<p><a href="https://huggingface.co/datasets/X-Humanoid/ArtVIP">X-Humanoid · ArtVIP</a> — <span data-z="客厅环境">Living room</span> · <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></p>
+<h2 data-z="机械臂与灵巧手">Arm and hand</h2>
+<p>Franka FR3 · <a href="https://docs.isaacsim.omniverse.nvidia.com/">NVIDIA Isaac Sim</a></p>
+<p>Sharpa Wave01 · © 2025 Sharpa Group · <a href="https://github.com/sharpa-robotics/sharpa-urdf-usd-xml">Sharpa Robotics</a> · <a href="https://github.com/Winniechen2002/Embodied-Playground">Embodied-Playground</a></p>
+<h2 data-z="桌面道具">Tabletop props</h2>
+<p><a href="https://www.ycbbenchmarks.com/">YCB Object and Model Set</a> · <span data-z="桌面上的罐头等物体由仿真资产库提供。扫描件经转换、缩放与渲染。">The scene includes converted, scaled and rendered scans such as the tuna can.</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p><a href="https://polyhaven.com/a/decorative_book_set_01">Poly Haven · Decorative Book Set 01</a> · CC0</p>
+<p data-z="本页只展示录像。演示与本地实验结果均由项目作者提供，不代表官方排行榜成绩。">This page presents recordings only. The author ran the experiments locally. The results are separate from the official leaderboard.</p>
+</main>
+<script>
+const pref=new URLSearchParams(location.search).get('lang');
+const lang=document.getElementById('lang');
+if(pref==='zh'){
+ document.title='Ego2Skill · 实录与素材署名';
+ document.documentElement.lang='zh-CN';
+ document.querySelectorAll('[data-z]').forEach(s=>s.textContent=s.dataset.z);
+ lang.href='?lang=en';lang.lang='en';lang.textContent='English';
+}
+document.getElementById('back').href='index.html?lang='+(pref==='zh'?'zh':'en')+'#parcel';
+document.getElementById('brand').href='index.html?lang='+(pref==='zh'?'zh':'en');
+</script>
+</body>
+</html>

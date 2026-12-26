@@ -14,12 +14,15 @@ const stamp = n => Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0')
 const archive = target => 'experiments.html?lang='+lang()+'#'+target;
 const translatable=[...document.querySelectorAll('[data-z]')].map(el=>[el,el.textContent]);
 const films=[
+ ['parcel/transfer',17,['Carton delivery','纸箱投递'],['Simulation · 1×','仿真原速'],['The hand lifts the brown carton clear of the table and releases it on the ivory mat. The light parcel stays put.','机械手把棕色纸箱提离桌面，放在象牙白垫上。浅色扁包留在原处。']],
+ ['parcel/another',36,['Second attempt','再抓一次'],['Induced miss · 1×','受控抓空 · 原速'],['The first grasp is deliberately held open. The hand withdraws, looks again and delivers the carton in the same run.','测试让手指第一次保持张开。机械手撤回，重新观察，在同一回合内把纸箱放上白垫。']],
+ ['parcel/valve',21,['Tap shutoff','关水龙头'],['Fixed motion · 1×','固定动作 · 原速'],['The robot closes the tap before reaching for the parcels. The shutoff follows a fixed sequence.','机器人先按固定顺序关水龙头，再接手搬运。']],
  ['reel',22,['Highlights','精彩集锦'],['Edited highlights','精选剪辑'],['Five moments from simulation. Includes accelerated playback and a reconstruction of recorded motion.','五个仿真片段，含加速回放和根据轨迹重绘的分拣动作。']],
  ['studio',19,['Two-object sort','双物体分拣'],['Motion replay','轨迹重绘'],['“Place the cube on the right, then hold the cylinder and move it to the left.”','“把方块放到右边，再握住圆柱，把它放到左边。”']],
  ['retry',20,['Miss and retry','抓空重试'],['Variable speed','变速回放'],['A 65 mm shift leaves the hand empty. It returns for the cube and finishes both placements.','目标偏移 65 毫米，第一次抓空。机械手返回重抓，两件都放稳。']],
  ['regrasp',14,['Cylinder regrasp','圆柱重抓'],['About 5× speed','约 5 倍速'],['The hand lowers the cylinder for a fresh grasp, then holds it for 50 seconds before transfer.','放回圆柱，重新抓稳，保持 50 秒后再搬运。']],
  ['cup',13,['Mug transfer','马克杯搬运'],['About 5× speed','约 5 倍速'],['A scaled mug stays in the fingers for a 50-second hold, transfer and release.','抓住缩放后的马克杯，保持 50 秒，再搬运、放稳并松手。']],
- ['office',22,['Bimanual desk task','双臂办公'],['2× speed · fixed sequence','2 倍速 · 固定顺序'],['Two arms open a laptop, type PAIR and click. This run uses known positions and a fixed sequence.','双臂打开笔记本，输入 PAIR 并点击。该演示使用已知位置和固定顺序。']]
+ ['office',22,['Two-arm desk','双臂办公'],['2× speed · fixed sequence','2 倍速 · 固定顺序'],['Two arms open a laptop, type PAIR and click. This run uses known positions and a fixed sequence.','双臂打开笔记本，输入 PAIR 并点击。该演示使用已知位置和固定顺序。']]
 ];
 const runs=[
  ['move',['Moved target','目标移位'],13.45,['Find the cube again','重新找到方块'],['After the cylinder lands on the left, the cube shifts 22 mm. The hand picks it up at its new position and places it 5.2 mm from the right target center.','圆柱放在左框后，方块被挪动 22 毫米。机械手从新位置抓起方块，最终与右框中心相差 5.2 毫米。']],
@@ -35,13 +38,14 @@ const pairs=[
  ['slip',['Pudding box','布丁盒'],['Insufficient lift','未达到抬升高度'],['Slipped in under a second','抬起不足一秒即滑落']]
 ];
 const studies=[
+ ['Carton',['Delivery','纸箱交付'],['Shutoff only','只关阀'],['Shutoff and carry','关阀并搬运'],['From 20 to 50 points out of 100','原生均分从 20 分升至 50 分'],['The robot closed the tap in all 15 layouts. Adding a pickup and release earned 30 more points each time. The second parcel stayed on the table.','15 个场景都能关阀。加入纸箱抓取和投递后，每局多得 30 分。第二件扁包仍留在桌面。'],['15 development layouts, matched by scene. The delivery run used fixed rules.','同一批 15 个开发场景逐一对照，搬运使用固定规则。'],['Local RUABench simulations on D-LEAK-02-DEX. Both versions used the same cameras and shutoff sequence. This measures an added capability. These 15 layouts helped develop the motion and are excluded from the separate 90-trial comparison.','本地 RUABench 漏水场景仿真。两版使用相同的相机和关阀动作，这项比较衡量新增的搬运能力。这 15 个布局用于开发，与 90 局对照的布局分开。']],
  ['Placement',['Stable placement','稳定放置'],['Original','初版'],['Revised','改进版'],['54 more stable placements in 96 attempts','同样 96 次尝试，多放稳 54 次'],['After a 50-second hold under two pushes, the hand had to carry the object, release it and leave it stable within 15 mm of the target. Success rose from 27.1% to 83.3%.','在两次外力扰动下保持 50 秒，再把物体搬到目标处，放稳并松手，落点误差不超过 15 毫米。成功率从 27.1% 升至 83.3%。'],['Three familiar objects, each in 32 new layouts.','三件已知物体，每件测试 32 个新布局。'],['The revised system changed several parts of the grasp together. These results measure the combined change on familiar objects. The four stages count the same attempts.','改进版同时调整了多个环节。对比反映整套方案在已知物体上的表现。四个阶段记录的是同一批尝试。']],
  ['Placed by object',['By object','分物体'],['Original','初版'],['Revised','改进版'],['The lid and marker made the difference','锅盖和记号笔贡献了主要提升'],['The hand placed a marker successfully in 23 layouts where the original had none. The lid went from one stable placement to 26.','初版一次也没放稳的记号笔，新版放稳了 23 次。锅盖从 1 次提升到 26 次。'],['Stable placements in the same 96 attempts.','与稳定放置图共用同一批 96 次尝试。'],['Each object has 32 trials per version. The results reflect performance on previously tested shapes in new positions, not unseen objects.','每件物体每个版本测试 32 次。这里验证的是熟悉物体在新位置上的表现，未见物体需要另测。']],
  ['Recovery',['Recovery','移位恢复'],['Fixed sequence','固定流程'],['With recovery','开启恢复'],['40 out of 40 moved objects recovered','40 次移位后均完成分拣'],['Move the second object 18–26 mm after the first placement. With recovery, the hand finished both placements in all 40 tests. It also stopped correctly in all 20 blocked scenes.','第一件放好后，把第二件移动 18–26 毫米。开启恢复后，40 次移位测试全部完成分拣。另有 20 次落点被占，机械手均正确停下。'],['Two task orders with 40 paired layouts each.','两种操作顺序，每种 40 个配对布局。'],['Orders were specified in advance. Movement was along one line. A separate safety check vetoed unsafe requests in the fixed condition. A correct stop counts separately from task completion.','顺序预先指定，目标沿同一条直线移动。固定流程发出的不安全请求被独立检查拦截。正确停止与完成任务分开计数。']],
  ['Agent',['Agent comparison','智能体对比'],['Qwen2.5-VL 7B','Qwen2.5-VL 7B'],['GPT-6.3 Astra (High)','GPT-6.3 Astra (High)'],['11 more tasks on the first response','首次回答多完成 11 场'],['Both agents received the same 20 sorting requests. Astra completed all 20 on its first response. Qwen reached 19 after a second response was allowed.','两组使用相同的 20 个分拣请求。Astra 首次回答全部完成，千问在允许重答一次后完成 19 场。'],['16 new layouts and four repeats.','16 个新布局和 4 个复测布局。'],['A response retry happens before execution. It is separate from a physical regrasp. Qwen’s median response time was 6.04 seconds shorter.','重答发生在动作执行前，与抓空后重抓分开统计。千问回答耗时中位数短 6.04 秒。']],
  ['Load',['Grip force','抓持载荷'],['Before','调整前'],['After','调整后'],['Six fewer overloads','过载减少 6 次'],['Peak force exceeded 34 N in eight trials before the change and two afterward. The 95th percentile fell from 66.06 N to 28.00 N. Stable placements stayed at 16.','峰值超过 34 N 的次数从 8 次降至 2 次，峰值的第 95 百分位从 66.06 N 降至 28.00 N。放稳次数仍为 16。'],['Six objects in eight new layouts each.','六件物体，每件测试八个新布局。'],['Lower is better for overloads. All overloads came from a single toy block. These are development comparisons. The threshold is a diagnostic for this simulation.','过载次数越少越好。所有过载来自同一款积木。这组物体已用于开发，阈值只用于仿真诊断。']],
  ['Disturbance',['Under pushes','扰动测试'],['Previous best','原方案'],['Feedback variant','反馈方案'],['The earlier grip held up better','原方案更能抵抗扰动'],['Both versions lifted 66 objects. With external pushes, the earlier version held six more through the full 50 seconds. It remains the default.','两版都成功抬起 66 次。在外力扰动下，原方案多保持成功 6 次，因此保留原方案。'],['Three objects, 24 matched layouts each.','三件物体，每件 24 个配对布局。'],['All seven hold failures in the earlier version occurred 50–150 ms after a push began. A separate fast-response test held 55 and placed 54 of 72.','原方案的 7 次保持失败均发生在扰动开始后 50–150 毫秒内。另测快速反馈，在 72 次中保持 55 次、放稳 54 次。']],
- ['RUABench',['RUABench','RUABench'],['Previous','上一版'],['Revised','改进版'],['The valve closed in all 15 trials','15 次关阀全部成功'],['The previous version closed the valve twice. The revised version closed it on all six earlier seeds and nine new ones. Neither version delivered both parcels dry.','上一版关阀成功 2 次。改进版在原有 6 组和新增 9 组场景中都关上了阀门。两版均未完成两件包裹的干燥投递。'],['15 paired trials on D-LEAK-02-DEX. The nine new seeds are part of the 15.','D-LEAK-02-DEX 共 15 组配对，包含 9 组新种子。'],['Local offline simulation without cameras. The revised version used 20.9 seconds of active motion, up from 10.9 seconds. Each valve closure earned 20 points. These are development runs outside the official leaderboard.','本地离线仿真，未使用相机。改进版主动操作时长从 10.9 秒增加到 20.9 秒。每次关阀得 20 分。结果仅用于开发评测，不计入官方榜单。']]
+ ['RUABench',['Valve','关阀'],['Previous','上一版'],['Revised','改进版'],['The valve closed in all 15 trials','15 次关阀全部成功'],['The previous version closed the valve twice. The revised version closed it on all six earlier seeds and nine new ones. Neither version delivered both parcels dry.','上一版关阀成功 2 次。改进版在原有 6 组和新增 9 组场景中都关上了阀门。两版均未完成两件包裹的干燥投递。'],['15 paired trials on D-LEAK-02-DEX. The nine new seeds are part of the 15.','D-LEAK-02-DEX 共 15 组配对，包含 9 组新种子。'],['Local offline simulation without cameras. The revised version used 20.9 seconds of active motion, up from 10.9 seconds. Each valve closure earned 20 points. These are development runs outside the official leaderboard.','本地离线仿真，未使用相机。改进版主动操作时长从 10.9 秒增加到 20.9 秒。每次关阀得 20 分。结果仅用于开发评测，不计入官方榜单。']]
 ];
 
 const hero=$('hero'),run=$('run'),before=$('before'),after=$('after');
@@ -77,7 +81,7 @@ const cuts=[
  [19,['Mug placement · ~5×','放稳马克杯 · 约 5 倍速']]
 ];
 function showCut(){
- const title=film?t(films[film][2]):t(cuts.filter(c=>c[0]<=hero.currentTime).at(-1)[1]);
+ const title=films[film][0]==='reel'?t(cuts.filter(c=>c[0]<=hero.currentTime).at(-1)[1]):t(films[film][2]);
  if($('filmName').textContent!==title)$('filmName').textContent=title;
 }
 function update(){
@@ -179,7 +183,9 @@ function language(){
  });
  for(const [id,list] of Object.entries({studyTabs:studies,runTabs:runs,pairs}))
   [...$(id).children].forEach((el,i)=>el.textContent=t(list[i][1]));
+ $('creditLink').href='credits.html?lang='+lang();
  state();filmCopy();draw();runCopy();pairCopy();
+ document.dispatchEvent(new Event('showcase-language'));
 }
 $('lang').onclick=()=>{
  zh=!zh;
@@ -207,10 +213,6 @@ $('fullscreen').onclick=()=>{
  else hero.webkitEnterFullscreen?.();
 };
 run.onplay=()=>pauseOthers(run);
-document.querySelector('.actions a').onclick=()=>{
- if(run.ended)run.currentTime=0;
- play(run);
-};
 $('event').onclick=()=>{
  const target=runs[sample][2];
  const jump=()=>{run.currentTime=target};

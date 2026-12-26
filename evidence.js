@@ -1,4 +1,7 @@
 const trials = [
+  ["Carton", "Valve closed", 15, 15, 15, "纸箱交付", "关阀成功"],
+  ["Carton", "Valve and dry carton", 0, 15, 15, "纸箱交付", "关阀并交付干燥纸箱"],
+  ["Carton", "Full task", 0, 0, 15, "纸箱交付", "完整任务"],
   [
     "Placement",
     "Lifted",
