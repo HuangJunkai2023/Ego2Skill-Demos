@@ -37,10 +37,15 @@ img#pair{width:100%;border-radius:10px;margin-top:22px}
 <p><a href="https://www.ycbbenchmarks.com/">YCB Object and Model Set</a> · <span data-z="桌面上的罐头等物体由仿真资产库提供。扫描件经转换、缩放与渲染。">The scene includes converted, scaled and rendered scans such as the tuna can.</span> <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 <p><a href="https://polyhaven.com/a/decorative_book_set_01">Poly Haven · Decorative Book Set 01</a> · CC0</p>
 <p data-z="本页只展示录像。演示与本地实验结果均由项目作者提供，不代表官方排行榜成绩。">This page presents recordings only. The author ran the experiments locally. The results are separate from the official leaderboard.</p>
+<h2 id="bin" data-z="踏板与桶盖">Pedal and lid</h2>
+<p><a href="https://huggingface.co/datasets/projectsim/simready-assets/tree/eb84f166d4946dd875f78736f56cffb7770138f1/pedal_trash_can">projectsim by Kaedim</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p data-z="四段回放采用数字垃圾桶模型，按仿真实测位置和角度重新渲染。我们更换了材质、灯光、地面与视角，添加橙色探头，并在一组对照中断开踏板与盖子的联动。影像以原速或半速播放。">Four replays use the digital bin model with recorded simulation positions and angles. We changed the materials, lighting, ground and camera views, added an orange probe and disabled the pedal linkage for one control. Playback is at full or half speed.</p>
+<p><a id="viewBin" href="index.html?lang=en#mechanism" data-z="查看踏板回放">View the pedal replays</a></p>
 </main>
 <script>
 const pref=new URLSearchParams(location.search).get('lang');
 const lang=document.getElementById('lang');
+document.getElementById('viewBin').href='index.html?lang='+(pref==='zh'?'zh':'en')+'#mechanism';
 if(pref==='zh'){
  document.title='Ego2Skill · 实录与素材署名';
  document.documentElement.lang='zh-CN';
@@ -49,6 +54,7 @@ if(pref==='zh'){
 }
 document.getElementById('back').href='index.html?lang='+(pref==='zh'?'zh':'en')+'#parcel';
 document.getElementById('brand').href='index.html?lang='+(pref==='zh'?'zh':'en');
+if(location.hash==='#bin')lang.href+='#bin';
 </script>
 </body>
 </html>

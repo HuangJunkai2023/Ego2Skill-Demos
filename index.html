@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="parcel.css?v=50">
 <link rel="stylesheet" href="benchmark.css?v=50">
 <link rel="stylesheet" href="matched.css?v=52">
+<link rel="stylesheet" href="lid.css?v=1">
 <script defer src="evidence.js?v=50"></script>
 <script defer src="showcase.js?v=50"></script>
 <script defer src="parcel-data.js?v=50"></script>
@@ -23,6 +24,8 @@
 <script defer src="benchmark.js?v=50"></script>
 <script defer src="media/parcel/heights.js?v=51"></script>
 <script defer src="matched.js?v=52"></script>
+<script defer src="media/lid/opening.js?v=1"></script>
+<script defer src="lid.js?v=1"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -36,7 +39,7 @@
 </svg>
 <header><div class="wrap mast">
 <a href="#top" class="brand"><img width="34" height="34" src="symbol.svg" alt="">Ego2Skill</a>
-<nav><a href="#demos" data-z="演示">Demos</a><a href="#benchmark" data-z="成果">Results</a><a href="#parcel" data-z="双视角">Replays</a><a href="experiments.html#results" data-archive><span data-z="实验数据">Experiments</span><svg><use href="#north"/></svg></a></nav>
+<nav><a href="#demos" data-z="演示">Demos</a><a href="#benchmark" data-z="成果">Results</a><a href="#parcel" data-z="双视角">Replays</a><a class="lidNav" href="#mechanism" data-z="踏板实验">Pedal test</a><a href="experiments.html#results" data-archive><span data-z="实验数据">Experiments</span><svg><use href="#north"/></svg></a></nav>
 <button id="lang" aria-label="切换到中文"><span>EN</span><i></i><span lang="zh-CN">中文</span></button>
 </div></header>
 <main>
@@ -187,12 +190,67 @@
 <div class="dual"><button id="sync" class="button"><svg><use href="#play"/></svg><span data-z="同步播放">Play together</span></button><input id="pairSeek" type="range" min="0" max="1000" value="0" aria-label="Seek both videos"><time id="pairClock">0:00</time></div>
 <p class="note" data-z="精选仿真案例，原回放约为 5 倍速。下方的实验档案包含独立批次的汇总和失败样本。">Selected simulation examples at about 5× speed. The experiment archive includes separate evaluation batches and failures.</p>
 </section>
+<section class="wrap block" id="mechanism" aria-labelledby="lidTitle" hidden>
+<div class="heading">
+<h2 id="lidTitle" data-z="按踏板能开盖吗？">What opens the lid?</h2>
+<div id="lidCases" class="tabs" role="group" aria-label="Test conditions">
+<button type="button" aria-pressed="true" data-z="按中">Press</button>
+<button type="button" aria-pressed="false" data-z="断开联动">Link off</button>
+<button type="button" aria-pressed="false" data-z="按偏">Miss</button>
+<button type="button" aria-pressed="false" data-z="静止">At rest</button>
+</div>
+</div>
+<p id="lidFinding" class="prose" aria-live="polite"></p>
+<div class="lidPair">
+<div>
+<div class="lidScene">
+<video id="lidMovie" muted playsinline preload="none" poster="media/lid/press-1.jpg"></video>
+<span class="lidTag" data-z="仿真回放">Simulation replay</span>
+</div>
+<div id="lidBar">
+<button id="lidPlay" class="button" type="button" aria-label="Play"></button>
+<input id="lidSeek" type="range" min="0" max="159" value="70" aria-label="Video position">
+<output id="lidTime" for="lidSeek">1.755 s</output>
+<button type="button" id="lidRate" aria-label="Playback speed">1×</button>
+</div>
+</div>
+<div class="lidReadout">
+<div class="lidClose">
+<img id="lidStill" width="820" height="400" src="media/lid/press-1.jpg" loading="lazy" alt="">
+<canvas id="lidDetail" width="820" height="400" hidden></canvas>
+<span class="lidTag" data-z="踏板特写">Pedal close-up</span>
+</div>
+<div id="lidValues">
+<span><span data-z="桶盖角度">Lid angle</span><b id="lidA"></b></span>
+<span><span data-z="踏板角度">Pedal angle</span><b id="lidB"></b></span>
+<span><span data-z="接触力">Contact force</span><b id="lidF"></b></span>
+</div>
+<svg id="lidChart" viewBox="0 0 502 184" role="img" aria-label="Angles and contact force"></svg>
+</div>
+</div>
+<div class="lidCaption">
+<p class="note" id="lidExplain"></p>
+<a id="lidOriginal" class="link" href="media/lid/press-1.mp4"><span data-z="打开双视角回放">Open video</span><svg><use href="#north"/></svg></a>
+</div>
+<p id="lidIssue" class="note" hidden><span data-z="这段回放加载失败。">This replay did not load.</span> <button type="button" id="lidReload" data-z="重试">Try again</button></p>
+<details id="lidResults">
+<summary><span data-z="打开以后，能稳定保持吗？看 54 次测试">Would the lid stay open? See 54 follow-up tests</span><svg><use href="#plus"/></svg></summary>
+<div class="lidSummary">
+<div><h3 data-z="多压 2 毫米，结果变了">A difference of 2 mm</h3>
+<p class="prose" data-z="两款桶各测三种高度误差。接触后再压 7 毫米，匀速和减速下压时都能开盖，却没有一次通过全部检查。把行程加到 9 毫米，两种方式都通过了全部 6 次。">We tested two bins with three height offsets each. With 7 mm of travel after contact, both lids opened but every run failed the sustained contact check. With 9 mm, all six cases passed, whether the probe slowed down or held its speed.</p>
+<p class="note" data-z="通过要求按动踏板后桶盖打开，保持开盖并连续受力至少半秒，撤压后复位，且峰值不超过本次仿真的 10 N 限值。图中每行 6 次，另有 12 次对照均未开盖。两轮重复使用同两款桶。">A pass required the pedal to open the lid, at least half a second of continuous contact while open, a return after release and a peak force at or below 10 N in this simulation. Each row covers six trials. The lids stayed closed in 12 additional controls. Both rounds reused the same two bins.</p></div>
+<div id="lidRows"></div>
+</div>
+</details>
+<p class="note lidSource"><span data-z="画面按记录的仿真运动重新渲染。橙色小球是测试探头。这里只测试开盖和回落，尚未用机械手投放物品。">Re-rendered from recorded simulation motion. The orange probe tests opening and closing. No robot placed an item in the bin.</span>
+<a href="https://huggingface.co/datasets/projectsim/simready-assets/tree/eb84f166d4946dd875f78736f56cffb7770138f1/pedal_trash_can">projectsim by Kaedim</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a id="lidCredit" href="credits.html#bin" data-z="素材说明">Adaptation credits</a></p>
+</section>
 <section class="wrap block" id="scope">
 <h2 data-z="项目与验证范围">About the project</h2>
 <div class="scope-grid">
 <div><p data-z="Ego2Skill 从第一视角的人手示范中提取抓取、保持、搬运和释放动作，把这些动作交给五指机械手，再用自然语言指定操作顺序、等待时长和目的地。">Ego2Skill takes grasping, holding, carrying and releasing from first-person human demonstrations and adapts them to a five-finger hand. Language instructions set the order, the wait time and where to put each object.</p>
 <p data-z="所有演示均来自仿真，尚未经过真机验证。纸箱实验聚焦关阀后如何搬运一件包裹。办公演示使用预设动作顺序与已知位置。">All demonstrations are simulated. The system has yet to be tested on hardware. The carton trials focus on one delivery after the tap closes. The office sequence uses a fixed order and known locations.</p></div>
-<div class="sources"><a class="link" href="#runs"><span data-z="5 段场景变化实录">Five scene-change replays</span><svg><use href="#down"/></svg></a><a class="link" data-archive href="experiments.html#agents"><span data-z="20 组智能体对照与回放">20 paired agent trials</span><svg><use href="#north"/></svg></a>
+<div class="sources"><a class="link" href="#mechanism"><span data-z="踏板开盖实验">Pedal and lid study</span><svg><use href="#down"/></svg></a><a class="link" href="#runs"><span data-z="5 段场景变化实录">Five scene-change replays</span><svg><use href="#down"/></svg></a><a class="link" data-archive href="experiments.html#agents"><span data-z="20 组智能体对照与回放">20 paired agent trials</span><svg><use href="#north"/></svg></a>
 <a class="link" data-archive href="experiments.html#results"><span data-z="实验档案与数据下载">Experiment archive and data</span><svg><use href="#north"/></svg></a>
 <p data-z="示范和仿真资产来源">Demonstrations and simulation assets</p>
 <a href="https://github.com/RLinf/RUABench">RUABench</a> · <a href="credits.html" id="creditLink" data-z="场景与机器人署名">Scene and robot credits</a><br>
