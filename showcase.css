@@ -1,5 +1,5 @@
 @font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:400 800;font-display:swap}
-:root{--ink:#191b1b;--accent:#e44917;--hot:#bc390e;--paper:#f8f8f5;--muted:#555955;--line:#d4d6ce;--space:clamp(56px,6vw,96px);scroll-behavior:smooth;scroll-padding-top:24px;accent-color:var(--accent)}
+:root{--ink:#191b1b;--accent:#e44917;--hot:#bc390e;--paper:#f8f8f5;--muted:#555955;--line:#d4d6ce;--space:clamp(56px,6vw,96px);scroll-behavior:smooth;--mast:82px;accent-color:var(--accent)}
 *{box-sizing:border-box}
 body,h1,h2,h3,p,figure{margin:0}
 body{font:500 16px/1.55 Manrope,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased}
@@ -15,7 +15,9 @@ svg{width:1.18em;height:1.18em;stroke:currentColor;stroke-width:1.8;stroke-linec
 .wrap{width:min(calc(100% - 2 * var(--gutter)),1352px);margin-inline:auto}
 .mast,.brand,nav,nav a,#lang,.actions,.actions a,.button,.heading,.section-line,.story,.story a,.transport,.tabs,.link,summary,.detail,.runInfo,#event,.dual,figcaption,footer,footer a{display:flex;align-items:center}
 .mast,.heading,.section-line,.detail,summary,.story,.runInfo,figcaption,footer{justify-content:space-between}
-.mast{height:82px;padding:8px 0;gap:48px;border-bottom:1px solid var(--line)}
+body>header{position:sticky;top:0;z-index:4;background:var(--paper)}
+main :is(section,[role="region"],#cinema,#run,:target,:focus-visible){scroll-margin-top:calc(var(--mast) + 16px)}
+.mast{height:var(--mast);padding:8px 0;gap:48px;border-bottom:1px solid var(--line)}
 .brand{gap:10px;font-size:22px;letter-spacing:-.035em;font-weight:800}
 nav{margin-left:auto;gap:clamp(24px,3vw,50px);font-size:14px}
 nav a,.link,footer a,.story a{gap:5px}
@@ -130,7 +132,7 @@ footer svg{transform:rotate(180deg)}
 @media(max-width:1060px){:root{--gutter:4%}.feature{gap:4%;grid-template-columns:.83fr 1.17fr}.mast{gap:30px}.actions{gap:18px}.button{padding:0 16px}.intro .lead{font-size:15px}.thumb{font-size:13px}.cinema{aspect-ratio:1.4}nav{gap:22px}.evidence{gap:6%}}
 @media(min-width:851px) and (max-width:1140px){#strip{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:20px}}
 @media(max-width:850px){
-:root{--gutter:5%}.mast{height:68px;gap:22px}.brand{font-size:20px}nav a:last-child{display:none}
+:root{--gutter:5%;--mast:68px}.mast{gap:22px}.brand{font-size:20px}nav a:last-child{display:none}
 .feature{display:flex;flex-direction:column;align-items:stretch;gap:25px;padding:32px 0}
 .intro{display:grid;grid-template-columns:1fr auto;gap:9px 12px}.subtitle,.lead,.author,.actions{margin:0}
 .subtitle,.lead{grid-column:1/-1}.author{grid-area:1/2;align-self:end;margin-bottom:8px}.lead{max-width:68ch}
@@ -141,7 +143,7 @@ footer svg{transform:rotate(180deg)}
 .sides{gap:12px}figcaption{align-items:start;flex-direction:column;gap:3px}figcaption span{text-align:left}
 }
 @media(max-width:600px){
-.mast{height:60px;gap:15px}.brand{font-size:18px;gap:6px}.brand img{width:25px;height:25px}nav a:nth-child(3),nav a:first-child{display:none}nav,#lang{font-size:13px}#lang{gap:7px}
+:root{--mast:60px}.mast{gap:15px}.brand{font-size:18px;gap:6px}.brand img{width:25px;height:25px}nav a:nth-child(3),nav a:first-child{display:none}nav,#lang{font-size:13px}#lang{gap:7px}
 h1{font-size:clamp(42px,12vw,63px)}.author{font-size:12px;margin-bottom:4px}.author span+span{display:none}.subtitle{font-size:20px}.intro .lead{font-size:14px;line-height:1.52}
 .feature{gap:18px;padding:23px 0 26px}.cinema,.sides video,#run{border-radius:9px}
 .controls{padding:28px 6px 1px}.transport{gap:3px}.transport button{width:32px}.transport time{font-size:11px}
@@ -153,6 +155,8 @@ h1{font-size:clamp(42px,12vw,63px)}.author{font-size:12px;margin-bottom:4px}.aut
 .sides{margin:24px 0}.dual{gap:7px}.dual button{min-width:auto;padding:0 13px;font-size:13px;min-height:43px}.scope-grid p,.prose,.runInfo p,.evidence p{font-size:15px}
 figcaption{font-size:12px}.heading>span{font-size:13px}footer{font-size:12px}
 }
+@media(max-height:575px){:root{--mast:50px}.mast{padding-block:3px}}
+@media print{body>header{position:static}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 .badge{background:#060b10b8;padding:6px 11px;border-radius:6px}

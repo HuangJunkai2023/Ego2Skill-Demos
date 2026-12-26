@@ -152,7 +152,7 @@ function choose(id,i){
   film=i;filmCopy();
   document.querySelector('.error').hidden=true;
   change(hero,films[i][0],true);
-  if(hero.getBoundingClientRect().top<0||hero.getBoundingClientRect().bottom>innerHeight)$('cinema').scrollIntoView({block:'center'});
+  if(hero.getBoundingClientRect().top<document.querySelector('body>header').offsetHeight||hero.getBoundingClientRect().bottom>innerHeight)$('cinema').scrollIntoView({block:'center'});
  }else if(id==='studyTabs'){
   study=i;draw();
   const u=new URL(location.href);
@@ -187,12 +187,31 @@ function language(){
  state();filmCopy();draw();runCopy();pairCopy();
  document.dispatchEvent(new Event('showcase-language'));
 }
+// English and Chinese copy can move a comparison by several screenfuls.
+function readingPosition(){
+ const top=document.querySelector('body>header').getBoundingClientRect().bottom;
+ if(scrollY<=top||document.fullscreenElement)return;
+ let mark;
+ for(const el of document.querySelectorAll('main :is(section,h2,h3,h4,summary,figure,video,[role="region"],[id])')){
+  if(!(el instanceof HTMLElement))continue;
+  const box=el.getBoundingClientRect();
+  if(!box.width||!box.height||box.bottom<=top||box.top>=innerHeight)continue;
+  const distance=Math.abs(box.top-top-16);
+  if(!mark||distance<mark.distance)mark={el,y:box.top,distance};
+ }
+ return mark;
+}
 $('lang').onclick=()=>{
+ const point=readingPosition();
  zh=!zh;
  try{localStorage.setItem('ego.lang',lang())}catch{}
  const u=new URL(location.href);u.searchParams.set('lang',lang());
  if(u.protocol!=='file:')history.replaceState(null,'',u);
  language();
+ if(point?.el.isConnected){
+  const rect=point.el.getBoundingClientRect();
+  if(rect.height)window.scrollBy({top:rect.top-point.y,behavior:'instant'});
+ }
 };
 hero.controls=false;
 $('controls').hidden=false;
@@ -218,7 +237,7 @@ $('event').onclick=()=>{
  const jump=()=>{run.currentTime=target};
  if(run.readyState)jump();else run.addEventListener('loadedmetadata',jump,{once:true});
  play(run);
- if(run.getBoundingClientRect().top<0)run.scrollIntoView({block:'center'});
+ if(run.getBoundingClientRect().top<document.querySelector('body>header').offsetHeight)run.scrollIntoView({block:'center'});
 };
 let generation=0;
 function syncState(){
