@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="showcase.css?v=50">
 <link rel="stylesheet" href="parcel.css?v=50">
 <link rel="stylesheet" href="benchmark.css?v=50">
+<link rel="stylesheet" href="paired.css?v=1">
 <link rel="stylesheet" href="matched.css?v=52">
 <link rel="stylesheet" href="lid.css?v=1">
 <script defer src="evidence.js?v=50"></script>
@@ -22,6 +23,8 @@
 <script defer src="parcel.js?v=50"></script>
 <script defer src="parcel-trials.js?v=50"></script>
 <script defer src="benchmark.js?v=50"></script>
+<script defer src="paired-results.js?v=1"></script>
+<script defer src="paired.js?v=1"></script>
 <script defer src="media/parcel/heights.js?v=51"></script>
 <script defer src="matched.js?v=52"></script>
 <script defer src="media/lid/opening.js?v=1"></script>
@@ -78,6 +81,7 @@
 <a class="link" id="trialDownload" href="parcel-trials.csv" download><span data-z="下载 90 局记录">Download all 90 trials</span><svg><use href="#down"/></svg></a>
 </div>
 <p class="prose" id="benchIntro"></p>
+<a class="link" id="rtLink" href="#retest" hidden><span data-z="查看关阀动作复测">Compare the shutoff replays</span><svg><use href="#down"/></svg></a>
 <div id="endpoints" role="group" aria-label="Outcome"></div>
 <p id="endpointNote" aria-live="polite"></p>
 <div class="resultKey" id="resultKey"></div>
@@ -123,6 +127,26 @@
 <div id="gridLifts"></div>
 <div class="gridBar gridJump"><span data-z="各组纸箱相对关阀结束时的高度">Carton height relative to shutoff</span><button id="gridMoment" type="button"></button></div>
 <p class="note" data-z="以上两例选自 90 局中的暂停计时组，特意选取结局不同的场景。各列从关阀结束时对齐，按仿真原速播放，展示搬运阶段。分数取自回合结束时。C 组在这两局都只决策了一次。">Two examples from the paused-clock trials, chosen for contrasting outcomes. Each column starts when the tap is off. The excerpts show transport at simulation speed. Scores come from the end of each run. Group C made only one decision in each example.</p>
+</section>
+<section class="block wrap" id="retest" aria-labelledby="retestTitle" hidden>
+<div class="heading">
+<h2 id="retestTitle" data-z="改了关阀动作，送达几次？">Did a new approach help?</h2>
+<a class="link" id="retestFile" download="follow-up.csv"><span data-z="下载复测对照">Download paired results</span><svg><use href="#down"/></svg></a>
+</div>
+<p class="prose" id="retestIntro"></p>
+<div id="changeSelect" class="tabs" role="group" aria-label="Outcome"></div>
+<div id="changePlot"></div>
+<div id="retestLegend">
+<span><i class="rtPass"></i><span data-z="通过">Pass</span></span><span><i class="rtFail"></i><span data-z="未通过">Miss</span></span>
+<span><i class="rtGain">+</i><span data-z="复测新增">Gained</span></span><span><i class="rtLoss">−</i><span data-z="复测退步">Lost</span></span>
+</div>
+<div id="retestChooser">
+<label for="rtPick"><span data-z="布局">Layout</span> <output id="rtNumber" for="rtPick">01</output></label>
+<input type="range" min="1" max="15" value="1" id="rtPick">
+<div id="rtScores" aria-live="polite"></div>
+</div>
+<p id="changeSummary" class="note"></p>
+<p class="note" id="rtScope" data-z="每列是同一个布局，加减号表示相较原始规则组 A 的变化。根据先前的失败改动作后，在相同布局上做了复测。这里没有复测两组视觉智能体，也没有使用新的布局。上方 90 局的原始分数保持不变。">Columns align the same layout across runs. Gains and losses are relative to the original rule-based group A. These changes were informed by failures on the same layouts. Neither visual agent was retested. The original 90 results above remain unchanged.</p>
 </section>
 <section class="block wrap" id="parcel">
 <div class="heading">

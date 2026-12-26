@@ -36,6 +36,12 @@ Choose **HD** for the larger recordings or open [02](media/parcel/scene02.mp4) a
 
 [Watch both matched comparisons](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#matched) · [布局 02 与 15 的六路同步实录](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#matched)
 
+## Revisiting the shutoff
+
+[Compare repeated runs](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#retest) · [逐布局对照](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#retest)
+
+The rule-based hand delivered 17 cartons in the original 30 runs and 19 with a revised wrist motion. All ten early stops recurred. The same layouts informed the changes. These follow-ups leave the 90 original results intact. Select a layout to compare its scores or download the matched results.
+
 ## Watch the hand deliver a carton
 
 The hand shuts off a tap and moves a carton to a dry mat. Open the [synchronized player](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#parcel) to compare the room and wrist views with the carton height. Six development replays include a deliberately missed grasp, a second attempt without a reset, a wait while the clock runs, a cautious stop and a slip onto the mat. The score alone cannot tell an intentional release from that slip.
