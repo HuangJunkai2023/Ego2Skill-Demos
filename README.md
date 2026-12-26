@@ -44,7 +44,18 @@ Choose **HD** for the larger recordings or open [02](media/parcel/scene02.mp4) a
 
 [Compare repeated runs](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#retest) · [逐布局对照](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#retest)
 
-The rule-based hand delivered 17 cartons in the original 30 runs and 19 with a revised wrist motion. All ten early stops recurred. The same layouts informed the changes. These follow-ups leave the 90 original results intact. Select a layout to compare its scores or download the matched results.
+We replayed the same 30 rule-based conditions twice, changing one part of the approach each time. Both versions used the original run as their baseline.
+
+| Outcome | Original | Wrist adjustment | Camera-guided approach |
+|---|---:|---:|---:|
+| Stopped before closing the tap | 10 | 10 | 3 |
+| Closed the tap | 20 | 20 | 27 |
+| Delivered the first carton and released it | 17 | 19 | 24 |
+| Finished the two-item task | 0 | 0 | 0 |
+
+The camera-guided version changed the route in 12 runs. Those runs went from 1 to 6 deliveries. The 18 repeats that kept the original route went from 16 to 18. The difference across all 30 runs includes ordinary run-to-run variation. These are development layouts, also used to diagnose the original failures. Neither visual agent was retested. The 90 original results above are unchanged.
+
+[Watch two matched approaches](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#reach) or download all three rule-based versions in the comparison. The clips end at different times. The revised examples show one delivery and one stop before release.
 
 [Watch two approaches](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#reach) · [关阀动作与搬运回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#reach)
 

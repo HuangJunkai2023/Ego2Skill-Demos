@@ -5,13 +5,24 @@
  const sets=second?[followupCounts,viewCounts]:[followupCounts];
  const keys=['valve','delivered','released','full'];
  const metrics=[['Tap closed','关阀成功'],['Dry delivery','干燥交付'],['Released on mat','放稳松手'],['Full task','完整任务']];
- const labels=[['Original','原始'],['Wrist change','手腕调整'],['Visual reach','看图接近']];
+ const labels=[['Original','原始'],['Wrist change','手腕调整'],['Camera-guided','视觉调整']];
  const clocks=['offline','realtime'],names=[['Paused clock','暂停计时'],['Real time','实时计时']];
  const rounds=sets.length+1;
  const blocks=clocks.map((_,i)=>retestMatrix.slice(i*15,i*15+15));
  const sum=(rows,fn)=>rows.reduce((s,r)=>s+Number(fn(r)),0);
  function valid(){
   if(retestMatrix.length!==30)return false;
+  if(second){
+   for(const key of keys){
+    const groups=[viewCounts.altered?.[key],viewCounts.unchanged?.[key]];
+    if(groups.some(x=>!x||!Number.isInteger(x.n)||x.n<1))return false;
+    for(const k of ['n','before','after','rescued','lost']){
+     if(groups.some(x=>!Number.isInteger(x[k])||x[k]<0||x[k]>x.n))return false;
+     if(sum(groups,x=>x[k])!==sum(clocks,c=>viewCounts[c][key][k]))return false;
+    }
+    if(groups.some(r=>r.after-r.before!==r.rescued-r.lost||r.rescued>r.n-r.before||r.lost>r.before))return false;
+   }
+  }
   for(const [c,key] of clocks.entries()){
    const before=cartonStudy.filter(r=>r.arm==='A'&&r.clock===key).sort((x,y)=>x.layout-y.layout);
    if(before.length!==15)return false;
@@ -80,9 +91,19 @@
   choices.innerHTML=[1,0,2,3].map(j=>'<button type="button" data-index="'+j+'" aria-pressed="'+(j===field)+'">'+t(metrics[j])+'</button>').join('');
   if(back)choices.querySelector('[aria-pressed=true]').focus({preventScroll:true});
   choices.onclick=e=>{if(e.target.dataset.index!==undefined){field=Number(e.target.dataset.index);render()}};
-  $('retestIntro').textContent=second?t([
-   'The hand sometimes stopped before it reached the carton. We tried two changes separately, first allowing more room at the wrist, then using the camera view to approach the tap. Each change was tested on the same 30 runs.',
-   '有些回合中，手还没碰到纸箱就停了。我们分开试了两种改动，给手腕多留活动余量，或根据画面调整接近水龙头的路线。每种都在相同的 30 个条件下复测。']):t([
+  if(second){
+   const counts=[0,1,2].map(j=>sum(retestMatrix,r=>r[j][2]));
+   $('retestIntro').textContent=t([
+    'Across 30 matched runs, the original rule-based approach delivered '+counts[0]+' cartons. A wrist adjustment delivered '+counts[1]+', and a camera-guided approach delivered '+counts[2]+'. Each change was tested separately.',
+    '同样的 30 个条件下，原始规则组完成 '+counts[0]+' 次首件交付。单独调整手腕后为 '+counts[1]+' 次，单独按画面调整路线后为 '+counts[2]+' 次。两项改动各自与原始组对照。']);
+   $('pathQuestion').textContent=t(metrics[field])+t([' · Original → Camera-guided',' · 原始 → 视觉调整']);
+   $('pathSplit').innerHTML=['altered','unchanged'].map((g,i)=>{
+    const r=viewCounts[g][keys[field]];
+    const txt=i?t(['Kept route','沿用原路线']):t(['Changed route','调整路线']);
+    return '<div><span>'+txt+'</span><b>'+r.before+'/'+r.n+' → '+r.after+'/'+r.n+'</b></div>';
+   }).join('');
+   $('pathEffect').hidden=false;
+  }else $('retestIntro').textContent=t([
    'Giving the wrist more room raised dry deliveries from 17 to 19 in 30 rule-based runs. The hand still stopped before closing the tap in the same 10 cases.',
    '给手腕多留活动余量后，规则组的纸箱交付从 17/30 增至 19/30。原本没关上水龙头的 10 局，复测仍然提前停止。']);
   plot.innerHTML=blocks.map((block,c)=>{

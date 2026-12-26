@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="showcase.css?v=50">
 <link rel="stylesheet" href="parcel.css?v=50">
 <link rel="stylesheet" href="benchmark.css?v=50">
-<link rel="stylesheet" href="paired.css?v=1">
+<link rel="stylesheet" href="paired.css?v=2">
 <link rel="stylesheet" href="reach.css?v=1">
 <link rel="stylesheet" href="matched.css?v=52">
 <link rel="stylesheet" href="lid.css?v=2">
@@ -25,8 +25,8 @@
 <script defer src="parcel.js?v=50"></script>
 <script defer src="parcel-trials.js?v=50"></script>
 <script defer src="benchmark.js?v=50"></script>
-<script defer src="paired-results.js?v=1"></script>
-<script defer src="paired.js?v=1"></script>
+<script defer src="paired-results.js?v=2"></script>
+<script defer src="paired.js?v=2"></script>
 <script defer src="reach.js?v=1"></script>
 <script defer src="media/parcel/heights.js?v=51"></script>
 <script defer src="matched.js?v=52"></script>
@@ -150,6 +150,11 @@
 <div id="rtScores" aria-live="polite"></div>
 </div>
 <p id="changeSummary" class="note"></p>
+<div id="pathEffect" hidden>
+<div><h3 data-z="路线没变，成绩也会变">Same route, different outcomes</h3>
+<p data-z="根据画面决定是否改道。这里分别对比改道和沿用原路线的回合。两组起点不同，同一布局再次运行也会有波动。">The camera view prompted a change only in some runs. Compare each group with its own original result. Even repeated runs of the same route can finish differently.</p></div>
+<div><p id="pathQuestion"></p><div id="pathSplit" aria-live="polite"></div></div>
+</div>
 <p class="note" id="rtScope" data-z="每列是同一个布局，加减号表示相较原始规则组 A 的变化。根据先前的失败改动作后，在相同布局上做了复测。这里没有复测两组视觉智能体，也没有使用新的布局。上方 90 局的原始分数保持不变。">Columns align the same layout across runs. Gains and losses are relative to the original rule-based group A. These changes were informed by failures on the same layouts. Neither visual agent was retested. The original 90 results above remain unchanged.</p>
 <div id="reach" role="region" aria-labelledby="reachTitle" hidden>
 <div class="reachTop">

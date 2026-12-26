@@ -50,3 +50,10 @@
  .rtCells i{height:22px}
 }
 @media(max-width:375px){.rtLine{grid-template-columns:5.5em 1fr 2.85em}.rtCells i{font-size:11px}}
+#pathEffect:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,90px);margin:29px 0 18px;line-height:1.6}
+#pathEffect h3{font-size:20px;line-height:1.3;margin-bottom:7px}
+#pathEffect p{font-size:15px;text-wrap:pretty}
+#pathQuestion{font-weight:650}
+#pathSplit>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+#pathSplit b{white-space:nowrap;font-size:19px;font-variant-numeric:tabular-nums}
+@media(max-width:840px){#pathEffect:not([hidden]){grid-template-columns:100%;gap:16px}#pathSplit b{font-size:17px}#pathEffect p,#pathSplit>div{font-size:14px}}
