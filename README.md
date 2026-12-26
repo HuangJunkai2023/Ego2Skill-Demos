@@ -1,12 +1,32 @@
 # Ego2Skill
 
-[Watch the simulations](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en) · [中文版](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh) · [Results](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#results) · [Experiment archive](EXPERIMENTS.md)
+[Watch the simulations](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en) · [中文版](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh) · [Results](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#benchmark) · [Experiment archive](EXPERIMENTS.md)
 
 A five-finger hand follows instructions to pick, hold and place objects in simulation. Watch what happens when a target moves, a grasp fails or the destination is already occupied.
 
 [See the carton lift from two cameras](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#parcel) · [抓空后重试，双视角回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#parcel)
 
 [![Ego2Skill video highlights](media/reel.jpg)](https://huangjunkai2023.github.io/Ego2Skill-Demos/)
+
+## One carton in 90 trials
+
+[Compare decisions and waiting times](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#benchmark) · [中文对照图](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#benchmark) · [All 90 outcomes](parcel-trials.csv)
+
+We ran the same 15 new layouts in a local RUABench simulation of a leaking tap. Each decision setting ran once with the clock paused during deliberation and once with the clock running. The table counts runs where the tap was off and the brown carton arrived dry on the correct mat.
+
+| Decision setting | Paused clock | Real time | Combined |
+|---|---:|---:|---:|
+| A · Fixed rules | 10/15 | 7/15 | 17/30 |
+| B · One visual decision | 9/15 | 7/15 | 16/30 |
+| C · Visual decision with a second decision available | 9/15 | 6/15 | 15/30 |
+
+30 runs stopped during shutoff and scored zero. Of the 60 that reached the next stage, 48 delivered the carton with a confirmed release. Group C never requested a second decision on these layouts, so the comparison cannot establish the value of replanning. The deliberate miss below was a separate development test.
+
+**Full task completion was 0/90.** The full task also needs the pale mailer. Only the carton was attempted after shutoff. This is a local study of one task and does not represent a leaderboard submission or a result over the full benchmark.
+
+In the CSV, `valid` indicates a complete, verified control record. `earlyStop` marks confirmed zeroes included in the comparison. Empty cells indicate unavailable or inapplicable measurements.
+
+[Watch both matched comparisons](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#matched) · [布局 02 与 15 的六路同步实录](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#matched)
 
 ## Watch the hand deliver a carton
 

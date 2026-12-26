@@ -13,10 +13,16 @@
 <link rel="preload" href="media/parcel/transfer.jpg" as="image">
 <link rel="stylesheet" href="showcase.css?v=50">
 <link rel="stylesheet" href="parcel.css?v=50">
+<link rel="stylesheet" href="benchmark.css?v=50">
+<link rel="stylesheet" href="matched.css?v=51">
 <script defer src="evidence.js?v=50"></script>
 <script defer src="showcase.js?v=50"></script>
 <script defer src="parcel-data.js?v=50"></script>
 <script defer src="parcel.js?v=50"></script>
+<script defer src="parcel-trials.js?v=50"></script>
+<script defer src="benchmark.js?v=50"></script>
+<script defer src="media/parcel/heights.js?v=51"></script>
+<script defer src="matched.js?v=51"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -30,7 +36,7 @@
 </svg>
 <header><div class="wrap mast">
 <a href="#top" class="brand"><img width="34" height="34" src="symbol.svg" alt="">Ego2Skill</a>
-<nav><a href="#demos" data-z="演示">Demos</a><a href="#results" data-z="成果">Results</a><a href="#parcel" data-z="双视角">Replays</a><a href="experiments.html#results" data-archive><span data-z="实验数据">Experiments</span><svg><use href="#north"/></svg></a></nav>
+<nav><a href="#demos" data-z="演示">Demos</a><a href="#benchmark" data-z="成果">Results</a><a href="#parcel" data-z="双视角">Replays</a><a href="experiments.html#results" data-archive><span data-z="实验数据">Experiments</span><svg><use href="#north"/></svg></a></nav>
 <button id="lang" aria-label="切换到中文"><span>EN</span><i></i><span lang="zh-CN">中文</span></button>
 </div></header>
 <main>
@@ -41,7 +47,7 @@
 <p class="subtitle" data-z="从人手示范到灵巧操作">From human demonstrations to dexterous manipulation</p>
 <p class="lead" data-z="一句指令，让仿真中的五指机械手抓取、搬运和放置物体。看它关掉水龙头、把纸箱送到干燥的垫子上，再看一次抓空后它怎样重新尝试。">A simulated five-finger hand follows instructions to pick, carry and place objects. Watch it turn off a tap, move a carton onto a dry mat and try again after a missed grasp.</p>
 <p class="author"><span data-z="黄俊凯">Junkai Huang</span><span data-z="仿真研究">Simulation study</span></p>
-<div class="actions"><a class="button" href="#parcel"><svg><use href="#play"/></svg><span data-z="看抓空后的重试">Watch the retry</span></a><a href="#results"><span data-z="看量化结果">See results</span><svg><use href="#down"/></svg></a></div>
+<div class="actions"><a class="button" href="#parcel"><svg><use href="#play"/></svg><span data-z="看抓空后的重试">Watch the retry</span></a><a href="#benchmark"><span data-z="看 90 局对照">90-trial study</span><svg><use href="#down"/></svg></a></div>
 </div>
 <div class="cinema" id="cinema">
 <video id="hero" muted playsinline preload="metadata" poster="media/parcel/transfer.jpg" src="media/parcel/transfer.mp4" aria-label="Carton delivery in simulation" controls></video>
@@ -62,6 +68,57 @@
 <div id="strip"></div>
 <div class="story"><span id="filmDetail" aria-live="polite"></span><a id="source" href="media/parcel/transfer.mp4"><span data-z="打开视频">Open video</span><svg><use href="#north"/></svg></a></div>
 </div>
+</section>
+<section class="wrap block" id="benchmark" hidden aria-labelledby="benchTitle">
+<div class="heading">
+<h2 id="benchTitle" data-z="三种决策，分别送达了多少次？">Which decisions led to delivery?</h2>
+<a class="link" id="trialDownload" href="parcel-trials.csv" download><span data-z="下载 90 局记录">Download all 90 trials</span><svg><use href="#down"/></svg></a>
+</div>
+<p class="prose" id="benchIntro"></p>
+<div id="endpoints" role="group" aria-label="Outcome"></div>
+<p id="endpointNote" aria-live="polite"></p>
+<div class="resultKey" id="resultKey"></div>
+<div id="layoutChart"></div>
+<p class="note" id="takeaway"></p>
+<div id="timingRow">
+<div><h3 data-z="等一个决定要多久？">How long does a decision take?</h3><p id="timingSummary"></p></div>
+<div id="timePlot"></div>
+</div>
+<details id="allPairs">
+<summary><span data-z="逐项结果、配对胜负和不确定性">Stage results, paired outcomes and uncertainty</span><svg><use href="#plus"/></svg></summary>
+<div id="stageChart"></div>
+<div id="paired"></div>
+<p class="note" id="measurement"></p>
+</details>
+<p class="note" data-z="RUABench 模拟漏水任务 D-LEAK-02-DEX，本地评测。每一组先按固定流程关阀，再尝试交付棕色纸箱。完整任务还需要将浅色扁包送到蓝垫上。">Local RUABench simulation, D-LEAK-02-DEX. Every run starts with a fixed shutoff and attempts to deliver the brown carton. The full task also requires moving the pale parcel to the blue mat.</p>
+</section>
+<section class="wrap block" id="matched" aria-labelledby="matchedTitle" hidden>
+<div class="heading"><h2 id="matchedTitle" data-z="同一场景，三种决策">One layout, three decisions</h2>
+<a class="link" id="gridOpen" href="media/parcel/scene02.mp4"><span data-z="打开六路录像">Open all six views</span><svg><use href="#north"/></svg></a></div>
+<div class="gridBar">
+<div class="tabs" id="gridClips" role="group" aria-label="Layout"><button type="button" data-case="2" aria-pressed="true" data-z="场景 02 · 搬运中滑落">02 · Lost in transit</button><button type="button" data-case="15" aria-pressed="false" data-z="场景 15 · 松手前停下">15 · Stopped before release</button></div>
+<a href="#benchmark" class="link" id="gridRow"><span data-z="在上表中查看这六局">See all six scores for this layout</span><svg><use href="#north"/></svg></a>
+</div>
+<p class="prose" id="gridStory"></p>
+<div id="triptych">
+<div class="gridBar gridLabel"><span data-z="上排为外部相机，下排为腕部相机。点组名放大。">Scene above, wrist below. Select a group to enlarge it.</span><button id="gridAll" type="button" data-z="三组并排" aria-pressed="true">Show all three</button></div>
+<div id="gridScores" role="group" aria-label="Focus on one run">
+<button type="button" data-arm="A"><span>A <b data-z="固定规则">Rules</b></span><strong></strong></button>
+<button type="button" data-arm="B"><span>B <b data-z="看图一次">Plan once</b></span><strong></strong></button>
+<button type="button" data-arm="C"><span>C <b data-z="可重规划">Can replan</b></span><strong></strong></button>
+</div>
+<div id="gridCrop"><video controls playsinline muted preload="none" id="gridFilm" src="media/parcel/scene02.mp4" poster="media/parcel/scene02.jpg" aria-label="Matched carton trials"></video></div>
+<div class="gridTransport">
+<button id="gridToggle" type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
+<time id="gridTime"></time><input id="gridScrub" type="range" min="0" max="659" step="1" value="0" aria-label="Playback position">
+<button id="gridSlow" type="button" aria-pressed="false">0.5×</button>
+<button id="gridExpand" type="button" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+</div>
+<p id="gridError" class="filmError" hidden><span data-z="未能加载录像。">The video did not load.</span> <button data-z="重新加载">Reload</button></p>
+</div>
+<div id="gridLifts"></div>
+<div class="gridBar gridJump"><span data-z="各组纸箱相对关阀结束时的高度">Carton height relative to shutoff</span><button id="gridMoment" type="button"></button></div>
+<p class="note" data-z="以上两例选自 90 局中的暂停计时组，特意选取结局不同的场景。各列从关阀结束时对齐，按仿真原速播放，展示搬运阶段。分数取自回合结束时。C 组在这两局都只决策了一次。">Two examples from the paused-clock trials, chosen for contrasting outcomes. Each column starts when the tap is off. The excerpts show transport at simulation speed. Scores come from the end of each run. Group C made only one decision in each example.</p>
 </section>
 <section class="block wrap" id="parcel">
 <div class="heading">
@@ -106,7 +163,7 @@
 </details>
 </section>
 <section class="block wrap" id="results">
-<div class="heading"><h2 data-z="哪些能力得到了提升？">What improved?</h2><a data-archive class="link" href="experiments.html#results"><span data-z="完整实验图表">All experiments</span><svg><use href="#north"/></svg></a></div>
+<div class="heading"><h2 data-z="各项能力的前后对比">What improved?</h2><a data-archive class="link" href="experiments.html#results"><span data-z="完整实验图表">All experiments</span><svg><use href="#north"/></svg></a></div>
 <div id="studyTabs" class="tabs"></div>
 <div class="evidence" aria-live="polite"><div><h3 id="testTitle"></h3><p id="testText"></p><p id="scopeText"></p></div>
 <div class="plot"><div id="legend"></div><div id="bars"></div></div></div>
