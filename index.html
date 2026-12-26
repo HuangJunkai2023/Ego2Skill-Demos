@@ -18,6 +18,7 @@
 <link rel="stylesheet" href="reach.css?v=1">
 <link rel="stylesheet" href="matched.css?v=52">
 <link rel="stylesheet" href="lid.css?v=2">
+<link rel="stylesheet" href="moments.css?v=1">
 <script defer src="evidence.js?v=50"></script>
 <script defer src="showcase.js?v=50"></script>
 <script defer src="parcel-data.js?v=50"></script>
@@ -31,6 +32,7 @@
 <script defer src="matched.js?v=52"></script>
 <script defer src="media/lid/opening.js?v=1"></script>
 <script defer src="lid.js?v=4"></script>
+<script defer src="moments.js?v=1"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -324,13 +326,35 @@
 </details>
 <p class="note lidSource"><span data-z="画面按记录的仿真运动重新渲染。橙色小球是测试探头。这里只测试开盖和回落，尚未用机械手投放物品。">Re-rendered from recorded simulation motion. The orange probe tests opening and closing. No robot placed an item in the bin.</span>
 <a href="https://huggingface.co/datasets/projectsim/simready-assets/tree/eb84f166d4946dd875f78736f56cffb7770138f1/pedal_trash_can">projectsim by Kaedim</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a id="lidCredit" href="credits.html#bin" data-z="素材说明">Adaptation credits</a></p>
+<section id="moments" aria-labelledby="momentQuestion" hidden>
+<div class="momentIntro">
+<h3 id="momentQuestion" data-z="一段录像，只选两秒">Two seconds per video</h3>
+<p class="prose" data-z="要看懂一个动作，先要找到它发生的瞬间。在同一房间拍摄的 47 段实拍中，我们让系统各选两秒。35 段能看清开始时盖子合着，结束时桶口露了出来。">When did the lid open? We picked just two seconds from each of 47 recordings in the same room. In 35, the lid visibly covered the bin at the start and the opening was clear at the end.</p>
+<p class="note"><a class="link" href="https://huggingface.co/datasets/HumanoidLab/HumanoidDojo/tree/3bab9ea32580505f18322ba97bb3046299e677cc/Humanoid-Real/maching/throw_trash_long_dis/30hz">HumanoidDojo · RW3 <svg><use href="#north"/></svg></a>
+<span data-z="录像来自第三方机器人。这里统计能否选中开盖画面，不计入机械手操作成绩。">The footage shows a third-party robot. These counts measure clip selection and are separate from manipulation results.</span></p>
+</div>
+<div class="momentChart">
+<div id="momentReview" role="group">
+<button type="button" aria-pressed="true" data-z="沿用首次判读">First readings</button>
+<button type="button" aria-pressed="false" data-z="统一重读">Repeat review</button>
+</div>
+<div id="momentPlot" aria-live="polite"></div>
+<div class="momentKey">
+<span><i class="mY"></i><span data-z="清楚">Clear</span></span>
+<span><i class="mN"></i><span data-z="未命中">Missed</span></span>
+<span><i class="mU"></i><span data-z="无法确认">Unclear</span></span>
+</div>
+<p id="momentPair"></p>
+<p class="note" data-z="每列代表同一段录像。选片时只用其他录像的判读经验。两轮均由同一 AI 助手看图，未独立复标。重看的 73 对首尾帧里，69 对判定一致。">Each column follows one recording. Selection for each video used examples from other videos only. The same AI assistant reviewed both rounds, with no independent labels. It gave the same verdict on 69 of 73 repeated frame pairs.</p>
+</div>
+</section>
 </section>
 <section class="wrap block" id="scope">
 <h2 data-z="项目与验证范围">About the project</h2>
 <div class="scope-grid">
 <div><p data-z="Ego2Skill 从第一视角的人手示范中提取抓取、保持、搬运和释放动作，把这些动作交给五指机械手，再用自然语言指定操作顺序、等待时长和目的地。">Ego2Skill takes grasping, holding, carrying and releasing from first-person human demonstrations and adapts them to a five-finger hand. Language instructions set the order, the wait time and where to put each object.</p>
 <p data-z="所有演示均来自仿真，尚未经过真机验证。纸箱实验聚焦关阀后如何搬运一件包裹。办公演示使用预设动作顺序与已知位置。">All demonstrations are simulated. The system has yet to be tested on hardware. The carton trials focus on one delivery after the tap closes. The office sequence uses a fixed order and known locations.</p></div>
-<div class="sources"><a class="link" href="#mechanism"><span data-z="踏板开盖实验">Pedal and lid study</span><svg><use href="#down"/></svg></a><a class="link" href="#runs"><span data-z="5 段场景变化实录">Five scene-change replays</span><svg><use href="#down"/></svg></a><a class="link" data-archive href="experiments.html#agents"><span data-z="20 组智能体对照与回放">20 paired agent trials</span><svg><use href="#north"/></svg></a>
+<div class="sources"><a class="link" href="#moments"><span data-z="47 段录像选片对照">47 video selections</span><svg><use href="#down"/></svg></a><a class="link" href="#mechanism"><span data-z="踏板开盖实验">Pedal and lid study</span><svg><use href="#down"/></svg></a><a class="link" href="#runs"><span data-z="5 段场景变化实录">Five scene-change replays</span><svg><use href="#down"/></svg></a><a class="link" data-archive href="experiments.html#agents"><span data-z="20 组智能体对照与回放">20 paired agent trials</span><svg><use href="#north"/></svg></a>
 <a class="link" data-archive href="experiments.html#results"><span data-z="实验档案与数据下载">Experiment archive and data</span><svg><use href="#north"/></svg></a>
 <p data-z="示范和仿真资产来源">Demonstrations and simulation assets</p>
 <a href="https://github.com/RLinf/RUABench">RUABench</a> · <a href="credits.html" id="creditLink" data-z="场景与机器人署名">Scene and robot credits</a><br>

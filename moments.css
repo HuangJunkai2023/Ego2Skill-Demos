@@ -1,0 +1,37 @@
+#moments{border-top:1px solid var(--line);padding-top:44px;margin-top:clamp(40px,5vw,76px);scroll-margin-top:90px}
+#moments:not([hidden]){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(34px,6vw,112px)}
+#moments h3{font-size:clamp(28px,3.2vw,46px);line-height:1.12;text-wrap:balance}
+.momentIntro .link{display:flex;width:fit-content;gap:6px;margin-bottom:4px}
+.momentIntro .prose{margin:18px 0 22px}
+#momentReview{display:flex;gap:18px;border-bottom:1px solid var(--line)}
+#momentReview button{min-height:44px;color:var(--muted);border-bottom:2px solid transparent;padding:0 0 6px;font-size:14px}
+#momentReview button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+#momentReview button:hover{color:var(--hot)}
+.momentRow{margin-top:16px}
+.momentRow>div,.momentRow>span,.momentKey,.momentKey>span{display:flex;align-items:center}
+.momentRow>div{font-weight:650;justify-content:space-between;gap:10px;margin-bottom:4px;font-size:14px}
+.momentRow b{font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.momentRow small{font-size:14px;color:var(--muted);font-weight:500}
+.momentRow>span{display:grid;align-items:end;grid-template-columns:repeat(47,minmax(0,1fr));gap:clamp(2px,.28vw,5px);height:23px}
+.momentChart i{display:block;border-radius:1px}
+.momentChart .mY{background:#12695c;height:100%}
+.momentChart .mN{height:30%;background:#90958e}
+.momentChart .mU{height:70%;border:1.5px solid #ad3506}
+.momentKey{gap:18px;margin-top:15px;color:var(--muted);font-size:13px}
+.momentKey>span{gap:7px}
+.momentKey i{width:8px}
+.momentKey .mY{height:14px}
+.momentKey .mN{height:5px}
+.momentKey .mU{height:11px}
+#momentPair{font-size:16px;line-height:1.5;margin:17px 0 8px;font-weight:600;text-wrap:pretty}
+@media(max-width:840px){
+ #moments:not([hidden]){grid-template-columns:100%;gap:24px;padding-top:30px}
+ #moments .prose{margin:13px 0}
+ .momentKey{gap:14px}
+}
+@media(max-width:440px){
+ .momentRow>div,#momentReview button{font-size:13px}
+ .momentRow b{font-size:22px}
+ #momentPair{font-size:15px}
+ .momentRow>span{gap:2px}
+}

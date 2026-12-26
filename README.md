@@ -14,6 +14,10 @@ Scrub four simulated probe replays and switch conditions at the same instant. Th
 
 ## One carton in 90 trials
 
+[Finding the moment a lid opens](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#moments) · [两秒选片复核](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#moments)
+
+Across the same 47 third-party videos, the full search found 35 clear examples. The first selection found 22 under the original readings and 24 on repeat review. The same AI assistant judged both rounds. Only derived outcomes appear here. The source recordings remain with [HumanoidDojo RW3](https://huggingface.co/datasets/HumanoidLab/HumanoidDojo/tree/3bab9ea32580505f18322ba97bb3046299e677cc/Humanoid-Real/maching/throw_trash_long_dis/30hz).
+
 [Compare decisions and waiting times](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#benchmark) · [中文对照图](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#benchmark) · [All 90 outcomes](parcel-trials.csv)
 
 We ran the same 15 new layouts in a local RUABench simulation of a leaking tap. Each decision setting ran once with the clock paused during deliberation and once with the clock running. The table counts runs where the tap was off and the brown carton arrived dry on the correct mat.
