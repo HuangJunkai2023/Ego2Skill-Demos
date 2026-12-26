@@ -192,4 +192,11 @@
  }).observe($('mechanism'));
  graph();labelAll();paint(initial,false);
  $('mechanism').hidden=false;
+ function openContact(){
+  if(location.hash!=='#contact')return;
+  $('lidResults').open=true;
+  requestAnimationFrame(()=>$('contact').scrollIntoView({block:'start',behavior:'instant'}));
+ }
+ openContact();
+ window.addEventListener('hashchange',openContact);
 })();

@@ -10,7 +10,7 @@ A five-finger hand follows instructions to pick, hold and place objects in simul
 
 [What opens the lid?](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#mechanism) · [踏板与桶盖](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#mechanism)
 
-Scrub four simulated probe replays and switch conditions at the same instant. The full view, close-up and traces share the recorded timeline. Expand the comparison for 54 more tests on two bins. These are separate from the robot trials. The replays use the [projectsim by Kaedim bin](https://huggingface.co/datasets/projectsim/simready-assets/tree/eb84f166d4946dd875f78736f56cffb7770138f1/pedal_trash_can) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with [changes to appearance, scene and linkage](https://huangjunkai2023.github.io/Ego2Skill-Demos/credits.html#bin).
+Scrub four simulated probe replays and switch conditions at the same instant. The full view, close-up and traces share the recorded timeline. Expand the comparison for 54 more tests on two bins. [Two presses](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#contact) reached the same peak force to two decimal places, but only one raised the lid. These are separate from the robot trials. The replays use the [projectsim by Kaedim bin](https://huggingface.co/datasets/projectsim/simready-assets/tree/eb84f166d4946dd875f78736f56cffb7770138f1/pedal_trash_can) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with [changes to appearance, scene and linkage](https://huangjunkai2023.github.io/Ego2Skill-Demos/credits.html#bin).
 
 ## One carton in 90 trials
 

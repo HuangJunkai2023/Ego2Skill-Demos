@@ -66,3 +66,14 @@
  #lidValues b{font-size:19px}
  .lidScore .lidNumber i{margin-right:2px;width:calc((100% - 45px)/6)}
 }
+#contact{border-top:1px solid var(--line);margin:30px 0 6px;padding-top:28px;scroll-margin-top:90px}
+#contact h3{text-wrap:balance}
+#contact .prose{max-width:78ch}
+#contact .note{max-width:103ch;margin:8px 0 16px}
+.lidCompare{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,82px);margin:26px 0 14px}
+.lidCompare figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;line-height:1.2;font-size:16px;font-weight:650}
+.lidCompare strong{font-size:clamp(25px,2.4vw,38px);color:var(--pedal);font-weight:700;font-variant-numeric:tabular-nums}
+.lidCompare figure+figure strong{color:var(--lid)}
+.lidCompare img{display:block;width:100%;height:auto;max-width:456px;margin:8px auto 0}
+.lidTimeline{display:grid;grid-template-columns:repeat(3,1fr);max-width:456px;margin:0 auto;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:740px){.lidCompare{grid-template-columns:100%;gap:24px}.lidCompare figure{max-width:456px;width:100%;margin:auto}.lidCompare figcaption{font-size:14px}#contact .prose{font-size:14px}}

@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="paired.css?v=1">
 <link rel="stylesheet" href="reach.css?v=1">
 <link rel="stylesheet" href="matched.css?v=52">
-<link rel="stylesheet" href="lid.css?v=1">
+<link rel="stylesheet" href="lid.css?v=2">
 <script defer src="evidence.js?v=50"></script>
 <script defer src="showcase.js?v=50"></script>
 <script defer src="parcel-data.js?v=50"></script>
@@ -30,7 +30,7 @@
 <script defer src="media/parcel/heights.js?v=51"></script>
 <script defer src="matched.js?v=52"></script>
 <script defer src="media/lid/opening.js?v=1"></script>
-<script defer src="lid.js?v=3"></script>
+<script defer src="lid.js?v=4"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -296,13 +296,31 @@
 </div>
 <p id="lidIssue" class="note" hidden><span data-z="这段回放加载失败。">This replay did not load.</span> <button type="button" id="lidReload" data-z="重试">Try again</button></p>
 <details id="lidResults">
-<summary><span data-z="打开以后，能稳定保持吗？看 54 次测试">Would the lid stay open? See 54 follow-up tests</span><svg><use href="#plus"/></svg></summary>
+<summary><span data-z="碰到、打开、保持有何不同？看 54 次测试">Touch, open or hold? See 54 follow-up tests</span><svg><use href="#plus"/></svg></summary>
 <div class="lidSummary">
 <div><h3 data-z="多压 2 毫米，结果变了">A difference of 2 mm</h3>
 <p class="prose" data-z="两款桶各测三种高度误差。接触后再压 7 毫米，匀速和减速下压时都能开盖，却没有一次通过全部检查。把行程加到 9 毫米，两种方式都通过了全部 6 次。">We tested two bins with three height offsets each. With 7 mm of travel after contact, both lids opened but every run failed the sustained contact check. With 9 mm, all six cases passed, whether the probe slowed down or held its speed.</p>
 <p class="note" data-z="通过要求按动踏板后桶盖打开，保持开盖并连续受力至少半秒，撤压后复位，且峰值不超过本次仿真的 10 N 限值。图中每行 6 次，另有 12 次对照均未开盖。两轮重复使用同两款桶。">A pass required the pedal to open the lid, at least half a second of continuous contact while open, a return after release and a peak force at or below 10 N in this simulation. Each row covers six trials. The lids stayed closed in 12 additional controls. Both rounds reused the same two bins.</p></div>
 <div id="lidRows"></div>
 </div>
+<section id="contact" aria-labelledby="whyContact">
+<h3 id="whyContact" data-z="峰值都约为 5.08 N，只有一次开盖">Two presses near 5.08 N. Only one opened the lid.</h3>
+<p class="prose" data-z="同一只桶，在同一位置按下踏板。断开踏板和盖子的联动后，探头依然感受到了阻力。">The probe pressed the same pedal in the same place. It still felt resistance when we disconnected the pedal from the lid.</p>
+<div class="lidCompare">
+<figure>
+<figcaption><span data-z="联动正常">Linkage intact</span><strong>72.4°</strong></figcaption>
+<img loading="lazy" width="852" height="430" alt="" src="media/lid/opens.svg">
+<div class="lidTimeline"><span data-z="按压前">Before</span><span data-z="按住">Held</span><span data-z="松开后">Released</span></div>
+</figure>
+<figure>
+<figcaption><span data-z="断开联动">Linkage disconnected</span><strong>0.0°</strong></figcaption>
+<img loading="lazy" width="852" height="430" alt="" src="media/lid/stays.svg">
+<div class="lidTimeline"><span data-z="按压前">Before</span><span data-z="按住">Held</span><span data-z="松开后">Released</span></div>
+</figure>
+</div>
+<p class="note" data-z="轮廓取自第 0.50、1.75 和 4.00 秒的仿真记录。虚线为初始盖高。角度为按住时相对开度的中位数，力的峰值保留两位小数。">Simulated outlines at 0.50, 1.75 and 4.00 seconds. The dashed line marks the initial lid height. Angles show the median change while held. Peak forces are rounded to two decimals.</p>
+<p class="prose" data-z="复看上面 54 次测试，探头有 46 次碰到了物体，其中 5 次盖子没开。4 次是联动断开，另 1 次只碰到了 5 毫秒。盖子动了也要看桶身是否稳定，有 1 次开盖时桶身倾斜过大。">Across the same 54 tests, the probe made contact 46 times. Five of those touches left the lid shut. Four had a disconnected linkage and one lasted just 5 milliseconds. In another trial the lid rose but the bin tilted too far to pass.</p>
+</section>
 </details>
 <p class="note lidSource"><span data-z="画面按记录的仿真运动重新渲染。橙色小球是测试探头。这里只测试开盖和回落，尚未用机械手投放物品。">Re-rendered from recorded simulation motion. The orange probe tests opening and closing. No robot placed an item in the bin.</span>
 <a href="https://huggingface.co/datasets/projectsim/simready-assets/tree/eb84f166d4946dd875f78736f56cffb7770138f1/pedal_trash_can">projectsim by Kaedim</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a id="lidCredit" href="credits.html#bin" data-z="素材说明">Adaptation credits</a></p>
