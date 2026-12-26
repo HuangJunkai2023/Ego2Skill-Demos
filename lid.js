@@ -133,7 +133,7 @@
   paint(i,false);
   if(!film.getAttribute('src')){
    auto=play;
-   film.src=videoFor(id)+'.mp4';
+   film.src=videoFor(id)+'-web.mp4';
    film.load();
   }else if(!ready)auto=play;
   else{
