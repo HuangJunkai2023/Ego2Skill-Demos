@@ -75,17 +75,17 @@ function setupWall(){
   toggle.querySelector('use').setAttribute('href',active?'#pause':'#play');
   toggle.querySelector('span').textContent=t(active?['Pause','暂停']:['Play all','播放全部']);
   toggle.setAttribute('aria-label',t(active?['Pause all wall videos','暂停全部视频']:['Play all wall videos','播放全部视频']));
-  if(!active)clearTimeout(timer);
+  if(!active){clearTimeout(timer);timer=0;}
  }
  function pauseWall(){
-  clearTimeout(timer);attempt++;
+  clearTimeout(timer);timer=0;attempt++;
   for(const v of screens)v.pause();
   wallState();
  }
  function autoplay(){
-  clearTimeout(timer);
-  if(!auto||!onScreen||!playing()||pages.length===1||!budget()||modal.open||stopped)return;
+  if(timer||!auto||!onScreen||!playing()||pages.length===1||!budget()||modal.open||stopped)return;
   timer=setTimeout(()=>{
+   timer=0;
    const focus=document.activeElement;
    if(wall.contains(focus)||$('wallPager').contains(focus)||matchMedia('(hover:hover)').matches&&wall.matches(':hover')){
     autoplay();return;
