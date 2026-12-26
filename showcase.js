@@ -41,12 +41,12 @@ const studies=[
  ['Agent',['Agent comparison','智能体对比'],['Qwen2.5-VL 7B','Qwen2.5-VL 7B'],['GPT-6.3 Astra (High)','GPT-6.3 Astra (High)'],['11 more tasks on the first response','首次回答多完成 11 场'],['Both agents received the same 20 sorting requests. Astra completed all 20 on its first response. Qwen reached 19 after a second response was allowed.','两组使用相同的 20 个分拣请求。Astra 首次回答全部完成，千问在允许重答一次后完成 19 场。'],['16 new layouts and four repeats.','16 个新布局和 4 个复测布局。'],['A response retry happens before execution. It is separate from a physical regrasp. Qwen’s median response time was 6.04 seconds shorter.','重答发生在动作执行前，与抓空后重抓分开统计。千问回答耗时中位数短 6.04 秒。']],
  ['Load',['Grip force','抓持载荷'],['Before','调整前'],['After','调整后'],['Six fewer overloads','过载减少 6 次'],['Peak force exceeded 34 N in eight trials before the change and two afterward. The 95th percentile fell from 66.06 N to 28.00 N. Stable placements stayed at 16.','峰值超过 34 N 的次数从 8 次降至 2 次，峰值的第 95 百分位从 66.06 N 降至 28.00 N。放稳次数仍为 16。'],['Six objects in eight new layouts each.','六件物体，每件测试八个新布局。'],['Lower is better for overloads. All overloads came from a single toy block. These are development comparisons. The threshold is a diagnostic for this simulation.','过载次数越少越好。所有过载来自同一款积木。这组物体已用于开发，阈值只用于仿真诊断。']],
  ['Disturbance',['Under pushes','扰动测试'],['Previous best','原方案'],['Feedback variant','反馈方案'],['The earlier grip held up better','原方案更能抵抗扰动'],['Both versions lifted 66 objects. With external pushes, the earlier version held six more through the full 50 seconds. It remains the default.','两版都成功抬起 66 次。在外力扰动下，原方案多保持成功 6 次，因此保留原方案。'],['Three objects, 24 matched layouts each.','三件物体，每件 24 个配对布局。'],['All seven hold failures in the earlier version occurred 50–150 ms after a push began. A separate fast-response test held 55 and placed 54 of 72.','原方案的 7 次保持失败均发生在扰动开始后 50–150 毫秒内。另测快速反馈，在 72 次中保持 55 次、放稳 54 次。']],
- ['RUABench',['RUABench','RUABench'],['First attempt','初版'],['Revised','改进版'],['Valve closed, parcels still waiting','成功关阀，包裹尚未送达'],['The revised motion closed the valve twice. Neither version completed the full task of closing the valve and delivering both parcels dry.','改进后有两次成功关阀。两版都没能完成关阀并干燥送达两个包裹的完整任务。'],['Six paired seeds on D-LEAK-02-DEX.','D-LEAK-02-DEX 的六组配对种子。'],['Local offline simulator trials without cameras. Each valve closure earned 20 points. These development runs are outside the official leaderboard.','本地离线仿真，未使用相机。每次关阀取得 20 分。这些是开发测试，不计入正式榜单。']]
+ ['RUABench',['RUABench','RUABench'],['Previous','上一版'],['Revised','改进版'],['The valve closed in all 15 trials','15 次关阀全部成功'],['The previous version closed the valve twice. The revised version closed it on all six earlier seeds and nine new ones. Neither version delivered both parcels dry.','上一版关阀成功 2 次。改进版在原有 6 组和新增 9 组场景中都关上了阀门。两版均未完成两件包裹的干燥投递。'],['15 paired trials on D-LEAK-02-DEX. The nine new seeds are part of the 15.','D-LEAK-02-DEX 共 15 组配对，包含 9 组新种子。'],['Local offline simulation without cameras. The revised version used 20.9 seconds of active motion, up from 10.9 seconds. Each valve closure earned 20 points. These are development runs outside the official leaderboard.','本地离线仿真，未使用相机。改进版主动操作时长从 10.9 秒增加到 20.9 秒。每次关阀得 20 分。结果仅用于开发评测，不计入官方榜单。']]
 ];
 
 const hero=$('hero'),run=$('run'),before=$('before'),after=$('after');
 const videos=[hero,run,before,after];
-let film=0, sample=0, pair=0, study=0;
+let film=0, sample=0, pair=0, study=Math.max(0,studies.findIndex(s=>s[0]===url.searchParams.get('study')));
 const buttons=(id,list)=>list.forEach((v,i)=>{
  const b=document.createElement('button');
  b.type='button';
@@ -151,6 +151,9 @@ function choose(id,i){
   if(hero.getBoundingClientRect().top<0||hero.getBoundingClientRect().bottom>innerHeight)$('cinema').scrollIntoView({block:'center'});
  }else if(id==='studyTabs'){
   study=i;draw();
+  const u=new URL(location.href);
+  u.searchParams.set('study',studies[i][0]);
+  if(u.protocol!=='file:')history.replaceState(null,'',u);
  }else if(id==='runTabs'){
   sample=i;runCopy();change(run,'runs/'+runs[i][0],true);
  }else{

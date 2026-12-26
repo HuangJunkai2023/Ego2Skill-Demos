@@ -155,18 +155,27 @@ const trials = [
   [
     "RUABench",
     "Valve closed",
-    0,
     2,
-    6,
+    15,
+    15,
     "RUABench",
-    "关阀"
+    "关阀成功"
+  ],
+  [
+    "RUABench",
+    "Valve closed on new seeds",
+    0,
+    9,
+    9,
+    "RUABench",
+    "其中新种子关阀成功"
   ],
   [
     "RUABench",
     "Full task",
     0,
     0,
-    6,
+    15,
     "RUABench",
     "完整任务"
   ]

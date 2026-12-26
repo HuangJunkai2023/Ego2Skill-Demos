@@ -23,6 +23,7 @@ These five recordings preserve the simulation clock, with brief pauses for event
 - In 96 trials on three familiar objects in new layouts, stable placements increased from 26 to 80. The task included two pushes during a 50-second hold.
 - In a separate set of 40 paired sorting trials with predetermined orders, the hand recovered from 40 object shifts. Without recovery, all 40 stopped.
 - In [20 paired language tasks](agents-en.csv), Astra completed 20 on the first response and Qwen completed 9. A second response brought Qwen to 19.
+- In [15 paired RUABench simulations](https://huangjunkai2023.github.io/Ego2Skill-Demos/?study=RUABench#results), valve closure improved from 2 to 15. The revised motion took 10 seconds longer. Neither version completed the full delivery task. These were local, camera-free development trials.
 
 [Explore the graphs and limitations](https://huangjunkai2023.github.io/Ego2Skill-Demos/#results) · [Earlier interactive evaluations](https://huangjunkai2023.github.io/Ego2Skill-Demos/experiments.html#results)
 
