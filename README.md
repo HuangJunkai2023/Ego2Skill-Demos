@@ -26,6 +26,10 @@ We ran the same 15 new layouts in a local RUABench simulation of a leaking tap. 
 
 In the CSV, `valid` indicates a complete, verified control record. `earlyStop` marks confirmed zeroes included in the comparison. Empty cells indicate unavailable or inapplicable measurements.
 
+Choose **HD** for the larger recordings or open [02](media/parcel/scene02.mp4) and [15](media/parcel/scene15.mp4) directly. Both sizes show the same 20 frames per second.
+
+默认播放轻量版。选择 **HD** 可在原时间点切换到高清，两种清晰度的时间轴和帧数相同。
+
 [Watch both matched comparisons](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#matched) · [布局 02 与 15 的六路同步实录](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#matched)
 
 ## Watch the hand deliver a carton

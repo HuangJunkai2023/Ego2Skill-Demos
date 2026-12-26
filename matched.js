@@ -24,6 +24,8 @@
  const armButtons=[...$('gridScores').querySelectorAll('button')];
  const caseButtons=[...$('gridClips').querySelectorAll('button')];
  const narrow=matchMedia('(max-width:620px)');
+ const quality=$('gridQuality'),waiting=$('gridWaiting');
+ let hd=false;
  let selected=2,zoom='',rate=1,raf=0,track=[],last=-1;
  videos.push(video);
  observer.observe(video);
@@ -38,6 +40,9 @@
   const stopped=video.paused||video.ended;
   toggle.innerHTML=icon(stopped?'play':'pause');
   toggle.setAttribute('aria-label',stopped?t(['Play','播放']):t(['Pause','暂停']));
+  quality.setAttribute('aria-pressed',String(hd));
+  quality.setAttribute('aria-label',t(['High definition','高清']));
+  quality.title=hd?t(['Use a smaller video','切换到省流播放']):t(['Switch to HD','切换到高清']);
   $('gridSlow').setAttribute('aria-pressed',String(rate===.5));
  }
  function update(){
@@ -92,6 +97,17 @@
   });
   last=-1;update();iconState();
  }
+ function source(path){
+  return path+(hd?'':'-web')+'.mp4';
+ }
+ function loadScene(path,second=0){
+  waiting.hidden=true;
+  $('gridError').hidden=true;
+  video.src=source(path);
+  video.load();
+  video.playbackRate=rate;
+  if(second)video.currentTime=second;
+ }
  function openScene(id){
   if(!Object.hasOwn(scenes,id))return;
   const playOn=!video.paused;
@@ -100,10 +116,9 @@
   const path='media/parcel/scene'+String(id).padStart(2,'0');
   $('gridOpen').href=path+'.mp4';
   $('gridError').hidden=true;
-  if(!video.src.endsWith(path+'.mp4')){
+  if(!video.src.endsWith(source(path))){
    video.poster=path+'.jpg';
-   video.src=path+'.mp4';
-   video.load();
+   loadScene(path);
   }
   seek.max=String(scenes[id].sec*20-1);
   if(video.currentTime!==0)video.currentTime=0;
@@ -119,15 +134,31 @@
  }
  video.onloadedmetadata=()=>{video.playbackRate=rate;update()};
  video.onplay=()=>{pauseOthers(video);iconState();animate()};
- video.onplaying=animate;
+ video.onwaiting=video.onseeking=()=>{if(!video.paused||video.seeking)waiting.hidden=false};
+ video.oncanplay=()=>{waiting.hidden=true};
+ video.onplaying=()=>{waiting.hidden=true;animate()};
  video.onpause=video.onended=()=>{last=-1;iconState();animate()};
- video.ontimeupdate=video.onseeked=update;
- video.onerror=()=>{$('gridError').hidden=false};
+ video.ontimeupdate=update;
+ video.onseeked=()=>{waiting.hidden=true;update()};
+ quality.onclick=()=>{
+  const oldTime=video.currentTime,shouldPlay=!video.paused&&!video.ended;
+  hd=!hd;
+  video.pause();
+  loadScene('media/parcel/scene'+String(selected).padStart(2,'0'),oldTime);
+  if(!shouldPlay&&!oldTime)video.preload='metadata';
+  last=-1;iconState();update();
+  if(shouldPlay)play(video);
+ };
+ video.onerror=()=>{waiting.hidden=true;$('gridError').hidden=false};
  $('gridError').querySelector('button').onclick=()=>{$('gridError').hidden=true;video.load();play(video)};
  video.onclick=toggle.onclick=()=>video.paused?play(video):video.pause();
  seek.oninput=()=>go(Number(seek.value));
  $('gridSlow').onclick=()=>{rate=rate===1 ? .5 : 1;video.playbackRate=rate;iconState()};
- $('gridMoment').onclick=()=>{go(scenes[selected].start*20);play(video)};
+ $('gridMoment').onclick=()=>{
+  const crop=$('gridCrop'),pos=crop.getBoundingClientRect();
+  if(pos.top<0||pos.bottom>innerHeight)crop.scrollIntoView({block:'center',behavior:'instant'});
+  go(scenes[selected].start*20);play(video);
+ };
  $('gridExpand').onclick=async()=>{
   try{
    if(document.fullscreenElement)await document.exitFullscreen();

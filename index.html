@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="showcase.css?v=50">
 <link rel="stylesheet" href="parcel.css?v=50">
 <link rel="stylesheet" href="benchmark.css?v=50">
-<link rel="stylesheet" href="matched.css?v=51">
+<link rel="stylesheet" href="matched.css?v=52">
 <script defer src="evidence.js?v=50"></script>
 <script defer src="showcase.js?v=50"></script>
 <script defer src="parcel-data.js?v=50"></script>
@@ -22,7 +22,7 @@
 <script defer src="parcel-trials.js?v=50"></script>
 <script defer src="benchmark.js?v=50"></script>
 <script defer src="media/parcel/heights.js?v=51"></script>
-<script defer src="matched.js?v=51"></script>
+<script defer src="matched.js?v=52"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -94,7 +94,7 @@
 </section>
 <section class="wrap block" id="matched" aria-labelledby="matchedTitle" hidden>
 <div class="heading"><h2 id="matchedTitle" data-z="同一场景，三种决策">One layout, three decisions</h2>
-<a class="link" id="gridOpen" href="media/parcel/scene02.mp4"><span data-z="打开六路录像">Open all six views</span><svg><use href="#north"/></svg></a></div>
+<a class="link" id="gridOpen" href="media/parcel/scene02.mp4"><span data-z="打开高清原片">Open HD recording</span><svg><use href="#north"/></svg></a></div>
 <div class="gridBar">
 <div class="tabs" id="gridClips" role="group" aria-label="Layout"><button type="button" data-case="2" aria-pressed="true" data-z="场景 02 · 搬运中滑落">02 · Lost in transit</button><button type="button" data-case="15" aria-pressed="false" data-z="场景 15 · 松手前停下">15 · Stopped before release</button></div>
 <a href="#benchmark" class="link" id="gridRow"><span data-z="在上表中查看这六局">See all six scores for this layout</span><svg><use href="#north"/></svg></a>
@@ -107,10 +107,11 @@
 <button type="button" data-arm="B"><span>B <b data-z="看图一次">Plan once</b></span><strong></strong></button>
 <button type="button" data-arm="C"><span>C <b data-z="可重规划">Can replan</b></span><strong></strong></button>
 </div>
-<div id="gridCrop"><video controls playsinline muted preload="none" id="gridFilm" src="media/parcel/scene02.mp4" poster="media/parcel/scene02.jpg" aria-label="Matched carton trials"></video></div>
+<div id="gridCrop"><video controls playsinline muted preload="none" id="gridFilm" src="media/parcel/scene02-web.mp4" poster="media/parcel/scene02.jpg" aria-label="Matched carton trials"></video><span id="gridWaiting" role="status" hidden data-z="正在缓冲…">Buffering…</span></div>
 <div class="gridTransport">
 <button id="gridToggle" type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
 <time id="gridTime"></time><input id="gridScrub" type="range" min="0" max="659" step="1" value="0" aria-label="Playback position">
+<button id="gridQuality" type="button" aria-label="High definition" aria-pressed="false">HD</button>
 <button id="gridSlow" type="button" aria-pressed="false">0.5×</button>
 <button id="gridExpand" type="button" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
 </div>
