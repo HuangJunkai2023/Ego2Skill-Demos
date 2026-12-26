@@ -186,7 +186,7 @@
  clip.onplay=()=>{pauseOthers(clip);if(!scheduled)refresh()};
  clip.ontimeupdate=clip.onloadedmetadata=clip.onseeked=clip.onpause=putTime;
  scrub.oninput=()=>seek(+scrub.value/20,false);
- document.querySelector('.actions a').onclick=()=>{
+ $('watchRetry').onclick=()=>{
   if(current!==0||error.hidden===false)switchTo(0);
   else seek(0,true);
  };

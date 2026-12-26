@@ -1,0 +1,52 @@
+#commands {border-bottom:1px solid var(--line)}
+.cueSheet {display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(22px,3vw,48px);align-items:center;padding:30px 0 24px}
+.cueBar,#cueScores>div,.cueLegend,.cueLegend span {display:flex;align-items:center;gap:12px}
+.cueBar {justify-content:space-between;min-height:48px;padding-inline:5px;background:#141b24;color:var(--ink)}
+#cuePlayer {width:100%;aspect-ratio:16/11}
+.cueBar button {width:44px;height:44px}
+.cueBar output {font-size:14px;font-variant-numeric:tabular-nums}
+#cuePrev svg {transform:rotate(180deg)}
+#cueText {font-size:clamp(19px,1.68vw,27px);font-weight:650;line-height:1.38;letter-spacing:-.02em;min-height:4.14em;text-wrap:balance}
+#cueText:lang(zh) {letter-spacing:0;line-height:1.54;min-height:3.08em}
+#cueButtons {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:18px}
+#cueButtons button {position:relative}
+#cueButtons img {display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover}
+#cueButtons button b {position:absolute;left:0;bottom:0;background:#0a101bcc;color:#d6e2ee;padding:1px 5px;font-size:12px;font-variant-numeric:tabular-nums}
+#cueButtons button[aria-pressed=true],#cueButtons button:hover {outline:2px solid var(--sun);outline-offset:-2px}
+#cueButtons button[aria-pressed=true] b {background:var(--sun);color:var(--navy)}
+#cueScores {display:grid;grid-template-columns:1fr 1fr;gap:30px}
+#cueScores div {border-top:1px solid var(--line);padding:13px 0;gap:9px 18px;flex-wrap:wrap;font-size:15px}
+#cueScores b {font-size:clamp(15px,1.4vw,22px)}
+#cueScores span {margin-left:auto;color:#bccee0}
+#cueScores time {font-size:16px;color:var(--sun)}
+#cueNote {margin-top:4px;max-width:100ch;color:var(--muted);line-height:1.65}
+.cueStudy {margin-top:44px;display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}
+.cueLegend {font-size:13px;gap:8px 24px;flex-wrap:wrap}
+.cueLegend span {gap:7px}
+.cueLegend i {width:12px;height:12px}
+#cueChart .band0 {background:var(--sun)}
+#cueChart .band1 {background:#9da9ce}
+#cueChart .band2 {background:#f6b28b}
+#cueChart p {margin:20px 0 9px;font-weight:670;font-size:16px}
+#cueChart [role=img] {display:flex;gap:2px}
+#cueChart [role=img] span {text-align:center;color:#0b1017;font-weight:770;line-height:33px;font-variant-numeric:tabular-nums}
+@media(max-width:960px) {
+ .cueSheet {grid-template-columns:1fr 1fr;align-items:start}
+ #cueText {font-size:17px}
+ #cueScores div {display:grid;grid-template-columns:1fr auto}
+ #cueScores b {grid-column:1/-1}
+ #cueScores span {margin-left:0}
+ .cueStudy {grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:740px) {
+ .cueSheet {display:flex;flex-direction:column;align-items:stretch;gap:24px}
+ .cueFilm {order:2}
+ #cueText {min-height:0}
+ #cueButtons {gap:5px}
+ #cueButtons button b {font-size:11px;padding:0 4px}
+ #cueScores {gap:12px}
+ #cueScores div {display:flex;flex-direction:column;align-items:start;gap:2px}
+ #cueScores b,#cueScores span,#cueScores time {font-size:13px}
+ .cueLegend {gap:6px 13px;font-size:12px}
+ #cueChart [role=img] span {font-size:13px}
+}

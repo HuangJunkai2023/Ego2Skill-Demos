@@ -281,4 +281,3 @@ const observer=new IntersectionObserver(entries=>{
 });
 [hero,run,before].forEach(v=>observer.observe(v));
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseOthers()});
-if(!motion.matches&&!document.hidden&&!legacy&&(!location.hash||location.hash==='#top'||location.hash==='#demos'))play(hero);

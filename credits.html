@@ -4,9 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ego2Skill · Replay credits</title>
-<meta name="theme-color" content="#f8f8f5">
+<meta name="theme-color" content="#080c11">
 <link rel="icon" href="symbol.svg">
-<link rel="stylesheet" href="showcase.css?v=50">
+<link rel="stylesheet" href="showcase.css?v=75">
+<link rel="stylesheet" href="dark.css?v=75">
 <style>
 main.wrap{max-width:840px;padding-block:clamp(38px,7vw,94px)}
 h1{font-size:clamp(34px,6vw,67px);margin:30px 0}
@@ -26,6 +27,7 @@ img#pair{width:100%;border-radius:10px;margin-top:22px}
 <a href="./#parcel" id="back" data-z="返回双视角回放">Back to the two-camera replays</a>
 <h1 data-z="实录与素材署名">Replay credits</h1>
 <p data-z="黄俊凯在仿真中记录了这一组纸箱搬运演示。页面使用原速片段，双视角把同一时刻的外部画面和腕部画面并排展示。另有一段从同一场景开始的前后对照，左右均为外部视角。视频经过截取、裁切与压缩。">Junkai Huang recorded the carton demonstrations in simulation. The paired recordings show the scene and wrist cameras at the same instant. One before-and-after clip synchronizes two external views of the same layout. Clips are trimmed, cropped or compressed and play at simulation speed.</p>
+<p data-z="双包裹样例保留完整的 1,087 帧，仿真每秒 20 帧。视频墙使用裁剪后的精选片段，分拣由轨迹重绘，双臂演示为两倍速，圆柱重抓约为五倍速。另一个扁包放置对照按仿真时间对齐，只展示两次运行的共有时段。">The two-parcel recording retains all 1,087 frames at 20 frames per simulated second. The wall uses cropped excerpts, including a motion reconstruction for sorting, the office scene at 2× and the cylinder regrasp at about 5×. The mailer comparison shows the shared interval of two aligned recordings.</p>
 <img id="pair" src="media/parcel/retry.jpg" alt="" width="1280" style="aspect-ratio:8/3">
 <p data-z="布局 07 和 09 的关阀对照各取同一布局下两次录制的共同时间段，从零时刻播至原动作停下。切换相机会保留同一帧。另附的双视角片段从零时刻重播根据画面调整路线后的回合，截到第 40 秒。片段可以慢放。">The shutoff comparisons use the time shared by the two recordings of each layout, 07 and 09. Both stop at the original run’s last frame. Switching cameras keeps the same frame. The separate dual-camera clips replay the visual reach from time zero through second 40. Slow playback is available.</p>
 <h2 data-z="任务与房间">Task and setting</h2>
@@ -42,11 +44,15 @@ img#pair{width:100%;border-radius:10px;margin-top:22px}
 <p><a href="https://huggingface.co/datasets/projectsim/simready-assets/tree/eb84f166d4946dd875f78736f56cffb7770138f1/pedal_trash_can">projectsim by Kaedim</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
 <p data-z="四段回放采用数字垃圾桶模型，按仿真实测位置和角度重新渲染。我们更换了材质、灯光、地面与视角，添加橙色探头，并在一组对照中断开踏板与盖子的联动。影像以原速或半速播放。">Four replays use the digital bin model with recorded simulation positions and angles. We changed the materials, lighting, ground and camera views, added an orange probe and disabled the pedal linkage for one control. Playback is at full or half speed.</p>
 <p data-z="三帧一组的侧面轮廓图使用同一模型，按记录的姿态重新投影，添加颜色与初始盖高参考线。">The side views project the same model at three recorded times. We added color and a reference line at the initial lid height.</p>
+<p data-z="另有四段仿真探头回放，按实测运动轨迹重新渲染，调整了颜色、相机、材质、灯光与地台。其中一段人为禁用了联动。">The four lookup comparisons replay recorded probe motion with new colors, cameras, materials, lighting and a platform. One test disables the linkage.</p>
+<p><a href="https://huggingface.co/datasets/projectsim/simready-assets/tree/eb84f166d4946dd875f78736f56cffb7770138f1">projectsim by Kaedim</a> · pedal_trash_can / trash_bin_pedal_metal · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+<p><a id="viewLookup" href="index.html?lang=en#lookup" data-z="查看手册检索后的动作">View the lookup replays</a></p>
 <p><a id="viewBin" href="index.html?lang=en#mechanism" data-z="查看踏板回放">View the pedal replays</a></p>
 </main>
 <script>
 const pref=new URLSearchParams(location.search).get('lang');
 const lang=document.getElementById('lang');
+document.getElementById('viewLookup').href='index.html?lang='+(pref==='zh'?'zh':'en')+'#lookup';
 document.getElementById('viewBin').href='index.html?lang='+(pref==='zh'?'zh':'en')+'#mechanism';
 if(pref==='zh'){
  document.title='Ego2Skill · 实录与素材署名';

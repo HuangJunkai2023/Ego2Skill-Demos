@@ -50,7 +50,7 @@
   const idx=Math.max(0,Math.min(n-1,Math.floor(video.currentTime*20+0.0001)));
   if(idx===last)return;
   last=idx;
-  seek.value=String(idx);
+  range(seek,idx);
   $('gridTime').textContent=stamp(video.currentTime)+' / '+stamp(n/20);
   seek.setAttribute('aria-valuetext',(idx/20).toFixed(2)+t([' seconds',' 秒']));
   for(const {series,number,elapsed,mark} of track){
@@ -83,6 +83,8 @@
  }
  function translate(){
   const s=scenes[selected];
+  $('gridClips').dataset.current=String(selected);
+  document.dispatchEvent(new CustomEvent('carton-layout',{detail:selected}));
   $('gridStory').textContent=t(s.observation);
   $('gridMoment').textContent=t(s.button)+' · '+stamp(s.start)+' →';
   $('gridClips').setAttribute('aria-label',t(['Layout','场景']));

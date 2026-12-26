@@ -2,21 +2,30 @@
 
 [Watch the simulations](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en) · [中文版](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh) · [Results](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#benchmark) · [Experiment archive](EXPERIMENTS.md)
 
-A five-finger hand follows instructions to pick, hold and place objects in simulation. Watch what happens when a target moves, a grasp fails or the destination is already occupied.
+A five-finger robot hand follows instructions in simulation. Watch it shut off a tap, carry two parcels past a puddle and try again when a grasp misses.
 
-[See the carton lift from two cameras](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#parcel) · [抓空后重试，双视角回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#parcel)
+[![Scene and wrist view of a two-parcel delivery in simulation](media/screening/recover.jpg)](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&run=recover#complete)
 
-[![Ego2Skill video highlights](media/reel.jpg)](https://huangjunkai2023.github.io/Ego2Skill-Demos/)
+## What to watch
+
+- [Five views at once](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#demos) · [仿真视频墙](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#demos). Select a RUABench clip to see its layout, clock, camera and score for the full run. The wall highlights selected examples. It does not estimate a success rate.
+- [A missed grasp and a second attempt](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&run=recover#complete) · [双机位重抓回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh&run=recover#complete). In development layout 46 the test held the fingers open during the first attempt. The next visual decision requested a slower grasp with more closure. The benchmark awarded **100/100** after both parcels arrived dry.
+- [Same layout, three decision settings](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#matched) · [同一布局，三组决策](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#matched). Compare the scene and wrist footage with the grasp choices, lift traces and final scores.
+- [Two ways to lose the last parcel](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#retake) · [扁包交付复测](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#retake). Two development layouts each show a **50/100** run and a **100/100** repeat. Several decisions changed between runs.
+- [Twenty sorting instructions](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#commands) · [分拣指令与动作回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#commands). Choose a request to compare how the agents answered and see the corresponding demonstration.
+- [After the first press fails](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#lookup) · [查阅手册后再尝试](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#lookup). Replay four simulated probe trajectories with synchronized force and lid-angle measurements. The online example used a live manual lookup and previously collected video evidence. The test covered two distinct bins.
+
+All robot scenes are simulated. The local RUABench examples below use the same task under different test conditions. Development examples and formal comparisons have separate denominators.
 
 [What opens the lid?](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#mechanism) · [踏板与桶盖](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#mechanism)
 
 Scrub four simulated probe replays and switch conditions at the same instant. The full view, close-up and traces share the recorded timeline. Expand the comparison for 54 more tests on two bins. [Two presses](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#contact) reached the same peak force to two decimal places, but only one raised the lid. These are separate from the robot trials. The replays use the [projectsim by Kaedim bin](https://huggingface.co/datasets/projectsim/simready-assets/tree/eb84f166d4946dd875f78736f56cffb7770138f1/pedal_trash_can) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with [changes to appearance, scene and linkage](https://huangjunkai2023.github.io/Ego2Skill-Demos/credits.html#bin).
 
-## One carton in 90 trials
-
 [Finding the moment a lid opens](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#moments) · [两秒选片复核](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#moments)
 
 Across the same 47 third-party videos, the full search found 35 clear examples. The first selection found 22 under the original readings and 24 on repeat review. The same AI assistant judged both rounds. Only derived outcomes appear here. The source recordings remain with [HumanoidDojo RW3](https://huggingface.co/datasets/HumanoidLab/HumanoidDojo/tree/3bab9ea32580505f18322ba97bb3046299e677cc/Humanoid-Real/maching/throw_trash_long_dis/30hz).
+
+## First study · One carton in 90 trials
 
 [Compare decisions and waiting times](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#benchmark) · [中文对照图](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#benchmark) · [All 90 outcomes](parcel-trials.csv)
 
@@ -30,7 +39,7 @@ We ran the same 15 new layouts in a local RUABench simulation of a leaking tap. 
 
 30 runs stopped during shutoff and scored zero. Of the 60 that reached the next stage, 48 delivered the carton with a confirmed release. Group C never requested a second decision on these layouts, so the comparison cannot establish the value of replanning. The deliberate miss below was a separate development test.
 
-**Full task completion was 0/90.** The full task also needs the pale mailer. Only the carton was attempted after shutoff. This is a local study of one task and does not represent a leaderboard submission or a result over the full benchmark.
+**The first study scored 0/90 for the full task.** It attempted only the carton after shutoff. The full task also requires the pale mailer, which the [later development runs](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#complete) deliver. This is a local study of one task and does not represent a leaderboard submission or a result over the full benchmark.
 
 In the CSV, `valid` indicates a complete, verified control record. `earlyStop` marks confirmed zeroes included in the comparison. Empty cells indicate unavailable or inapplicable measurements.
 

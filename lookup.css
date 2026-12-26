@@ -1,0 +1,104 @@
+.retryShortcut {padding-bottom:var(--space)}
+.retryShortcut a {display:inline-flex;gap:10px}
+#library {padding-bottom:24px}
+.retakeLabels,.retakeTools,.learnLinks,.learnTracks p {display:flex;align-items:center;justify-content:space-between;gap:18px}
+.retakeLabels {gap:3px;margin:24px 0 0;font-size:16px}
+.retakeLabels p {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#e0e7f7;padding:12px 18px;flex:1;font-weight:650}
+.retakeLabels p+p {background:var(--blue);color:#fff}
+.retakeLabels b {font-size:26px;font-weight:800;line-height:1.3}
+.retakeLabels small {font-size:.58em}
+#retakeFilm {aspect-ratio:8/3}
+.retakeTools {margin-top:20px;justify-content:flex-start;gap:27px}
+.retakeTools .note {margin:0;max-width:77ch}
+.retakeTools .button {flex:none}
+#choiceMove {display:flex;justify-content:flex-end;gap:22px;font-size:14px;color:var(--hot)}
+#choiceMove button {min-height:44px}
+#choiceMove button:hover {text-decoration:underline;text-underline-offset:4px}
+#lookup {--surface:#243457;background:#101c37}
+#lookup .prose {max-width:76ch}
+#learnCases {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;gap:6px;margin:30px 0 6px}
+#learnCases button {display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);font-size:15px;line-height:1.3}
+#learnCases button[aria-pressed=true] {background:var(--sun);color:var(--navy)}
+#learnCases button span {padding:6px 8px 6px 0}
+#learnCases img {width:36%;height:auto;aspect-ratio:1.55;object-fit:cover}
+.learnScene {position:relative;isolation:isolate}
+#learnFilm {aspect-ratio:16/9;cursor:pointer;object-fit:contain}
+.learnEvent,.learnTracks {position:absolute;top:50%;transform:translateY(-50%);pointer-events:none}
+.learnEvent {left:6%;width:25%}
+#learnEventName {font-size:clamp(26px,3.1vw,50px);line-height:1.07;letter-spacing:-.03em;font-weight:750;max-width:10em;text-wrap:balance}
+#learnEventName:lang(zh) {line-height:1.25;letter-spacing:0}
+#learnEventText {color:#dce8ff;font-size:clamp(15px,1.35vw,22px);margin-top:12px;line-height:1.55;max-width:26ch}
+.learnTracks {right:6%;width:24%;font-variant-numeric:tabular-nums}
+.learnTracks>div+div {margin-top:clamp(16px,3vw,45px)}
+.learnTracks p {color:#dce8ff;font-size:clamp(14px,1.2vw,18px)}
+.learnTracks strong {display:block;color:var(--sun);font-weight:740;font-size:clamp(25px,3.3vw,50px);line-height:1.14;letter-spacing:-.02em}
+.learnTracks div+div strong {color:#87edff}
+.learnTracks svg {display:block;width:100%;height:clamp(38px,5.2vw,79px);margin-top:9px;overflow:visible;stroke-width:2}
+.learnTracks :is(path,line) {vector-effect:non-scaling-stroke}
+.learnTracks .all {stroke:#829abe}
+.learnTracks .played {stroke:var(--sun)}
+.learnTracks div+div .played {stroke:#87edff}
+.learnTracks line {stroke:white;stroke-width:1.5}
+#learnControl {background:var(--surface);border-radius:0}
+#learnStage:fullscreen {display:flex;flex-direction:column;justify-content:center;background:var(--navy)}
+#learnStage:fullscreen .learnScene {width:min(100%,calc((100vh - 55px)*16/9));margin-inline:auto}
+.learnLinks {margin:16px 0 42px}
+.learnLinks .link,.lookupSources .link {min-height:40px;font-size:14px;gap:7px}
+.lookupData {display:grid;grid-template-columns:1fr 1.2fr;gap:7%;align-items:center}
+.lookupData p {margin-top:12px;color:#d9e5ff;line-height:1.65;max-width:66ch}
+.lookupData p+p {font-size:14px;color:var(--muted)}
+#lookupBars button {display:grid;align-items:center;grid-template-columns:9em 1fr 4.5em 5em;gap:10px;background:none;width:100%;border-top:1px solid var(--line);padding:13px 0;font-variant-numeric:tabular-nums;font-size:14px}
+#lookupBars button[aria-pressed=true] {color:var(--sun)}
+#lookupBars strong {text-align:left}
+#lookupBars span {height:12px;background:#324776}
+#lookupBars i {height:12px;display:block;background:currentColor}
+#lookupBars b,#lookupBars small {text-align:right}
+#lookupBars b {font-size:17px}
+#lookupBars small {color:#9befff;font-size:14px}
+#lookup .note {margin-top:30px;max-width:90ch}
+.lookupSources {display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:10px}
+.lookupSources a {display:inline-flex}
+@media(max-width:910px){
+ .lookupData {grid-template-columns:1fr;gap:24px}
+ #learnCases button {font-size:14px}
+ .retakeLabels p {font-size:15px;gap:8px}
+ .retakeLabels b {font-size:22px}
+ #learnCases button {display:block;text-align:center}
+ #learnCases button span {display:block;padding:8px}
+ #learnCases img {display:block;width:100%;aspect-ratio:16/9}
+}
+@media(max-width:680px) {
+ .retakeLabels {align-items:stretch}
+ .retakeLabels p {font-size:12px;padding:10px;gap:4px;display:grid}
+ .retakeLabels b {font-size:19px}
+ .retakeTools {flex-direction:column;align-items:start;gap:15px}
+ #learnCases {margin-top:24px;gap:3px}
+ #learnCases button {font-size:12px;display:flex;flex-direction:column;gap:0;justify-content:flex-start}
+ #learnCases button span {padding:8px 2px;margin:auto 0}
+ .learnScene {display:grid;background:#182640}
+ #learnFilm {object-position:center;aspect-ratio:1.15;object-fit:cover}
+ .learnTracks,.learnEvent {position:static;transform:none;width:auto;margin:0;padding:0 13px}
+ .learnTracks {display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:14px}
+ .learnTracks>div+div {margin-top:0}
+ .learnTracks svg {height:34px}
+ .learnEvent {padding-top:15px}
+ #learnEventName {font-size:22px;max-width:100%;line-height:1.2}
+ #learnEventText {font-size:14px;max-width:100%;margin-top:5px;line-height:1.4;min-height:2.8em}
+ .learnLinks {margin:13px 0 28px;flex-wrap:wrap;gap:2px 14px}
+ .learnLinks .link,.lookupSources .link {font-size:13px}
+ #lookupBars button {font-size:12px;gap:6px;grid-template-columns:8.8em 1fr 3.6em 4.45em}
+ #lookupBars b {font-size:14px}
+ #lookupBars small {font-size:12px}
+ #learnStage:fullscreen .learnScene {width:100%}
+ #learnStage:fullscreen #learnFilm {height:calc(100vh - 280px);object-fit:contain;aspect-ratio:auto}
+}
+@media(max-height:500px) and (orientation:landscape){
+ #learnStage:fullscreen .learnScene {display:block;width:min(100%,calc((100vh - 55px)*16/9))}
+ #learnStage:fullscreen #learnFilm {height:auto;aspect-ratio:16/9}
+ #learnStage:fullscreen :is(.learnEvent,.learnTracks) {display:block;position:absolute;transform:translateY(-50%);width:25%;padding:0}
+ #learnStage:fullscreen #learnEventName {font-size:18px}
+ #learnStage:fullscreen #learnEventText {font-size:12px}
+ #learnStage:fullscreen .learnTracks strong {font-size:21px}
+ #learnStage:fullscreen .learnTracks p {font-size:12px}
+ #learnStage:fullscreen .learnTracks svg {height:26px}
+}

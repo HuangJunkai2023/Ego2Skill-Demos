@@ -6,7 +6,7 @@
 <meta name="description" content="From human demonstrations to dexterous robotic manipulation. Explore simulated robot hands sorting, recovering and handling everyday objects with paired results.">
 <meta name="theme-color" content="#07080a"><meta property="og:title" content="Ego2Skill · Dexterous Robotic Manipulation">
 <meta property="og:image" content="https://huangjunkai2023.github.io/Ego2Skill-Demos/media/studio.jpg">
-<link rel="icon" href="mark.svg"><link rel="preload" href="media/studio.jpg" as="image">
+<link rel="icon" href="symbol.svg"><link rel="preload" href="media/studio.jpg" as="image">
 <link rel="stylesheet" href="style.css?v=2"><link rel="stylesheet" href="studio.css?v=4"><link rel="stylesheet" href="arc.css?v=1">
 <link rel="stylesheet" href="balance.css?v=1">
 <link rel="stylesheet" href="retention.css?v=3">
@@ -22,10 +22,11 @@
 <script defer src="grips-data.js?v=1"></script><script defer src="grips.js?v=1"></script>
 <script defer src="drift.js?v=1"></script>
 <script defer src="comparison-data.js?v=1"></script><script defer src="comparison.js?v=1"></script>
+<link rel="stylesheet" href="archive-finish.css?v=75">
 </head>
 <body id="top">
 <header><div class="bar">
-<a class="brand" href="./"><img src="mark.svg" width="31" height="31" alt="">Ego2Skill</a>
+<a class="brand" href="./"><img src="symbol.svg" width="31" height="31" alt="">Ego2Skill</a>
 <nav id="nav"><a href="#demos" data-zh="概览">Overview</a><a href="#gallery" data-zh="演示">Gallery</a><a href="#agents" data-zh="智能体">Agents</a><a href="#results" data-zh="评测">Results</a><a href="#scope" data-zh="范围">Scope</a></nav>
 <div class="tools"><button id="language" aria-label="Switch language / 切换语言"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2 12h20"/></svg><span>EN</span><i>/</i><span lang="zh-CN">中文</span></button>
 <button id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-label="菜单"><svg width="24" height="24" stroke="currentColor"><path d="M2 8h20M2 16h20"/></svg></button></div>
@@ -36,7 +37,6 @@
 <div class="dock wrap">
 <div id="slot"></div>
 <div id="story">
-<div class="kicker" data-zh="01　/　双物分拣">01　/　Two-object sorting</div>
 <h2 data-zh="一条指令，两件物品。">One instruction, two objects.</h2>
 <p id="instruction" data-zh="“先把橙色方块放到右边。再抓起蓝色圆柱，保持两秒，放到左边。”">“Place the orange cube on the right. Hold the blue cylinder for two seconds, then place it on the left.”</p>
 <div id="steps"></div>
@@ -52,7 +52,6 @@
 <button id="speed">1×</button><button id="full" aria-label="Fullscreen" data-label="全屏"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
 </div></div>
 <div class="hero">
-<div class="eyebrow" data-zh="机器人学习　/　仿真研究">Robot Learning　/　Simulation</div>
 <h1>Ego<span>2</span>Skill</h1>
 <p data-zh="从第一视角的人手示范&lt;br&gt;到灵巧手操作">From Human Demonstrations to<br> Dexterous Robotic Manipulation</p>
 <div class="author" data-zh="黄俊凯">Junkai Huang</div>
@@ -69,7 +68,6 @@
 <div id="demos"></div>
 </section>
 <section id="gallery" class="wrap block">
-<div class="kicker" data-zh="02　/　任务演示">02　/　Gallery</div>
 <h2 data-zh="从抓空重试到双臂协作">Dexterity in action</h2>
 <p class="lead" data-zh="打开仿真回放，查看机器人如何重新抓取、处理日用品，以及在哪一步失手。">Explore recoveries, everyday objects and the moments when a grasp fails. Select a simulation to replay it.</p>
 <div id="grid"></div>
@@ -85,7 +83,6 @@
 </div><div><div id="variants"></div><p id="task"></p><p id="verdictText"></p><div id="phases"></div><div id="clipTrace"></div><p id="clipnote" class="small"></p></div></div>
 </dialog>
 <section id="agents" class="block"><div class="wrap">
-<div class="kicker" data-zh="03　/　智能体对比">03　/　Agent comparison</div>
 <div class="agenthead"><h2 data-zh="相同指令，两位智能体">Two agents, same instructions</h2><a class="download" href="agents.csv" download data-zh="逐场成绩 ↓">Trials CSV ↓</a></div>
 <p class="lead" data-zh="同一画面、同一分拣指令。比较首次完成和执行前允许重答一次的成绩。">Identical images and sorting requests. Compare first-pass completion with one retry allowed before execution.</p>
 <div class="match"><div class="duel">
@@ -104,7 +101,6 @@
 <p data-zh="耗时包含启动、通信和重答，不含机械手运动。运行环境不同，耗时只反映本次体验。双方完成的 19 场执行轨迹逐帧相同，共用回放。第 04 场只有 Astra 执行。测试仅覆盖方块、圆柱和相似的两段式指令。">Times include startup, communication and retries, excluding arm motion. Environments differed. The 19 joint successes had identical trajectories and share replays. Only Astra executed trial 04. Coverage is limited to cubes, cylinders and similar two-part requests.</p></details>
 </div></section>
 <section id="results" class="block"><div class="wrap">
-<div class="kicker" data-zh="04　/　量化评测">04　/　Results</div>
 <div class="resulthead"><h2 data-zh="跨场景表现">Performance across tasks</h2><a class="download" href="results.csv" download data-zh="早期评测 ↓">Earlier results ↓</a></div>
 <p class="lead" data-zh="每组使用相同场景比较。不同任务的完成条件各自独立。">Each comparison uses matched scenes. Success criteria vary by task.</p>
 <section id="balance" aria-labelledby="balance-title" hidden>
@@ -368,7 +364,7 @@
 <noscript>Enable JavaScript for the interactive charts and replay controls. Raw scores are available in <a href="results-en.csv" download>English</a> or <a href="results.csv" download>中文</a>.</noscript>
 </div></section>
 <section id="scope" class="wrap block">
-<div><div class="kicker" data-zh="05　/　测试范围">05　/　Scope</div><h2 data-zh="测试与局限">Scope and limits</h2></div>
+<div><h2 data-zh="测试与局限">Scope and limits</h2></div>
 <div><h3 data-zh="仿真与回放">Simulation and playback</h3>
 <p data-zh="所有结果来自仿真，尚未用真机验证。项目从第一视角人手示范出发，在仿真中评估灵巧操作与指令执行。分拣画面按记录重绘，方框标出目标。部分演示加速或省略等待。视频展示单个案例，成绩以各组完整评测为准。">Ego2Skill starts with first-person human demonstrations and evaluates dexterous skills and instruction following in simulation. Hardware performance remains untested. Sorting replays reconstruct logged motions with target markers. Some clips compress waits or speed up playback. Scores cover the full test sets.</p>
 <h3 data-zh="怎样才算完成？">What counts as success?</h3>
@@ -384,5 +380,5 @@
 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><span data-zh=" 协议进行简化、缩放、着色与仿真渲染。其余素材权利归原作者所有。">. Other assets belong to their respective creators.</span></p></details></div>
 </section>
 </main>
-<footer class="wrap"><a class="brand" href="./"><img src="mark.svg" width="26" height="26" alt="">Ego2Skill</a><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
+<footer class="wrap"><a class="brand" href="./"><img src="symbol.svg" width="26" height="26" alt="">Ego2Skill</a><a href="#top" data-zh="回到顶部 ↑">Back to top ↑</a></footer>
 </body></html>

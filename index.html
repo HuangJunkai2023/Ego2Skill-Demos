@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ego2Skill — Dexterous manipulation from human demonstrations</title>
-<meta name="description" content="Watch a simulated five-finger hand sort objects, recover missed grasps and respond to a changing scene. A robotics project by Junkai Huang.">
+<meta name="description" content="Watch a five-finger robot hand close a leaking tap and deliver two parcels in simulation. Compare three decision settings on matched layouts. A project by Junkai Huang.">
 <meta property="og:title" content="Ego2Skill — Dexterous manipulation in simulation">
-<meta property="og:image" content="https://huangjunkai2023.github.io/Ego2Skill-Demos/media/parcel/transfer.jpg">
-<meta name="theme-color" content="#f8f8f5">
+<meta property="og:image" content="https://huangjunkai2023.github.io/Ego2Skill-Demos/media/screening/delivery.jpg">
+<meta name="theme-color" content="#080c11">
 <link rel="icon" href="symbol.svg">
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/parcel/transfer.jpg" as="image">
+<link rel="preload" href="media/screening/pair.jpg" as="image">
 <link rel="stylesheet" href="showcase.css?v=51">
 <link rel="stylesheet" href="parcel.css?v=50">
 <link rel="stylesheet" href="benchmark.css?v=50">
@@ -20,19 +20,32 @@
 <link rel="stylesheet" href="lid.css?v=2">
 <link rel="stylesheet" href="moments.css?v=1">
 <script defer src="evidence.js?v=50"></script>
-<script defer src="showcase.js?v=51"></script>
+<script defer src="showcase.js?v=75"></script>
 <script defer src="parcel-data.js?v=50"></script>
-<script defer src="parcel.js?v=50"></script>
+<script defer src="parcel.js?v=75"></script>
 <script defer src="parcel-trials.js?v=50"></script>
 <script defer src="benchmark.js?v=50"></script>
 <script defer src="paired-results.js?v=2"></script>
 <script defer src="paired.js?v=2"></script>
 <script defer src="reach.js?v=1"></script>
 <script defer src="media/parcel/heights.js?v=51"></script>
-<script defer src="matched.js?v=52"></script>
+<script defer src="matched.js?v=75"></script>
 <script defer src="media/lid/opening.js?v=1"></script>
 <script defer src="lid.js?v=4"></script>
 <script defer src="moments.js?v=1"></script>
+<link rel="stylesheet" href="screening.css?v=75">
+<script defer src="decisions.js?v=75"></script>
+<script defer src="highlights.js?v=75"></script>
+<script defer src="wall.js?v=75"></script>
+<script defer src="screening.js?v=75"></script>
+<link rel="stylesheet" href="lookup.css?v=75">
+<script defer src="media/lookup/replay.js?v=75"></script>
+<script defer src="lookup.js?v=75"></script>
+<link rel="stylesheet" href="commands.css?v=75">
+<script defer src="replays.js"></script>
+<script defer src="media/commands/language.js"></script>
+<script defer src="commands.js?v=75"></script>
+<link rel="stylesheet" href="dark.css?v=75">
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -42,25 +55,208 @@
 <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></symbol>
 <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
 <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 </svg>
-<header><div class="wrap mast">
-<a href="#top" class="brand"><img width="34" height="34" src="symbol.svg" alt="">Ego2Skill</a>
-<nav><a href="#demos" data-z="演示">Demos</a><a href="#benchmark" data-z="成果">Results</a><a href="#parcel" data-z="双视角">Replays</a><a class="lidNav" href="#mechanism" data-z="踏板实验">Pedal test</a><a href="experiments.html#results" data-archive><span data-z="实验数据">Experiments</span><svg><use href="#north"/></svg></a></nav>
+<header><div class="screenWidth mast">
+<a href="#top" class="brand"><svg class="palm" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 17V7m8 9V3m8 14V7m7 8v8l-9 12H15L4 21v-6"/><circle cx="20" cy="25" r="4"/></svg><span data-z="黄俊凯">Junkai Huang</span></a>
+<nav id="siteNav"><a href="#demos" data-z="视频墙">Demos</a><a href="#matched" data-z="智能体对照">Agent comparison</a><a href="#complete" data-z="完整任务">Full run</a><a href="#commands" data-z="分拣指令">Instructions</a><a href="#lookup" data-z="在线查手册">Lookup</a><a href="#results" data-z="实验结果">Results</a><a href="experiments.html#results" data-archive><span data-z="实验档案">Archive</span><svg><use href="#north"/></svg></a></nav>
 <button id="lang" aria-label="切换到中文"><span>EN</span><i></i><span lang="zh-CN">中文</span></button>
+<button id="menuToggle" type="button" aria-label="Menu" aria-controls="siteNav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
 </div></header>
 <main>
-<section class="wrap" id="demos">
-<div class="feature">
-<div class="intro">
-<h1>Ego<span>2</span>Skill</h1>
-<p class="subtitle" data-z="从人手示范到灵巧操作">From human demonstrations to dexterous manipulation</p>
-<p class="lead" data-z="一句指令，让仿真中的五指机械手抓取、搬运和放置物体。看它关掉水龙头、把纸箱送到干燥的垫子上，再看一次抓空后它怎样重新尝试。">A simulated five-finger hand follows instructions to pick, carry and place objects. Watch it turn off a tap, move a carton onto a dry mat and try again after a missed grasp.</p>
-<p class="author"><span data-z="黄俊凯">Junkai Huang</span><span data-z="仿真研究">Simulation study</span></p>
-<div class="actions"><a class="button" href="#parcel"><svg><use href="#play"/></svg><span data-z="看抓空后的重试">Watch the retry</span></a><a href="#benchmark"><span data-z="看 90 局对照">90-trial study</span><svg><use href="#down"/></svg></a></div>
+<section class="screening" id="demos" aria-labelledby="siteTitle">
+<div class="screenWidth">
+<div class="bill">
+<h1 id="siteTitle">Ego<span>2</span>Skill</h1>
+<div>
+<p data-z="从第一视角的人手示范，到能听懂指令的五指机械手。">From first-person demonstrations to a five-finger robot hand that follows instructions.</p>
+<p id="wallSummary" data-z="仿真精选片段 · 点选任一画面回放">Selected simulations · Choose a view to replay</p>
 </div>
+</div>
+<div id="wall">
+<a class="screen" id="screenPair" href="#complete" data-start="0">
+<video poster="media/screening/pair.jpg" src="media/screening/pair.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span class="timecode" aria-hidden="true"><small>1×</small><small id="sourceClock">00:30.25</small></span>
+<span><svg><use href="#play"/></svg><b data-z="规则组实录 · 两件送达">Rules · Both delivered</b><em>100/100</em></span>
+</a>
+<a class="screen" id="screenSort" href="#library" data-film="studio">
+<video poster="media/screening/sort.jpg" src="media/screening/sort.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="分拣 · 轨迹重绘">Sorting · replay</b></span>
+</a>
+<a class="screen" id="screenDesk" href="#library" data-film="office">
+<video poster="media/screening/desk.jpg" src="media/screening/desk.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="双臂演示 · 2 倍速">Two arms · 2×</b></span>
+</a>
+<a class="screen" id="screenHand" href="#complete" data-start="21.5">
+<video poster="media/screening/hand.jpg" src="media/screening/hand.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="腕部视角">Wrist camera</b></span>
+</a>
+<a class="screen" id="screenGrasp" href="#library" data-film="regrasp">
+<video poster="media/screening/grasp.jpg" src="media/screening/grasp.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="圆柱重抓 · 约 5 倍速">Regrasp · ~5×</b></span>
+</a>
+</div>
+<div class="boardControl">
+<div class="wallTools">
+<button id="wallPlay" type="button"><svg><use href="#play"/></svg><span data-z="播放视频墙">Play all views</span></button>
+<div class="wallPager" id="wallPager" hidden>
+<button id="wallPrev" type="button" aria-label="Previous five videos"><svg><use href="#arrow"/></svg></button>
+<output id="wallPage"></output>
+<button id="wallNext" type="button" aria-label="Next five videos"><svg><use href="#arrow"/></svg></button>
+</div>
+</div>
+<a class="premiere" href="#complete" data-start="0" data-replay="recover"><svg><use href="#play"/></svg><span data-z="看重抓演示 · 双机位">Recovery demo · Two views</span><time>1:11</time></a>
+<a href="#matched"><span data-z="对比三个决策组">Compare agents</span><svg><use href="#down"/></svg></a>
+</div>
+</div>
+</section>
+
+<dialog id="projection" aria-labelledby="projectTitle" aria-describedby="projectSource">
+<div class="projectTop">
+<h2 id="projectTitle"></h2>
+<button id="projectClose" type="button" aria-label="Close" autofocus><svg><use href="#plus"/></svg></button>
+</div>
+<div class="projectScreen">
+<video controls playsinline preload="none" id="projectFilm" muted></video>
+</div>
+<div class="projectSpan">
+<p id="projectSource"></p>
+<output id="projectClock" aria-live="off"></output>
+</div>
+<div class="projectControls">
+<button type="button" id="projectPrev"><svg><use href="#arrow"/></svg><span data-z="上一段">Previous</span></button>
+<a id="projectDirect" class="link"><span data-z="打开片段">Open clip</span><svg><use href="#north"/></svg></a>
+<button type="button" id="projectNext"><span data-z="下一段">Next</span><svg><use href="#arrow"/></svg></button>
+</div>
+</dialog>
+<section class="wrap block" id="matched" aria-labelledby="matchedTitle" hidden>
+<div class="heading"><h2 id="matchedTitle" data-z="同一布局，三种决策">Same scene, three decisions</h2>
+<a class="link" id="gridOpen" href="media/parcel/scene02.mp4"><span data-z="打开高清原片">Open HD recording</span><svg><use href="#north"/></svg></a></div>
+<p class="pairedContext" data-z="第一轮实验只交付纸箱。三组面对相同的布局，比较一次看图和允许重规划能否超过固定规则。">In the first study the hand attempted just the carton. The same layout puts a single visual decision and the option to replan up against fixed rules.</p>
+<div class="gridBar">
+<div class="tabs" id="gridClips" role="group" aria-label="Layout"><button type="button" data-case="2" aria-pressed="true" data-z="场景 02 · 搬运中滑落">02 · Lost in transit</button><button type="button" data-case="15" aria-pressed="false" data-z="场景 15 · 松手前停下">15 · Stopped before release</button></div>
+<a href="#benchmark" class="link" id="gridRow"><span data-z="查看同一布局的六局得分">See all six scores</span><svg><use href="#north"/></svg></a>
+</div>
+<p class="prose" id="gridStory"></p>
+<div id="triptych">
+<div class="gridBar gridLabel"><span data-z="上排为外部相机，下排为腕部相机。点组名放大。">Scene above, wrist below. Select a group to enlarge it.</span><button id="gridAll" type="button" data-z="三组并排" aria-pressed="true">Show all three</button></div>
+<div id="gridScores" role="group" aria-label="Focus on one run">
+<button type="button" data-arm="A"><span>A <b data-z="固定规则">Rules</b></span><strong></strong></button>
+<button type="button" data-arm="B"><span>B <b data-z="看图一次">Plan once</b></span><strong></strong></button>
+<button type="button" data-arm="C"><span>C <b data-z="可重规划">Can replan</b></span><strong></strong></button>
+</div>
+<div id="gridIntents"></div>
+<div id="gridCrop"><video controls playsinline muted preload="none" id="gridFilm" src="media/parcel/scene02-web.mp4" poster="media/parcel/scene02.jpg" aria-label="Matched carton trials"></video><span id="gridWaiting" role="status" hidden data-z="正在缓冲…">Buffering…</span></div>
+<div class="gridTransport">
+<button id="gridToggle" type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
+<time id="gridTime"></time><input id="gridScrub" type="range" min="0" max="659" step="1" value="0" aria-label="Playback position">
+<button id="gridQuality" type="button" aria-label="High definition" aria-pressed="false">HD</button>
+<button id="gridSlow" type="button" aria-pressed="false">0.5×</button>
+<button id="gridExpand" type="button" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+</div>
+<p id="gridError" class="filmError" hidden><span data-z="未能加载录像。">The video did not load.</span> <button data-z="重新加载">Reload</button></p>
+</div>
+<div id="gridLifts"></div>
+<div class="gridBar gridJump"><span data-z="各组纸箱相对关阀结束时的高度">Carton height relative to shutoff</span><button id="gridMoment" type="button"></button></div>
+<p class="note" data-z="以上两例选自 90 局中的暂停计时组，特意选取结局不同的场景。各列从关阀结束时对齐，按仿真原速播放，展示搬运阶段。分数取自回合结束时。C 组在这两局都只决策了一次。">Two examples from the paused-clock trials, chosen for contrasting outcomes. Each column starts when the tap is off. The excerpts show transport at simulation speed. Scores come from the end of each run. Group C made only one decision in each example.</p>
+<p class="note" data-z="闭合度表示机械手计划收紧的相对程度，范围为 0 到 100%，不代表实测握力。等待时长包含通信时间。">Closure is the intended degree of finger closing, normalized from 0 to 100%. It does not measure force. Waiting time includes communication.</p>
+<div class="gripBlock" id="decisionChart" hidden>
+<div class="heading"><h3 data-z="59 次抓取选择">59 grasp choices</h3><div id="choiceTabs" class="tabs" role="group" aria-label="Clock">
+<button type="button" data-clock="all" aria-pressed="true" data-z="合并">Combined</button><button type="button" data-clock="offline" aria-pressed="false" data-z="暂停计时">Paused</button><button type="button" data-clock="realtime" aria-pressed="false" data-z="实时">Real time</button>
+</div></div>
+<p class="prose" data-z="每个点对应一次已执行的抓取。点选可查看该局的抓型、速度与原生得分。30 局关阀时提前终止，另有 1 局决策超时，都没有发起抓取。">Each mark represents a grasp the hand attempted. Select one to inspect grip, speed and score. Another 30 runs stopped during shutoff and one decision timed out before the grasp.</p>
+<div class="choiceLegend"><span><i class="choiceMark power win"></i><b data-z="包握">Power grip</b></span><span><i class="choiceMark pinch win"></i><b data-z="捏取">Pinch</b></span><span><i class="choiceMark power win"></i><b data-z="实心为干燥交付">Filled · delivered dry</b></span><span><i class="choiceMark power"></i><b data-z="空心为未交付">Hollow · missed</b></span></div>
+<div id="choicePane"></div><div id="choiceRead" aria-live="polite"></div><div id="choiceMove"><button type="button" data-z="上一次选择">Previous choice</button><button type="button" data-z="下一次选择">Next choice</button></div>
+<div class="gridBar"><p class="note" data-z="各组自行选择抓型与闭合度，这张图无法单独证明哪种握法更好。">The groups chose their own grips and closure levels, so the chart cannot isolate the effect of grip choice.</p><a class="link" href="#benchmark"><span data-z="查看首轮 90 局">Explore all 90 runs</span><svg><use href="#down"/></svg></a></div>
+</div>
+</section>
+<section id="complete" class="showBlue" aria-labelledby="completeTitle">
+<div class="wrap block">
+<div class="heading">
+<h2 id="completeTitle" data-z="先关水，再把两件包裹送到干处。">Stop the leak. Keep both parcels dry.</h2>
+<a id="dualOpen" href="media/screening/delivery.mp4" class="link"><span data-z="打开双机位录像">Open recording</span><svg><use href="#north"/></svg></a>
+</div>
+<div id="runCases" class="tabs" role="group" aria-label="Full run">
+<button type="button" data-run="recover" data-z="抓空后重规划">Recover from a miss</button>
+<button type="button" data-run="replan" data-z="看图两次">Two visual decisions</button>
+<button type="button" data-run="delivery" data-z="固定规则">Fixed rules</button>
+</div>
+<p class="runMeta" id="runMeta"></p>
+<p class="prose" id="caseIntro" aria-live="polite"></p>
+<div id="callTrack" role="group" hidden></div>
+<div class="pairProjector" id="dualRun">
+<div id="pairLayout" role="group" aria-label="Camera">
+<button type="button" data-angle="both" aria-pressed="true" data-z="双机位">Both cameras</button>
+<button type="button" data-angle="scene" aria-pressed="false" data-z="外部相机">Scene</button>
+<button type="button" data-angle="wrist" aria-pressed="false" data-z="腕部相机">Wrist</button>
+<output id="runNow"></output>
+</div>
+<div class="pairMask"><span class="movieBusy" id="dualBusy" role="status" data-z="正在加载…" hidden>Buffering…</span><video id="dualMovie" controls muted playsinline preload="none" src="media/screening/delivery.mp4" poster="media/screening/delivery.jpg" aria-label="Full tap and delivery run, scene and wrist"></video></div>
+<div id="dualError" class="projectorError" hidden><span data-z="录像加载失败。">Recording unavailable.</span><button type="button" data-z="重新加载">Reload</button></div>
+<div class="gridTransport" id="dualControl" hidden>
+<button id="dualPlay" type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
+<time id="dualClock">0:00 / 0:54</time>
+<input type="range" min="0" max="1086" step="1" id="dualRange" value="0" aria-label="Frame">
+<button type="button" id="dualSpeed">1×</button>
+<button type="button" id="dualWide" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+</div>
+</div>
+<div id="deliveryTimeline" role="group" aria-label="Recorded scenes"></div>
+<p class="note" id="clockNote" data-z="横轴为仿真时间。模型思考与机械手动作可以同时进行，等待新指令时仿真暂停。回复耗时按实际经过的时间统计。闭合度是请求值，不代表实测握力。">The footage follows simulation time. The hand can move while the model thinks. Simulation pauses when it needs the next answer. Response times use wall time. Closure describes intended hand movement. The percentage does not measure force.</p>
+<div class="finalRead">
+<p><b data-z="本局原生得分">Score for this run</b> <strong>100<span>/100</span></strong></p>
+<p data-z="本地 RUABench 漏水任务。关阀、纸箱送上白垫、扁包送上蓝垫，而且两件都保持干燥。原生评分在扁包松手时确认通过。这里展示三个开发样例，均不计入正式对照。">The tap is off. The carton is on the ivory mat and the mailer is on the blue mat, both dry. The local RUABench simulation awarded full credit during the final release. These three development examples are separate from the scored comparisons.</p>
+</div>
+</div>
+</section>
+<section class="wrap block" id="retake" aria-labelledby="retakeTitle">
+<div class="heading"><h2 id="retakeTitle" data-z="最后一件，差了 50 分。">The last parcel was worth 50 points.</h2>
+<a class="link" id="retakeOpen" href="media/screening/mailer.mp4"><span data-z="打开并排录像">Open side by side</span><svg><use href="#north"/></svg></a></div>
+<div id="retakeCases" class="tabs" role="group" aria-label="Mailer comparison">
+<button type="button" data-repeat="closure" data-z="视觉决策 · 扁包落水">Visual plan · wet mailer</button>
+<button type="button" data-repeat="mailer" data-z="固定规则 · 提前停止">Fixed rules · early stop</button>
+</div>
+<p class="prose" id="retakeIntro" aria-live="polite"></p>
+<div class="retakeLabels"><p><span id="retakeBefore"></span><b>50<small>/100</small></b></p>
+<p><span id="retakeAfter"></span><b>100<small>/100</small></b></p></div>
+<div class="retakeMonitor"><video id="retakeFilm" playsinline muted controls preload="none" poster="media/screening/mailer.jpg" src="media/screening/mailer.mp4" aria-label="Matching views of the two mailer runs"></video>
+<span id="retakeFreeze" hidden data-z="回合结束 · 定格">Ended · last frame</span></div>
+<div class="retakeTools"><button type="button" class="button" id="retakeStart"><svg><use href="#play"/></svg><span data-z="从试抬处开始看">Jump to the lift</span></button>
+<p class="note" id="retakeNote"></p></div>
+</section>
+<section class="wrap block" id="commands" hidden aria-labelledby="commandsTitle">
+<div class="heading">
+<h2 id="commandsTitle" data-z="换一句指令，看它怎么做。">Change the instruction.</h2>
+<a class="link" href="experiments.html#agents" data-archive><span data-z="查看 20 组逐局对照">All 20 paired results</span><svg><use href="#north"/></svg></a>
+</div>
+<p class="prose" data-z="选一条分拣指令，回放对应的仿真。交换抓取顺序、目的地和保持时长，观察机械手如何重新组合动作。">Choose a recorded sorting instruction. See how the hand combines the same movements in a different order, changes destinations and holds an object for a specified time.</p>
+<div class="cueSheet">
+<div class="cueFilm">
+<video id="cuePlayer" preload="none" controls muted playsinline poster="media/commands/07.jpg" src="media/task-07.mp4" aria-label="Sorting replay"></video>
+<div class="cueBar"><button id="cuePrev" type="button" aria-label="Previous recording"><svg><use href="#arrow"/></svg></button>
+<output id="cueTime"></output><button id="cueNext" type="button" aria-label="Next recording"><svg><use href="#arrow"/></svg></button></div>
+</div>
+<div class="cueRight">
+<p id="cueText" aria-live="polite"></p>
+<div id="cueButtons" role="group" aria-label="Choose a recorded request"></div>
+</div>
+</div>
+<div id="cueScores"></div>
+<p class="note" id="cueNote"></p>
+<div class="cueStudy"><div>
+<h3 data-z="同一张图，同一句指令">Same image, same request</h3>
+<p class="prose" data-z="两位智能体分别回答相同的 20 条分拣指令。Astra 首次完成 20 条，千问首次完成 9 条，允许执行前重答一次后达到 19 条。">Both agents received the same 20 sorting requests. Astra completed all 20 on the first answer. Qwen completed nine on the first answer and 19 with one extra answer allowed before motion.</p>
+<p class="note" data-z="只有方块和圆柱。16 个新布局，4 个复测布局。这里比较的是执行前的回答，与上方漏水任务的在线重规划分开统计。">Cube and cylinder only. Sixteen new layouts and four retests. These counts concern replies before motion, separate from the leak-response study.</p></div>
+<div id="cueChart"></div>
+</div>
+</section>
+<section id="library" class="block wrap" aria-labelledby="filmHeading">
+<div class="heading"><h2 id="filmHeading" data-z="还能做什么？">More tasks, more viewpoints</h2>
+<a class="link" href="#runs"><span data-z="看场景突变的实录">Watch a scene change</span><svg><use href="#down"/></svg></a></div>
+<div class="filmShelf">
 <div class="cinema" id="cinema">
-<video id="hero" muted playsinline preload="metadata" poster="media/parcel/transfer.jpg" src="media/parcel/transfer.mp4" aria-label="Carton delivery in simulation" controls></video>
+<video id="hero" muted playsinline preload="none" poster="media/parcel/transfer.jpg" src="media/parcel/transfer.mp4" aria-label="Carton delivery in simulation" controls></video>
 <div class="badge"><i></i><span id="filmName">Carton delivery</span></div>
 <div id="controls" class="controls" hidden>
 <div class="transport"><button id="toggle" aria-label="Play"><svg><use href="#play"/></svg></button>
@@ -72,17 +268,87 @@
 </div>
 <div class="error" hidden><button data-z="重新加载视频">Reload video</button></div>
 </div>
-</div>
 <div id="gallery">
-<div class="section-line"><h2 data-z="精选演示">Selected demos</h2><span id="filmNote"></span></div>
+<div class="section-line"><h3 data-z="选一段演示">Pick a recording</h3><span id="filmNote"></span></div>
 <div id="strip"></div>
 <div class="story"><span id="filmDetail" aria-live="polite"></span><a id="source" href="media/parcel/transfer.mp4"><span data-z="打开视频">Open video</span><svg><use href="#north"/></svg></a></div>
 </div>
+</div>
+</section>
+<div class="wrap retryShortcut"><a href="#parcel" id="watchRetry" class="link"><svg><use href="#play"/></svg><span data-z="看抓空后怎样重新尝试">Watch the hand recover from a missed grasp</span></a></div>
+<section id="lookup" class="showBlue" aria-labelledby="learnTitle" hidden>
+<div class="wrap block">
+<div class="heading"><h2 id="learnTitle" data-z="压桶盖没用，下一步呢？">The lid stayed shut. What next?</h2>
+<a class="link" href="#mechanism"><span data-z="查看 54 次机构测试">See 54 mechanism tests</span><svg><use href="#down"/></svg></a></div>
+<p class="prose" data-z="仿真探头先压盖子，没有打开。系统在线查阅厂商说明书，结合已保存的视频证据，改按踏板。松开后，盖子又落了下来。">A simulated probe presses the lid without opening it. After consulting a manufacturer’s manual online and checking cached video evidence, the system tries the pedal. The lid rises, then falls when the probe lets go.</p>
+<div id="learnCases" role="group" aria-label="Experiment">
+<button type="button" data-record="live" aria-pressed="true"><img alt="" loading="lazy" width="192" height="108" src="media/lookup/live.jpg"><span data-z="在线查手册">Online manual</span></button>
+<button type="button" data-record="top" aria-pressed="false"><img alt="" loading="lazy" width="192" height="108" src="media/lookup/top.jpg"><span data-z="再压一次盖子">Repeat lid press</span></button>
+<button type="button" data-record="off" aria-pressed="false"><img alt="" loading="lazy" width="192" height="108" src="media/lookup/off.jpg"><span data-z="断开联动">Link off</span></button>
+<button type="button" data-record="second" aria-pressed="false"><img alt="" loading="lazy" width="192" height="108" src="media/lookup/second.jpg"><span data-z="换一款桶">Second bin</span></button>
+</div>
+<div id="learnStage">
+<div class="learnScene">
+<video id="learnFilm" muted playsinline controls preload="none" poster="media/lookup/live.jpg" src="media/lookup/live.mp4" aria-label="Probe and pedal replay"></video>
+<div class="learnEvent"><p id="learnEventName"></p><p id="learnEventText"></p></div>
+<div class="learnTracks">
+<div><p data-z="开盖角度">Lid angle</p><strong id="learnDeg"></strong><svg id="learnDegTrace" viewBox="0 0 270 56" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+<div><p data-z="探头载荷">Probe load</p><strong id="learnForce"></strong><svg id="learnForceTrace" viewBox="0 0 270 56" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+</div>
+</div>
+<div class="gridTransport" id="learnControl" hidden>
+<button id="learnPlay" type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
+<time id="learnClock"></time><input id="learnSeek" type="range" min="0" max="319" step="1" value="0" aria-label="Frame">
+<button id="learnSlow" type="button" aria-pressed="false">0.5×</button>
+<button id="learnWide" type="button" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
+</div>
+<div id="learnError" class="projectorError" hidden><span data-z="画面加载失败。">Video unavailable.</span><button type="button" data-z="重新加载">Reload</button></div>
+</div>
+<div class="learnLinks">
+<button type="button" class="link" id="learnJump"><svg><use href="#play"/></svg><span data-z="看第二次尝试">Watch the second attempt</span></button>
+<a class="link" id="learnOpen" href="media/lookup/live.mp4"><span data-z="打开纯视频">Open video</span><svg><use href="#north"/></svg></a>
+</div>
+<div class="lookupData">
+<div><h3 data-z="探头接触到了，盖子就会开吗？">Does contact mean the lid opened?</h3>
+<p id="learnExplanation" aria-live="polite"></p>
+<p data-z="对比第二次按压。角度为持续按压阶段 0.5 秒内的中位数，载荷取第二次尝试的峰值。两款桶使用独立的探头仿真，未测试机械臂投放。">The chart compares the second attempts. Angle is the median over a half-second hold. Load is the peak during that attempt. These probe tests cover two simulated bins and do not test robotic disposal.</p>
+</div>
+<div id="lookupBars"></div>
+</div>
+<p class="note" data-z="画面按记录的仿真轨迹重新渲染。只有第一段在线查阅厂商手册，检索用时 12.246 秒，期间仿真暂停。本次没有在线下载或观看新视频。">Re-rendered from recorded simulation trajectories. Only the first replay used live manual retrieval, which took 12.246 seconds with the simulation paused. The video evidence came from a prior review.</p>
+<p class="lookupSources"><a class="link" href="https://cdn.shopify.com/s/files/1/0251/2162/0053/files/SOT-50-3_manual_V82.pdf?v=1733384418" data-z="厂商手册 · PDF">Manufacturer’s manual · PDF</a>
+<a class="link" href="#moments" data-z="实拍视频复核">Video review</a>
+<a class="link" id="learnCredits" href="credits.html#bin" data-z="桶模型与改动说明">Bin models and changes</a></p>
+</div>
+</section>
+<section class="block wrap" id="results">
+<div class="heading"><h2 data-z="各项能力的前后对比">What improved?</h2><a data-archive class="link" href="experiments.html#results"><span data-z="完整实验图表">All experiments</span><svg><use href="#north"/></svg></a></div>
+<div id="studyTabs" class="tabs"></div>
+<div class="evidence" aria-live="polite"><div><h3 id="testTitle"></h3><p id="testText"></p><p id="scopeText"></p></div>
+<div class="plot"><div id="legend"></div><div id="bars"></div></div></div>
+<details id="more"><summary><span data-z="样本、对照与局限">Samples, comparisons and limits</span><svg><use href="#plus"/></svg></summary>
+<div class="detail"><p id="caveat"></p><a id="data" class="link"><span data-z="查看数据">Inspect data</span><svg><use href="#north"/></svg></a></div></details>
+</section>
+<section class="dark" id="runs"><div class="wrap block">
+<div class="heading"><h2 data-z="中途发生变化，机械手怎么办？">When the scene changes</h2><span data-z="5 段完整实录">5 full recordings</span></div>
+<p class="prose" data-z="第一件物体放好后，测试会挪动第二件物体、让手指抓空，或挡住落点。两个同步视角展示机械手何时继续、何时停下。">Once the first object is in place, the test shifts the next object, interrupts the grasp or blocks the destination. Two cameras show when the hand continues and when it stops.</p>
+<div class="tabs" id="runTabs"></div>
+<video id="run" controls muted playsinline preload="none" poster="media/runs/move.jpg" src="media/runs/move.mp4" aria-label="Full simulation recording"></video>
+<blockquote id="prompt"></blockquote>
+<div class="runInfo"><div><h3 id="runTitle"></h3><p id="description"></p></div><button id="event"><svg><use href="#play"/></svg><span></span></button></div>
+<p class="note" data-z="保留完整动作与原始仿真时钟。提示卡会短暂停帧。变化由测试程序注入，机械手没有重置。">Full action sequences at simulation speed. Event cards briefly freeze the frame. The test introduces each change without resetting the robot.</p>
+</div></section>
+<section class="block wrap" id="compare">
+<div class="heading"><h2 data-z="同一物体，两种结果">Two grips, one object</h2><div class="tabs" id="pairs"></div></div>
+<div class="sides"><figure><video id="before" muted playsinline preload="none" poster="media/cup-before.jpg" src="media/cup-before.mp4"></video><figcaption></figcaption></figure>
+<figure><video id="after" muted playsinline preload="none" poster="media/cup.jpg" src="media/cup.mp4"></video><figcaption></figcaption></figure></div>
+<div class="dual"><button id="sync" class="button"><svg><use href="#play"/></svg><span data-z="同步播放">Play together</span></button><input id="pairSeek" type="range" min="0" max="1000" value="0" aria-label="Seek both videos"><time id="pairClock">0:00</time></div>
+<p class="note" data-z="精选仿真案例，原回放约为 5 倍速。下方的实验档案包含独立批次的汇总和失败样本。">Selected simulation examples at about 5× speed. The experiment archive includes separate evaluation batches and failures.</p>
 </section>
 <section class="wrap block" id="benchmark" hidden aria-labelledby="benchTitle">
 <div class="heading">
-<h2 id="benchTitle" data-z="三种决策，分别送达了多少次？">Which decisions led to delivery?</h2>
-<a class="link" id="trialDownload" href="parcel-trials.csv" download><span data-z="下载 90 局记录">Download all 90 trials</span><svg><use href="#down"/></svg></a>
+<h2 id="benchTitle" data-z="首轮 90 局只尝试了纸箱交付">First study · 90 runs with one carton</h2>
+<a class="link" id="trialDownload" href="parcel-trials.csv" download><span data-z="下载首轮 90 局记录">Download all 90 trials</span><svg><use href="#down"/></svg></a>
 </div>
 <p class="prose" id="benchIntro"></p>
 <a class="link" id="rtLink" href="#retest" hidden><span data-z="查看关阀动作复测">Compare the shutoff replays</span><svg><use href="#down"/></svg></a>
@@ -101,36 +367,8 @@
 <div id="paired"></div>
 <p class="note" id="measurement"></p>
 </details>
+<a class="link studyReturn" href="#complete"><span data-z="看后续双包裹完整任务开发样例">Watch later development runs with both parcels</span><svg><use href="#north"/></svg></a>
 <p class="note" data-z="RUABench 模拟漏水任务 D-LEAK-02-DEX，本地评测。每一组先按固定流程关阀，再尝试交付棕色纸箱。完整任务还需要将浅色扁包送到蓝垫上。">Local RUABench simulation, D-LEAK-02-DEX. Every run starts with a fixed shutoff and attempts to deliver the brown carton. The full task also requires moving the pale parcel to the blue mat.</p>
-</section>
-<section class="wrap block" id="matched" aria-labelledby="matchedTitle" hidden>
-<div class="heading"><h2 id="matchedTitle" data-z="同一场景，三种决策">One layout, three decisions</h2>
-<a class="link" id="gridOpen" href="media/parcel/scene02.mp4"><span data-z="打开高清原片">Open HD recording</span><svg><use href="#north"/></svg></a></div>
-<div class="gridBar">
-<div class="tabs" id="gridClips" role="group" aria-label="Layout"><button type="button" data-case="2" aria-pressed="true" data-z="场景 02 · 搬运中滑落">02 · Lost in transit</button><button type="button" data-case="15" aria-pressed="false" data-z="场景 15 · 松手前停下">15 · Stopped before release</button></div>
-<a href="#benchmark" class="link" id="gridRow"><span data-z="在上表中查看这六局">See all six scores for this layout</span><svg><use href="#north"/></svg></a>
-</div>
-<p class="prose" id="gridStory"></p>
-<div id="triptych">
-<div class="gridBar gridLabel"><span data-z="上排为外部相机，下排为腕部相机。点组名放大。">Scene above, wrist below. Select a group to enlarge it.</span><button id="gridAll" type="button" data-z="三组并排" aria-pressed="true">Show all three</button></div>
-<div id="gridScores" role="group" aria-label="Focus on one run">
-<button type="button" data-arm="A"><span>A <b data-z="固定规则">Rules</b></span><strong></strong></button>
-<button type="button" data-arm="B"><span>B <b data-z="看图一次">Plan once</b></span><strong></strong></button>
-<button type="button" data-arm="C"><span>C <b data-z="可重规划">Can replan</b></span><strong></strong></button>
-</div>
-<div id="gridCrop"><video controls playsinline muted preload="none" id="gridFilm" src="media/parcel/scene02-web.mp4" poster="media/parcel/scene02.jpg" aria-label="Matched carton trials"></video><span id="gridWaiting" role="status" hidden data-z="正在缓冲…">Buffering…</span></div>
-<div class="gridTransport">
-<button id="gridToggle" type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
-<time id="gridTime"></time><input id="gridScrub" type="range" min="0" max="659" step="1" value="0" aria-label="Playback position">
-<button id="gridQuality" type="button" aria-label="High definition" aria-pressed="false">HD</button>
-<button id="gridSlow" type="button" aria-pressed="false">0.5×</button>
-<button id="gridExpand" type="button" aria-label="Fullscreen"><svg><use href="#expand"/></svg></button>
-</div>
-<p id="gridError" class="filmError" hidden><span data-z="未能加载录像。">The video did not load.</span> <button data-z="重新加载">Reload</button></p>
-</div>
-<div id="gridLifts"></div>
-<div class="gridBar gridJump"><span data-z="各组纸箱相对关阀结束时的高度">Carton height relative to shutoff</span><button id="gridMoment" type="button"></button></div>
-<p class="note" data-z="以上两例选自 90 局中的暂停计时组，特意选取结局不同的场景。各列从关阀结束时对齐，按仿真原速播放，展示搬运阶段。分数取自回合结束时。C 组在这两局都只决策了一次。">Two examples from the paused-clock trials, chosen for contrasting outcomes. Each column starts when the tap is off. The excerpts show transport at simulation speed. Scores come from the end of each run. Group C made only one decision in each example.</p>
 </section>
 <section class="block wrap" id="retest" aria-labelledby="retestTitle" hidden>
 <div class="heading">
@@ -235,30 +473,6 @@
 <p class="note" data-z="两个规则组开发回合，从关阀结束时对齐，原速播放。两次均未投递浅色扁包。这组案例单独展示，不计入 90 局对照。">Two development runs with rule-based decisions, synchronized at shutoff and played at 1×. The pale parcel stays put in both runs. These examples are separate from the 90 trials.</p>
 </details>
 </section>
-<section class="block wrap" id="results">
-<div class="heading"><h2 data-z="各项能力的前后对比">What improved?</h2><a data-archive class="link" href="experiments.html#results"><span data-z="完整实验图表">All experiments</span><svg><use href="#north"/></svg></a></div>
-<div id="studyTabs" class="tabs"></div>
-<div class="evidence" aria-live="polite"><div><h3 id="testTitle"></h3><p id="testText"></p><p id="scopeText"></p></div>
-<div class="plot"><div id="legend"></div><div id="bars"></div></div></div>
-<details id="more"><summary><span data-z="样本、对照与局限">Samples, comparisons and limits</span><svg><use href="#plus"/></svg></summary>
-<div class="detail"><p id="caveat"></p><a id="data" class="link"><span data-z="查看数据">Inspect data</span><svg><use href="#north"/></svg></a></div></details>
-</section>
-<section class="dark" id="runs"><div class="wrap block">
-<div class="heading"><h2 data-z="中途发生变化，机械手怎么办？">When the scene changes</h2><span data-z="5 段完整实录">5 full recordings</span></div>
-<p class="prose" data-z="第一件物体放好后，测试会挪动第二件物体、让手指抓空，或挡住落点。两个同步视角展示机械手何时继续、何时停下。">Once the first object is in place, the test shifts the next object, interrupts the grasp or blocks the destination. Two cameras show when the hand continues and when it stops.</p>
-<div class="tabs" id="runTabs"></div>
-<video id="run" controls muted playsinline preload="metadata" poster="media/runs/move.jpg" src="media/runs/move.mp4" aria-label="Full simulation recording"></video>
-<blockquote id="prompt"></blockquote>
-<div class="runInfo"><div><h3 id="runTitle"></h3><p id="description"></p></div><button id="event"><svg><use href="#play"/></svg><span></span></button></div>
-<p class="note" data-z="保留完整动作与原始仿真时钟。提示卡会短暂停帧。变化由测试程序注入，机械手没有重置。">Full action sequences at simulation speed. Event cards briefly freeze the frame. The test introduces each change without resetting the robot.</p>
-</div></section>
-<section class="block wrap" id="compare">
-<div class="heading"><h2 data-z="同一物体，两种结果">Two grips, one object</h2><div class="tabs" id="pairs"></div></div>
-<div class="sides"><figure><video id="before" muted playsinline preload="none" poster="media/cup-before.jpg" src="media/cup-before.mp4"></video><figcaption></figcaption></figure>
-<figure><video id="after" muted playsinline preload="none" poster="media/cup.jpg" src="media/cup.mp4"></video><figcaption></figcaption></figure></div>
-<div class="dual"><button id="sync" class="button"><svg><use href="#play"/></svg><span data-z="同步播放">Play together</span></button><input id="pairSeek" type="range" min="0" max="1000" value="0" aria-label="Seek both videos"><time id="pairClock">0:00</time></div>
-<p class="note" data-z="精选仿真案例，原回放约为 5 倍速。下方的实验档案包含独立批次的汇总和失败样本。">Selected simulation examples at about 5× speed. The experiment archive includes separate evaluation batches and failures.</p>
-</section>
 <section class="wrap block" id="mechanism" aria-labelledby="lidTitle" hidden>
 <div class="heading">
 <h2 id="lidTitle" data-z="按踏板能开盖吗？">What opens the lid?</h2>
@@ -358,7 +572,7 @@
 <h2 data-z="项目与验证范围">About the project</h2>
 <div class="scope-grid">
 <div><p data-z="Ego2Skill 从第一视角的人手示范中提取抓取、保持、搬运和释放动作，把这些动作交给五指机械手，再用自然语言指定操作顺序、等待时长和目的地。">Ego2Skill takes grasping, holding, carrying and releasing from first-person human demonstrations and adapts them to a five-finger hand. Language instructions set the order, the wait time and where to put each object.</p>
-<p data-z="所有演示均来自仿真，尚未经过真机验证。纸箱实验聚焦关阀后如何搬运一件包裹。办公演示使用预设动作顺序与已知位置。">All demonstrations are simulated. The system has yet to be tested on hardware. The carton trials focus on one delivery after the tap closes. The office sequence uses a fixed order and known locations.</p></div>
+<p data-z="所有演示均来自仿真，尚未经过真机验证。第一轮对照只尝试了纸箱交付，完整任务还要求交付扁包。办公演示使用预设动作顺序与已知位置。">All demonstrations are simulated. The system has yet to be tested on hardware. The first study tested the carton alone. The full task also requires the mailer. The office sequence uses a fixed order and known locations.</p></div>
 <div class="sources"><a class="link" href="#moments"><span data-z="47 段录像选片对照">47 video selections</span><svg><use href="#down"/></svg></a><a class="link" href="#mechanism"><span data-z="踏板开盖实验">Pedal and lid study</span><svg><use href="#down"/></svg></a><a class="link" href="#runs"><span data-z="5 段场景变化实录">Five scene-change replays</span><svg><use href="#down"/></svg></a><a class="link" data-archive href="experiments.html#agents"><span data-z="20 组智能体对照与回放">20 paired agent trials</span><svg><use href="#north"/></svg></a>
 <a class="link" data-archive href="experiments.html#results"><span data-z="实验档案与数据下载">Experiment archive and data</span><svg><use href="#north"/></svg></a>
 <p data-z="示范和仿真资产来源">Demonstrations and simulation assets</p>

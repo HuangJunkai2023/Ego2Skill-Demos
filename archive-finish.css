@@ -1,0 +1,19 @@
+@font-face{font-family:Manrope;src:url(fonts/manrope.woff2) format("woff2");font-weight:400 800;font-display:swap}
+:root {--bg:#0b0f15;--text:#f0f5fb;--muted:#adb9c7;--sub:#a0aebf;--line:#2b333f;--mint:#95dfe9;scrollbar-color:#596874 #0b1017}
+body {font-family:Manrope,"Microsoft YaHei","PingFang SC",sans-serif}
+header {background:#080c11;border-bottom:1px solid #232d39;backdrop-filter:none}
+.brand {font-family:Manrope,"Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:-.035em}
+nav a[aria-current],nav a:hover {color:var(--mint)}
+::selection {background:var(--mint);color:#0a1016}
+:focus-visible {outline-color:var(--mint)}
+thead {background:#18212d}
+#language span,#language i,#language svg {color:#b2bfce}
+dialog {color-scheme:dark}
+@media(max-width:1050px) {
+ .bar .brand {font-size:19px}
+ .bar nav {gap:22px}
+}
+@media(max-width:850px) {
+ .bar nav {background:#0d121a}
+}
+h1,#close {font-family:Manrope,"Microsoft YaHei","PingFang SC",sans-serif}
