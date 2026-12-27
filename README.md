@@ -22,6 +22,10 @@ All robot scenes are simulated. The local RUABench examples below use the same t
 
 Scrub four simulated probe replays and switch conditions at the same instant. The full view, close-up and traces share the recorded timeline. Expand the comparison for 54 more tests on two bins. [Two presses](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#contact) reached the same peak force to two decimal places, but only one raised the lid. These are separate from the robot trials. The replays use the [projectsim by Kaedim bin](https://huggingface.co/datasets/projectsim/simready-assets/tree/eb84f166d4946dd875f78736f56cffb7770138f1/pedal_trash_can) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), with [changes to appearance, scene and linkage](https://huangjunkai2023.github.io/Ego2Skill-Demos/credits.html#bin).
 
+[When did the lid first open?](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#firstOpening) · [176 段仿真视频逐段对照](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#firstOpening)
+
+On the same 88 opening videos, the first choice fell within 0.20 seconds of the first opening in **45/88** cases before and **57/88** after the update, a gain of **13.6 percentage points**. Neither version picked a time in any of the other 88 videos. This measures timing in simulation videos. The study involved no robot actions.
+
 [Finding the moment a lid opens](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#moments) · [两秒选片复核](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#moments)
 
 Across the same 47 third-party videos, the full search found 35 clear examples. The first selection found 22 under the original readings and 24 on repeat review. The same AI assistant judged both rounds. Only derived outcomes appear here. The source recordings remain with [HumanoidDojo RW3](https://huggingface.co/datasets/HumanoidLab/HumanoidDojo/tree/3bab9ea32580505f18322ba97bb3046299e677cc/Humanoid-Real/maching/throw_trash_long_dis/30hz).

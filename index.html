@@ -49,6 +49,8 @@
 <link rel="stylesheet" href="two-parcels.css?v=6059fc451e51">
 <script defer src="two-parcels-data.js?v=68e15ff8fda6"></script>
 <script defer src="two-parcels.js?v=67e4ec649850"></script>
+<link rel="stylesheet" href="first-opening.css?v=2f24c38e9366">
+<script defer src="first-opening.js?v=ae12bdad14de"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -430,8 +432,41 @@
 </div>
 <p class="note" data-z="画面按记录的仿真轨迹重新渲染。只有第一段在线查阅厂商手册，检索用时 12.246 秒，期间仿真暂停。本次没有在线下载或观看新视频。">Re-rendered from recorded simulation trajectories. Only the first replay used live manual retrieval, which took 12.246 seconds with the simulation paused. The video evidence came from a prior review.</p>
 <p class="lookupSources"><a class="link" href="https://cdn.shopify.com/s/files/1/0251/2162/0053/files/SOT-50-3_manual_V82.pdf?v=1733384418" data-z="厂商手册 · PDF">Manufacturer’s manual · PDF</a>
-<a class="link" href="#moments" data-z="实拍视频复核">Video review</a>
+<a class="link" href="#firstOpening" data-z="176 段仿真视频定位">Timing on 176 simulated videos</a>
+<a class="link" href="#moments" data-z="47 段实拍视频复核">47 real videos</a>
 <a class="link" id="learnCredits" href="credits.html#bin" data-z="桶模型与改动说明">Bin models and changes</a></p>
+</div>
+</section>
+<section class="wrap block" id="firstOpening" aria-labelledby="openingTitle" hidden>
+<div class="openingSummary">
+<div class="openingCopy">
+<h2 id="openingTitle" data-z="第一次开盖，是哪一刻？">When did the lid first open?</h2>
+<p data-z="176 段仿真视频中，88 段有开盖动作。只看首选时刻，与第一次开盖相差不超过 0.20 秒算命中。">Of 176 simulated videos, 88 show a lid opening. Only the top pick counts. It must fall within 0.20 seconds of the first opening.</p>
+<div id="openingScores"></div>
+<p id="openingGain"></p>
+<p id="openingControls"></p>
+<p class="openingScope" data-z="这项测试只评估视频中的时刻定位，未测试机器人操作。">This test measures timing in videos. It did not test robot manipulation.</p>
+</div>
+<div class="openingChart">
+<div id="openingTabs" role="group">
+<button type="button" data-set="opening" aria-pressed="true" data-z="开盖 · 88 段">Lid opens · 88</button>
+<button type="button" data-set="other" aria-pressed="false" data-z="其他动作 · 88 段">Other actions · 88</button>
+</div>
+<p id="openingGuide" data-z="点选编号，对照同一段视频的两个首选时刻。">Choose a video number to compare the two picks.</p>
+<div id="openingGrid" role="group" aria-describedby="openingGuide"></div>
+<div id="openingLegend"></div>
+</div>
+</div>
+<div class="openingDetail">
+<div class="openingDescribe">
+<div class="openingNav">
+<button type="button" id="openingPrev"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<h3 id="openingNumber"></h3>
+<button type="button" id="openingNext"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+</div>
+<p id="openingReading" aria-live="polite" aria-atomic="true"></p>
+</div>
+<div id="openingTime"></div>
 </div>
 </section>
 <section class="block wrap" id="results">
