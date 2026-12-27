@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const films={"lift-table":{"movie":"media/closeup/lift-table.mp4?v=ad47356c793b","poster":"media/closeup/lift-table.jpg?v=45172892d608"},"lift-wrist":{"movie":"media/closeup/lift-wrist.mp4?v=509519f8d515","poster":"media/closeup/lift-wrist.jpg?v=153523c35a25"},"parcel-table":{"movie":"media/closeup/parcel-table.mp4?v=46ab15a96d37","poster":"media/closeup/parcel-table.jpg?v=4fb00b7a97fa"},"parcel-wrist":{"movie":"media/closeup/parcel-wrist.mp4?v=ffa96c51e9ba","poster":"media/closeup/parcel-wrist.jpg?v=0de3a5ea716d"}};
+const films={"lift-table":{"movie":"media/closeup/lift-table.mp4?v=ad47356c793b","poster":"media/closeup/lift-table.jpg?v=45172892d608"},"lift-wrist":{"movie":"media/closeup/lift-wrist.mp4?v=509519f8d515","poster":"media/closeup/lift-wrist.jpg?v=153523c35a25"},"parcel-table":{"movie":"media/closeup/parcel-table.mp4?v=46ab15a96d37","poster":"media/closeup/parcel-table.jpg?v=4fb00b7a97fa"},"parcel-wrist":{"movie":"media/closeup/parcel-wrist.mp4?v=ffa96c51e9ba","poster":"media/closeup/parcel-wrist.jpg?v=0de3a5ea716d"},"place-table":{"movie":"media/closeup/place-table.mp4?v=ff8c383f5fa0","poster":"media/closeup/place-table.jpg?v=244b6cb39175"},"place-wrist":{"movie":"media/closeup/place-wrist.mp4?v=1aa86687c26f","poster":"media/closeup/place-wrist.jpg?v=c20c9cab6f81"}};
 const $=id=>document.getElementById(id);
 const v=$('pair'), stage=$('stage'), player=$('player'), column=$('column');
 const ctx=column.getContext('2d',{alpha:false});
@@ -17,6 +17,28 @@ if(!q.has('lang')){
 const t=list=>list[zh?1:0];
 const fixed=[...document.querySelectorAll('[data-z]')].map(el=>[el,el.textContent]);
 const study={
+ place:{
+  title:['Is it safe to let go?','纸箱到了，能松手吗？'],
+  labels:[['Original','原方案'],['Extra check','补充复查']],
+  scores:[20,100],last:169,hold:169,start:[606,606],
+  sync:['Both clips start after the lift at 30.30 s. Commands matched through lowering, but the images differed. Scores cover the entire run.',
+        '第 30.30 秒，两局都已抬起纸箱。放置前的动作指令一致，关键画面不同。分数为整局最终得分。'],
+  scope:['Controlled completions on one familiar layout. Only the second paused pair scored differently. Both real-time pairs scored 100 on both sides. Their commands differed and neither pair repeated the two conflicts.',
+         '同一个已知布局，4 对里只有暂停计时的第二对分数不同。两对实时试验全部满分，指令有差异，均未再现两次连续冲突。图中统计受控完成局数。'],
+  counts:[3,4,4],
+  text:['Both hands carry the carton to the ivory pad. One keeps holding it. The other opens and withdraws, leaving the carton on the pad.',
+        '两只手都把纸箱送到白垫，一只仍夹着，另一只松手并撤开，纸箱留在垫上。'],
+  marks:[
+   [0,['Carry','运送'],['Both hands have lifted the carton. Now watch what happens when it reaches the ivory pad.',
+                       '两只手都已成功抬起纸箱。接下来，留意纸箱到达白垫后手指的动作。']],
+   [111,['Check 1','首次检查'],['At 35.85 s the views disagree. Neither run has confirmed the pad is supporting the carton.',
+                            '第 35.85 秒，两路画面的判断不一致。两局都还不能确认白垫是否已托住纸箱。']],
+   [115,['Check 2','再次检查'],['At 36.05 s the views still disagree. One hand stays closed. In the other run a closer look confirms support.',
+                            '第 36.05 秒，判断仍有冲突。原方案继续夹住纸箱，另一局补充复查后确认已放稳。']],
+   [130,['Release','松手'],['The second hand opens by 36.80 s and withdraws. The carton stays put. Later this run also delivers the flat parcel.',
+                            '第 36.80 秒，复查组已执行完松手动作。手撤开后，纸箱留在原位。后续还交付了扁包。']]
+  ]
+ },
  lift:{
   title:['Why stop with the box in hand?','纸箱已抬起，为什么停了？'],
   labels:[['Original','原方案'],['Extra check','补充复查']],
@@ -29,8 +51,8 @@ const study={
   text:['Both hands lift the carton. One stays still. The other carries it to the ivory mat and opens its fingers.',
         '两只手都抬起纸箱，一只停在原处，另一只把它送到白垫上，再张开手指。'],
   marks:[
-   [0,['Grasp','抓稳'],['Both hands follow the same commands through the lift. In the fixed view, watch the shadows under the boxes.',
-                         '两局从抓取到抬升的动作指令一致。请留意固定机位中纸箱下方的影子。']],
+   [0,['Grasp','抓稳'],['Both hands follow the same lift commands, but their camera images differ. Watch the shadows under the cartons.',
+                         '两局的抬升指令一致，关键画面不同。请留意固定机位中纸箱下方的影子。']],
    [48,['Recheck','复查'],['Two views disagreed at 33.70 and 33.85 s. The original run stopped moving. Only the second run checked both views again and confirmed the lift.',
                            '第 33.70 和 33.85 秒，两路画面的判断都不一致。原方案停止动作，另一局再核对两个视角，确认已抬起。']],
    [101,['Carry','搬运'],['One hand stays still. The other moves toward the ivory mat. The wrist view shows the box against the fingers.',
@@ -62,8 +84,8 @@ const study={
   ]
  }
 };
-const modes=['lift','parcel'], views=['table','wrist'];
-let kind=q.get('case')==='parcel'?'parcel':'lift';
+const modes=['lift','parcel','place'], views=['table','wrist'];
+let kind=modes.includes(q.get('case'))?q.get('case'):'lift';
 let view=q.get('view')==='wrist'?'wrist':'table';
 const data=()=>study[kind];
 const clip=n=>Math.min(data().last,Math.max(0,Math.round(Number(n)||0)));
@@ -107,7 +129,7 @@ function paint(n,announce=false){
  $('aClock').textContent=fmt(index+d.start[0])+' s';
  $('bClock').textContent=fmt(Math.min(index,d.hold)+d.start[1])+' s';
  $('cursor').value=String(index);
- $('cursor').setAttribute('aria-valuetext',fmt(index)+t([' seconds after grasp',' 秒，抓稳后']));
+ $('cursor').setAttribute('aria-valuetext',fmt(index)+t(kind==='place'?[' seconds after lift',' 秒，抬起后']:[' seconds after grasp',' 秒，抓稳后']));
  $('held').hidden=index<=d.hold;
  let current=0;
  for(let i=1;i<d.marks.length;i++)if(index>=d.marks[i][0])current=i;
@@ -149,6 +171,7 @@ function stopFrame(){
 }
 function localize(){
  const d=data();
+ $('recheckNote').hidden=kind==='parcel';
  document.documentElement.lang=zh?'zh-CN':'en';
  document.title=t(d.title)+' · Ego2Skill';
  for(const [el,en] of fixed)el.textContent=zh?el.dataset.z:en;
@@ -156,7 +179,7 @@ function localize(){
  $('results').href='index.html?lang='+(zh?'zh':'en')+'#pairResults';
  label('language',['切换中文','Switch to English']);
  label('camera',['Camera','机位']);label('selection',['Choose a replay','选择回放']);
- label('cursor',['Time after grasp','抓稳后经过时间']);label('pair',d.text);
+ label('cursor',kind==='place'?['Time after lift','抬起后经过时间']:['Time after grasp','抓稳后经过时间']);label('pair',d.text);
  label('before',['Previous frame','上一帧']);label('after',['Next frame','下一帧']);
  label('wide',['Toggle fullscreen','切换全屏']);label('chapters',['Jump to a frame','跳至关键帧']);
  label('fallback',['Link to this frame','此刻的链接']);

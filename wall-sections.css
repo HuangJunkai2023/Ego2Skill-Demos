@@ -117,3 +117,28 @@
  #controlSpread .duetLine {gap:2px}
  #controlSpread .duetCount {font-size:12px}
 }
+
+#reelBrand{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1 0 auto;max-width:none;margin:0}
+#reelLink{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;color:#98edd7;font-size:14px;font-weight:700;line-height:1.2;text-decoration:none}
+#reelLink svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.6}
+#reelLink:hover span{text-decoration:underline;text-underline-offset:4px}
+#reelLink:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+@media(min-width:1251px){#reelLink span:first-of-type{display:none}}
+@media(min-width:1720px){
+ #reelBrand{flex:0 0 50%;padding-right:7%}
+ #reelBrand h1{width:auto}
+}
+@media(max-width:1250px){
+ #reelLink span:last-of-type{display:none}
+ #reelLink{flex-direction:column;gap:5px;font-size:12px}
+}
+@media(min-width:681px) and (max-width:920px){
+ .bill:has(#reelBrand){gap:2.3vw}
+ #reelLink{font-size:11px}
+}
+@media(max-width:680px){
+ #reelLink{padding:3px 6px;font-size:13px}
+}
+@media(max-width:359px){
+ #reelLink{font-size:11px;padding-inline:0}
+}

@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d13">
-<title>Ego2Skill · Two deliveries, frame by frame</title>
-<meta name="description" content="Compare two pairs of simulated deliveries frame by frame. Why did one hand stop after a lift? Why did a slipped parcel still score 100?">
+<title>Ego2Skill · Deliveries, frame by frame</title>
+<meta name="description" content="Compare three pairs of simulated deliveries frame by frame. Why did one hand stop after a lift? Why did a slipped parcel still score 100?">
 <link rel="icon" href="symbol.svg">
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="closeup.css?v=e84815aa4868">
-<script defer src="closeup.js?v=bb0919150ce3"></script>
+<link rel="stylesheet" href="closeup.css?v=e1fef39ac3f0">
+<script defer src="closeup.js?v=21f8efe09009"></script>
 </head>
 <body>
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -34,6 +34,7 @@
 <nav class="cases" aria-label="Replay" id="selection">
 <button type="button" id="lift" aria-pressed="true"><span>01</span><b data-z="纸箱抬升">Carton lift</b></button>
 <button type="button" id="parcel" aria-pressed="false"><span>02</span><b data-z="扁包滑脱">Parcel slip</b></button>
+<button type="button" id="place" aria-pressed="false"><span>03</span><b data-z="纸箱放置">Set-down</b></button>
 </nav>
 <section id="player" aria-labelledby="title">
 <div class="head">
@@ -76,7 +77,7 @@
 <details id="facts">
 <summary><span data-z="这一局能说明什么？">What does this example tell us?</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
 <div class="facts">
-<div><h2 data-z="同组全部试验">All runs in this comparison</h2><div id="tally"></div><p id="scope"></p></div>
+<div><h2 data-z="同组全部试验">All runs in this comparison</h2><div id="tally"></div><p id="scope"></p><p id="recheckNote" data-z="前段指令相同，画面有差异。事后复查两局各自的原始画面，都满足继续条件。实际只有复查组继续并完成任务，得分只计实际执行。">The initial commands matched, but the images differed. Rechecking each run’s own frames offline gave permission to continue in both cases. Only the extra-check run went on to finish. Scores reflect the actual runs.</p></div>
 <div><h2 data-z="原生分如何计算">How the benchmark scores a run</h2>
 <p data-z="关阀得 20 分，两件包裹干燥交付各得 30 分，完成整个任务再得 20 分。画面上的分数是整局最终得分。">Closing the tap earns 20 points. Each dry delivery earns 30, with 20 more for completing the task. Scores shown are final scores for the entire run.</p>
 <p data-z="受控完成还要求两件物品都有抬起、放稳和主动松手的记录。这些是独立的开发布局试验，与主页的正式对照分开统计。">Controlled completion also requires evidence of lifting, supporting and deliberately releasing both parcels. These development runs are separate from the main evaluation.</p>
