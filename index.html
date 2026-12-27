@@ -38,7 +38,7 @@
 <script defer src="highlights.js?v=99e5aa6620d7"></script>
 <script defer src="wall.js?v=6bf995291e71"></script>
 <script defer src="screening.js?v=75"></script>
-<link rel="stylesheet" href="lookup.css?v=75">
+<link rel="stylesheet" href="lookup.css?v=c0c6cad3f74e">
 <script defer src="media/lookup/replay.js?v=75"></script>
 <script defer src="lookup.js?v=75"></script>
 <link rel="stylesheet" href="commands.css?v=75">
@@ -70,7 +70,7 @@
 </svg>
 <header><div class="screenWidth mast">
 <a href="#top" class="brand"><svg class="palm" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 17V7m8 9V3m8 14V7m7 8v8l-9 12H15L4 21v-6"/><circle cx="20" cy="25" r="4"/></svg><span data-z="黄俊凯">Junkai Huang</span></a>
-<nav id="siteNav"><a href="#demos" data-z="视频墙">Demos</a><a href="#twoParcels" data-z="智能体对照">Agent comparison</a><a href="#complete" data-z="完整回放">Full run</a><a href="#commands" data-z="分拣指令">Instructions</a><a href="#lookup" data-z="在线查手册">Lookup</a><a href="#results" data-z="实验结果">Results</a><a href="experiments.html#results" data-archive><span data-z="实验档案">Archive</span><svg><use href="#north"/></svg></a></nav>
+<nav id="siteNav"><a href="#demos" data-z="视频墙">Demos</a><a href="#twoParcels" data-z="智能体对照">Agent comparison</a><a href="#complete" data-z="完整回放">Full run</a><a href="#commands" data-z="分拣指令">Instructions</a><a href="#lookup" data-z="联网查阅">Lookup</a><a href="#results" data-z="实验结果">Results</a><a href="experiments.html#results" data-archive><span data-z="实验档案">Archive</span><svg><use href="#north"/></svg></a></nav>
 <button id="lang" aria-label="切换到中文"><span>EN</span><i></i><span lang="zh-CN">中文</span></button>
 <button id="menuToggle" type="button" aria-label="Menu" aria-controls="siteNav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
 </div></header>
@@ -540,8 +540,21 @@
 </div>
 </section>
 <div class="wrap retryShortcut"><a href="#parcel" id="watchRetry" class="link"><svg><use href="#play"/></svg><span data-z="看抓空后怎样重新尝试">Watch the hand recover from a missed grasp</span></a></div>
-<section id="lookup" class="showBlue" aria-labelledby="learnTitle" hidden>
+<section id="lookup" class="showBlue" aria-labelledby="pedalTitle" hidden>
 <div class="wrap block">
+<a id="pedalIntro" href="pedal.html">
+<div>
+<span class="pp-label" data-z="联网查阅 · 五指手仿真">Online lookup · Simulated hand</span>
+<h2 id="pedalTitle" data-z="查阅两段视频后，手按开了桶盖">Two clips, then a pedal press</h2>
+<p data-z="两款已见桶，各测一局。查阅限于固定视频库。">One run per familiar bin. The lookup used a fixed video library.</p>
+<strong><svg aria-hidden="true"><use href="#play"/></svg><span data-z="看两款桶的双机位回放">Watch both bins in two views</span></strong>
+</div>
+<figure>
+<img loading="lazy" decoding="async" width="1248" height="234" alt="" src="media/pedal/stages.jpg?v=8e0126d2fe3a">
+<figcaption><span data-z="食指按下">Press</span><span data-z="桶盖打开">Open</span><span data-z="撤手关盖">Close</span></figcaption>
+</figure>
+</a>
+
 <div class="heading"><h2 id="learnTitle" data-z="压桶盖没用，下一步呢？">The lid stayed shut. What next?</h2>
 <a class="link" href="#mechanism"><span data-z="查看 54 次机构测试">See 54 mechanism tests</span><svg><use href="#down"/></svg></a></div>
 <p class="prose" data-z="仿真探头先压盖子，没有打开。系统在线查阅厂商说明书，结合已保存的视频证据，改按踏板。松开后，盖子又落了下来。">A simulated probe presses the lid without opening it. After consulting a manufacturer’s manual online and checking cached video evidence, the system tries the pedal. The lid rises, then falls when the probe lets go.</p>
@@ -668,7 +681,7 @@
   </div>
 </section>
 
-<section id="pedalBridge" class="wrap" aria-labelledby="bridgeCaption"><div><b data-z="独立复测 · 按需取回视频">Follow-up · Video on request</b><h3 id="bridgeCaption" data-z="两次都按下了踏板，只有桶 B 通过。">Both pedals pressed. Only bin B passed.</h3><p data-z="同两只仿真桶各复测一次。每次请求后，另一台电脑都从固定的公开视频库取回了第一段视频。">In a separate test, the hand tried each simulated bin once. Each time, a second computer fetched the first video in a fixed public collection.</p><p data-z="等待时仿真暂停，查询范围仅限这个视频库。">The simulation paused while waiting. The search was limited to that collection.</p></div><table><thead><tr><th scope="col" data-z="阶段">Stage</th><th scope="col" data-z="桶 A">Bin A</th><th scope="col" data-z="桶 B">Bin B</th><th scope="col" data-z="合计">Total</th></tr></thead><tbody><tr><th scope="row" data-z="收到视频">Video received</th><td data-stage="yes" data-z="是">Yes</td><td data-stage="yes" data-z="是">Yes</td><td>2/2</td></tr><tr><th scope="row" data-z="复看场景">Scene rechecked</th><td data-stage="yes" data-z="是">Yes</td><td data-stage="yes" data-z="是">Yes</td><td>2/2</td></tr><tr><th scope="row" data-z="实际按压">Pedal pressed</th><td data-stage="yes" data-z="是">Yes</td><td data-stage="yes" data-z="是">Yes</td><td>2/2</td></tr><tr><th scope="row" data-z="物理通过">Physical pass</th><td data-stage="no" data-z="否">No</td><td data-stage="yes" data-z="是">Yes</td><td>1/2</td></tr></tbody></table></section>
+<section id="pedalBridge" class="wrap" aria-labelledby="bridgeCaption"><div><b data-z="早期独立试验 · 取回第一段">Earlier trial · First clip retrieved</b><h3 id="bridgeCaption" data-z="两次都按下了踏板，只有桶 B 通过。">Both pedals pressed. Only bin B passed.</h3><p data-z="同两只仿真桶各复测一次。每次请求后，另一台电脑都从固定的公开视频库取回了第一段视频。">In a separate test, the hand tried each simulated bin once. Each time, a second computer fetched the first video in a fixed public collection.</p><p data-z="等待时仿真暂停，查询范围仅限这个视频库。">The simulation paused while waiting. The search was limited to that collection.</p></div><table><thead><tr><th scope="col" data-z="阶段">Stage</th><th scope="col" data-z="桶 A">Bin A</th><th scope="col" data-z="桶 B">Bin B</th><th scope="col" data-z="合计">Total</th></tr></thead><tbody><tr><th scope="row" data-z="收到视频">Video received</th><td data-stage="yes" data-z="是">Yes</td><td data-stage="yes" data-z="是">Yes</td><td>2/2</td></tr><tr><th scope="row" data-z="复看场景">Scene rechecked</th><td data-stage="yes" data-z="是">Yes</td><td data-stage="yes" data-z="是">Yes</td><td>2/2</td></tr><tr><th scope="row" data-z="实际按压">Pedal pressed</th><td data-stage="yes" data-z="是">Yes</td><td data-stage="yes" data-z="是">Yes</td><td>2/2</td></tr><tr><th scope="row" data-z="物理通过">Physical pass</th><td data-stage="no" data-z="否">No</td><td data-stage="yes" data-z="是">Yes</td><td>1/2</td></tr></tbody></table></section>
 <section class="wrap block" id="firstOpening" aria-labelledby="openingTitle" hidden>
 <div class="openingSummary">
 <div class="openingCopy">

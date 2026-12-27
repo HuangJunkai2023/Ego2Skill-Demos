@@ -102,3 +102,26 @@
  #learnStage:fullscreen .learnTracks p {font-size:12px}
  #learnStage:fullscreen .learnTracks svg {height:26px}
 }
+
+#lookup #pedalIntro{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(25px,4vw,66px);align-items:center;text-decoration:none;color:#edf4fc;padding:0 0 clamp(27px,4.1vw,57px);margin-bottom:clamp(36px,5.6vw,78px);border-bottom:1px solid #33414e}
+#pedalIntro .pp-label{font-size:14px;font-weight:650;color:#90ccf6}
+#lookup #pedalIntro h2{font-size:clamp(25px,2.5vw,37px);font-weight:685;letter-spacing:-.035em;line-height:1.2;margin:10px 0;text-wrap:balance;color:#edf4fc}
+#lookup #pedalIntro p{color:#acbdcf;margin:0;font-size:15px;line-height:1.52;text-wrap:pretty}
+#pedalIntro strong{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15px;color:#91f3d8;margin-top:15px}
+#pedalIntro strong svg{width:18px;height:18px}
+#pedalIntro figure{position:relative;margin:0}
+#pedalIntro figure img{width:100%;height:auto;display:block;border-radius:9px}
+#pedalIntro figcaption{display:grid;grid-template-columns:repeat(3,1fr);gap:0;line-height:1.3;text-align:center;color:#d9e6f0;margin:10px 0 0;font-size:14px;font-weight:630}
+#lookup #pedalIntro figcaption span{display:block;width:100%;text-align:center;justify-self:stretch}
+#pedalIntro:hover strong span{text-decoration:underline;text-underline-offset:4px}
+#pedalIntro:focus-visible{outline:2px solid #90ccf6;outline-offset:6px}
+@media(max-width:840px){
+ #lookup #pedalIntro{grid-template-columns:1fr;gap:19px}
+ #lookup #pedalIntro p{font-size:14px}
+ #pedalIntro .pp-label,#pedalIntro figcaption{font-size:13px}
+ #pedalIntro strong{margin-top:11px;font-size:14px}
+}
+@media(max-width:400px){
+ #lookup #pedalIntro h2{font-size:22px}
+ #pedalIntro figcaption{font-size:12px}
+}

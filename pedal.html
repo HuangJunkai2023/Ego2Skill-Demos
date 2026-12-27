@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d13">
+<title>Ego2Skill · One finger, two lids</title>
+<meta name="description" content="A visual lookup, a second look and a pedal press. Watch two rerendered simulation runs in synchronized wide and fingertip views.">
+<link rel="icon" href="symbol.svg">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="closeup.css?v=e1fef39ac3f0">
+<link rel="stylesheet" href="pedal.css?v=9716e6a4cd54">
+<script defer src="pedal.js?v=bdb0f5dfebb2"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M7.5 4v16m9-16v16"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M7 11l-3 3a4.3 4.3 0 0 0 6 6l3-3M11 7l3-3a4.3 4.3 0 0 1 6 6l-3 3"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 0 5M4 4v6h6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+<header>
+<div class="wrap">
+<a id="return" href="index.html#lookup"><svg aria-hidden="true"><use href="#back"/></svg>Ego2Skill</a>
+<span class="context" data-z="两款已见桶 · 仿真轨迹重渲">Two familiar bins · Re-rendered simulation</span>
+<button type="button" id="language" aria-label="切换中文"><span lang="en">EN</span><span lang="zh-CN">中文</span></button>
+</div>
+</header>
+<main class="wrap">
+<section id="player" aria-labelledby="title">
+<div class="head">
+<h1 id="title" data-z="一根手指，按开两款脚踏桶">One finger, two lids</h1>
+<div class="views" id="choice" role="group" aria-label="Select a bin">
+<button type="button" id="binA" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="6" ry="2.5"/><path d="M6 5v14a6 2.5 0 0 0 12 0V5"/></svg><span data-z="桶 A">Bin A</span></button>
+<button type="button" id="binB" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 6-3 10 2v15l-6 3-10-2Zm0 0 10 2 6-3M14 7v15"/></svg><span data-z="桶 B">Bin B</span></button>
+</div>
+</div>
+<p class="deck" data-z="智能体看图后，另一台电脑在线取回两段示例。第二段提示它重新观察现场，随后机械手按下踏板。">After the agent saw the bin, a second computer fetched two clips online. Clip two prompted a fresh look before the press.</p>
+<div class="stage" id="stage">
+<video muted playsinline preload="metadata" id="pair" width="1920" height="540" disablepictureinpicture></video>
+<canvas id="column" width="960" height="1080" aria-hidden="true"></canvas>
+<div id="first" class="stamp"><span id="wideLabel"></span></div>
+<div id="second" class="stamp"><span data-z="指尖近景">Fingertip</span></div>
+<div id="tap" aria-hidden="true"><svg aria-hidden="true"><use href="#play"/></svg></div>
+<div id="pending" role="status" data-z="正在载入实测回放">Loading replay</div>
+<div id="error" hidden role="alert"><span data-z="暂时无法加载这段回放。">This replay could not load.</span>
+<button type="button" id="retry" data-z="重试">Try again</button></div>
+<div id="observation" role="group" aria-labelledby="observeLabel" hidden>
+<figure><img id="photo" alt="" width="1280" height="720"><p id="photoError" hidden role="status" data-z="这张输入画面暂时无法加载。">The input image could not load.</p>
+<figcaption id="observeLabel" data-z="供智能体判断的画面 · 0.985 秒">Image shown to the agent · 0.985 s</figcaption></figure>
+<div class="waits">
+<div><span data-z="看图等待">Visual check</span><b id="visionTime"></b><span data-z="查阅等待">Video lookup</span><b id="videoTime"></b></div>
+<p data-z="仿真在 1.000 秒暂停。另一台电脑从固定公开视频库取回 2 段示例，共 6 次 HTTP 请求。首段线索不足，第二段提示复看现场。">Simulation paused at 1.000 s. Another computer fetched two clips from a fixed public library in six HTTP requests. Only the second prompted a fresh look.</p>
+<button id="continue" type="button"><svg aria-hidden="true"><use href="#play"/></svg><span data-z="接着看按压">Watch the press</span></button>
+</div>
+</div>
+</div>
+<div class="transport">
+<button id="playback" type="button" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
+<time id="now">0.00 s</time>
+<input type="range" id="cursor" min="0" max="262" step="1" value="0" aria-label="Simulation time">
+<button type="button" id="before" aria-label="Previous frame"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+<button type="button" id="after" aria-label="Next frame"><svg aria-hidden="true"><use href="#next"/></svg></button>
+<button type="button" id="rate" aria-label="Playback speed">1×</button>
+<button type="button" id="wide" aria-label="Fullscreen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+</div>
+
+<div id="chapters" role="group" aria-label="Inspect a moment">
+<button id="look" type="button" aria-expanded="false" aria-controls="observation"><span data-z="看图与查阅">See lookup</span><time id="requestCount"></time></button>
+<button id="push" type="button"><span data-z="按下踏板">Pedal down</span><time id="pushTime"></time></button>
+<button id="heldOpen" type="button"><span data-z="保持开盖">Lid held</span><time id="holdResult"></time></button>
+<button id="closed" type="button"><span data-z="撤手关盖">Lid returns</span><time id="closeTime"></time></button>
+</div>
+<div class="track" id="track" role="group" aria-labelledby="readout">
+<div class="measure">
+<span data-z="踏板载荷">Pedal load</span>
+<b id="loadNow"></b>
+</div>
+<div class="measure">
+<span data-z="开盖角度">Lid rise</span>
+<b id="riseNow"></b>
+</div>
+<div class="traces" id="chart" tabindex="0" role="slider" aria-label="Simulation time" aria-valuemin="0" aria-valuemax="262" aria-valuenow="0">
+<svg id="lines" viewBox="0 0 1048 106" preserveAspectRatio="none" aria-hidden="true">
+<path class="grid" d="M0 45H1048 M0 101H1048 M238 0V101M478 0V101M718 0V101M958 0V101"/>
+<rect id="interval" y="0" height="101"/>
+<path id="forceLine"/><path id="lidLine"/>
+<path id="playhead" d="M0 0V103"/>
+</svg>
+<div class="ticks" aria-hidden="true"><span>0</span><span>2 s</span><span>4 s</span><span>6 s</span><span>8 s</span></div>
+</div>
+<div id="count"><b id="points"></b><span data-z="保持采样点">Hold samples</span></div>
+</div>
+<p id="readout" data-z="曲线标出每帧对应的实测值。阴影覆盖 0.5 秒的保持区间，101 是区间内的采样点数。两款桶各测了一局。">The curves show measurements at each replay frame. Shading marks the half-second hold. The 101 points are samples within one run per bin.</p>
+<span id="spoken" aria-live="polite"></span>
+</section>
+<div class="under">
+<p id="waitNote"></p>
+<button type="button" id="share"><svg aria-hidden="true"><use href="#link"/></svg><span id="shareText" data-z="分享此刻">Share frame</span></button>
+</div>
+<input type="text" hidden readonly id="fallback" aria-label="Link to this frame">
+<p class="boundary" data-z="双机位按实测仿真轨迹重渲。两款桶和两段公开视频此前都已见过。查阅限于固定片库，不能据此推断开放网络或新物体表现。与正式 RUABench 分开统计。">Both views were re-rendered from measured simulation poses. Both bins and both public clips were familiar. The fixed library leaves open-web search and new objects untested. These trials are separate from official RUABench scores.</p>
+<details id="facts">
+<summary><span data-z="踏板确实被按下，盖子就一定会开吗？">Does pressing the pedal guarantee the lid opens?</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<div class="facts">
+<div><h2 data-z="另测 · 已保存的相同示例">Separate tests with the same saved clips</h2>
+<table><thead><tr><th scope="col" data-z="已存片段">Saved clips</th><th scope="col" data-z="桶 A">Bin A</th><th scope="col" data-z="桶 B">Bin B</th></tr></thead><tbody>
+<tr><th scope="row" data-z="只看首段">First only</th>
+<td data-z="未按压">No press</td>
+<td data-z="未按压">No press</td>
+</tr>
+<tr data-checked><th scope="row" data-z="追加复看">Second look</th>
+<td>101/101</td>
+<td>101/101</td>
+</tr>
+<tr><th scope="row" data-z="断开联动">Link off</th>
+<td>0/101</td>
+<td>0/101</td>
+</tr>
+</tbody></table>
+<p data-z="只看第一段时，两个场景都没有尝试按压。断开联动后，两次都测到接触，但均未误判开盖。">After the first clip alone neither run attempted a press. With the linkage disconnected both presses made contact and neither was counted as an opening.</p>
+</div>
+<div><h2 data-z="另测 · 保持期间达标的采样点">Separate tests of the half-second hold</h2>
+<table><thead><tr><th scope="col" data-z="按压时序">Press timing</th><th scope="col" data-z="桶 A">Bin A</th><th scope="col" data-z="桶 B">Bin B</th></tr></thead><tbody>
+<tr><th scope="row" data-z="固定时序一">Fixed I</th>
+<td>101/101</td>
+<td>100/101</td>
+</tr>
+<tr><th scope="row" data-z="固定时序二">Fixed II</th>
+<td>97/101</td>
+<td>101/101</td>
+</tr>
+<tr data-checked><th scope="row" data-z="触觉选择">Chosen by touch</th>
+<td>101/101</td>
+<td>101/101</td>
+</tr>
+</tbody></table>
+<p data-z="对两个桶，触觉选择与追加复看的按压轨迹分别与上面的联网局完全相同。重复出现的轨迹不增加新布局数。">For each bin, the touch-based and two-clip tests reproduced the exact motion of its online run above. Repeated paths add no new layouts.</p>
+</div>
+</div>
+</details>
+<p class="foot"><a id="previous" href="index.html#pedalHand" data-z="查看早期五指手试验">Earlier hand trials</a>
+<a id="review" href="index.html#lookupEvidence" data-z="查看独立的查阅测试">Separate lookup tests</a></p>
+<noscript>Enable JavaScript to play both views. <a href="index.html#lookup">Back to Ego2Skill</a></noscript>
+</main>
+</body>
+</html>
