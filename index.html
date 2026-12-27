@@ -50,7 +50,7 @@
 <script defer src="two-parcels-data.js?v=1423b54e51be"></script>
 <script defer src="two-parcels.js?v=140876f95b70"></script>
 <link rel="stylesheet" href="wall-sections.css?v=d8b3aea7a9b3">
-<link rel="stylesheet" href="first-opening.css?v=366d863b5c74">
+<link rel="stylesheet" href="first-opening.css?v=655c44bfc124">
 <script defer src="first-opening.js?v=ae12bdad14de"></script>
 <link rel="stylesheet" href="pedal-hand.css?v=c865b611301b">
 <script defer src="pedal-hand.js?v=0f0d88458557"></script>
@@ -483,6 +483,7 @@
 <p class="note" data-z="画面按记录的仿真轨迹重新渲染。只有第一段在线查阅厂商手册，检索用时 12.246 秒，期间仿真暂停。以上探头试验均使用此前保存的视频资料。">Re-rendered from recorded simulation trajectories. Only the first replay used live manual retrieval, which took 12.246 seconds with the simulation paused. The probe trials used video evidence from a prior review.</p>
 <p class="lookupSources"><a class="link" href="https://cdn.shopify.com/s/files/1/0251/2162/0053/files/SOT-50-3_manual_V82.pdf?v=1733384418" data-z="厂商手册 · PDF">Manufacturer’s manual · PDF</a>
 <a class="link" id="pedalLink" href="#pedalHand" data-z="看五指手按踏板" hidden>Watch the five-finger hand</a>
+<a class="link" href="#lookupEvidence" data-z="三项查阅对照">3 lookup tests</a>
 <a class="link" href="#firstOpening" data-z="176 段仿真视频定位">Timing on 176 simulated videos</a>
 <a class="link" href="#moments" data-z="47 段实拍视频复核">47 real videos</a>
 <a class="link" id="learnCredits" href="credits.html#bin" data-z="桶模型与改动说明">Bin models and changes</a></p>
@@ -602,15 +603,34 @@
 </div>
 <details id="openingReview">
 <summary>
-<span data-z="第一条看不懂，还要再看吗？">If the first clip is unclear, keep looking?</span>
-<span class="reviewPreview"><span data-z="多命中 6 组">6 more hits</span><span data-z="多看 65 条">65 extra clips</span></span>
+<span data-z="什么时候值得多看一条？">When is another clip worth it?</span>
+<span class="reviewPreview"><span data-z="离线多命中 6 组">6 more offline hits</span><span data-z="多看 65 条">65 extra clips</span></span>
 <svg aria-hidden="true"><use href="#plus"/></svg>
 </summary>
-<div class="reviewBody">
-<p><span data-z="同一批 176 段仿真视频重新分组。若第一条没看出何时开盖，智能体可以就此停止，也可以再看一到两条。">Same 176 simulated videos, regrouped. If the first clip gives no opening time, the agent either stops or checks up to two more.</span></p>
+<div id="lookupEvidence" tabindex="-1">
+<fieldset>
+<legend><span data-z="三项测试分开计，均未执行机器人操作。">Three separate tests. None involved robot action.</span></legend>
+<div class="checkChooser">
+<input type="radio" name="lookupStudy" id="readView" aria-controls="studyView"><label for="readView" id="titleView"><b data-z="单图判断">Image check</b><small data-z="12 张图">12 views</small></label>
+<input type="radio" name="lookupStudy" id="readMore" aria-controls="studyMore" checked><label for="readMore" id="titleMore"><b data-z="追加复看">Keep looking</b><small data-z="176 条存档视频">176 saved clips</small></label>
+<input type="radio" name="lookupStudy" id="readLive" aria-controls="studyLive"><label for="readLive" id="titleLive"><b data-z="在线取片">Live retrieval</b><small data-z="1 次查询">1 session</small></label>
+<div class="checkPanel" id="studyView" role="group" aria-labelledby="titleView">
+<div>
+<h3 data-z="证据不足却入选的画面">Unclear views flagged</h3>
+<div class="checkMetric">7<i>→</i><strong>1</strong></div>
+<p data-z="5 张图能同时看清桶盖和底部凸起，智能体全部选中。另有 1 张看不清，也被选中。">The agent picked all 5 views showing both the bin lid and a part sticking out at the base. It also picked 1 unclear view.</p>
+</div>
+<div>
+<h3 data-z="选中多少张图去查资料？">Views selected for a lookup</h3>
+<div class="checkRow"><span data-z="每张都查">Every view</span><div aria-hidden="true"><i class="flag-extra"></i><i class="flag-extra"></i><i class="flag-yes"></i><i class="flag-extra"></i><i class="flag-yes"></i><i class="flag-yes"></i><i class="flag-extra"></i><i class="flag-extra"></i><i class="flag-extra"></i><i class="flag-yes"></i><i class="flag-yes"></i><i class="flag-extra"></i></div><b>12/12</b></div><div class="checkRow"><span data-z="智能体">Agent</span><div aria-hidden="true"><i class="flag-skip"></i><i class="flag-skip"></i><i class="flag-yes"></i><i class="flag-skip"></i><i class="flag-yes"></i><i class="flag-yes"></i><i class="flag-skip"></i><i class="flag-extra"></i><i class="flag-skip"></i><i class="flag-yes"></i><i class="flag-yes"></i><i class="flag-skip"></i></div><b>6/12</b></div>
+<div class="flagLegend"><span><i class="flag-yes" aria-hidden="true"></i><span data-z="应查">Justified</span></span><span><i class="flag-extra" aria-hidden="true"></i><span data-z="多查">Extra</span></span><span><i class="flag-skip" aria-hidden="true"></i><span data-z="跳过">Skipped</span></span></div>
+<p data-z="9 个仿真场景的 12 张图，参考标注未经人工复核。6 张入选图合并查阅了一次视频。">12 views of 9 simulated scenes. Labels had no human review. The 6 selections shared one video lookup.</p>
+</div></div>
+<div id="studyMore" role="group" aria-labelledby="titleMore"><div class="reviewBody">
+<p><span data-z="176 段既有仿真视频，重新编成 30 组开盖和 30 组对照。若第一条没看出何时开盖，智能体可以就此停止，也可以再看一到两条。">176 archived simulation clips, regrouped into 30 opening sets and 30 control sets. If the first clip gives no opening time, the agent either stops or checks up to two more.</span></p>
 <div class="reviewCharts">
 <div class="reviewGains">
-<h3><span data-z="首次开盖时差 ≤ 0.20 秒">Opening time within 0.20 s</span></h3>
+<h3><span data-z="首次开盖时刻与标注相差 ≤ 0.20 秒">First opening within ±0.20 s of the label</span></h3>
 <div class="reviewMetric"><span>24<small>/30</small></span><i aria-hidden="true">→</i><strong>30<small>/30</small></strong></div>
 <div class="reviewStrip" aria-hidden="true"><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review1"></i><i class="review2"></i><i class="review2"></i><i class="review2"></i><i class="review2"></i><i class="review2"></i><i class="review3"></i></div>
 <div class="reviewLegend"><span><i class="review1" aria-hidden="true"></i><span data-z="第一条">First clip</span> <b>24</b></span><span><i class="review2" aria-hidden="true"></i><span data-z="第二条">Second</span> <b>5</b></span><span><i class="review3" aria-hidden="true"></i><span data-z="第三条">Third</span> <b>1</b></span></div>
@@ -624,6 +644,21 @@
 </div>
 </div>
 <p><span data-z="仅离线复看已有视频，未测试联网检索或机器人操作。">Offline review only. No web search or robot action was tested.</span></p>
+</div>
+</div>
+<div class="checkPanel" id="studyLive" role="group" aria-labelledby="titleLive">
+<div>
+<h3 data-z="第二条才找到开盖线索">It took a second clip to spot the lid opening</h3>
+<div class="checkMetric"><strong>+12.797 s</strong></div>
+<p data-z="第二条给出的时刻比已有开盖标注早 20 毫秒。这条线索只提示再次观察。">The cue came 20 ms before the annotated opening time. It only prompted a closer look.</p>
+</div>
+<div>
+<h3 data-z="同一次查询的下载与复看总用时">Time to fetch and review in one session</h3>
+<div class="checkRow"><span data-z="首条">First clip</span><svg aria-hidden="true" viewBox="0 0 39641 1" preserveAspectRatio="none"><rect width="26844" height="1"/></svg><b>26.844 s</b></div><div class="checkRow"><span data-z="两条合计">Both clips</span><svg aria-hidden="true" viewBox="0 0 39641 1" preserveAspectRatio="none"><rect width="26844" height="1"/><rect class="addedTime" x="26844" width="12797" height="1"/></svg><b>39.641 s</b></div>
+<p data-z="从离线复看中预选的一个已见案例。两条视频均在线取自同一固定公开片库，未搜索开放网页。">One case chosen in advance from the offline review. Both clips came from a fixed public collection. No open-web search.</p>
+</div></div>
+</div>
+</fieldset>
 </div>
 </details>
 </section>
