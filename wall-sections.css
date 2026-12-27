@@ -1,0 +1,65 @@
+/* Whole walls remain five-up. One jump per study, independent of page count. */
+#wallChapters[hidden],#crossLayouts[hidden],#twoParcels[data-cohort=pilot] #crossLayouts {display:none}
+#wallChapters {display:flex;gap:clamp(6px,1.1vw,20px);margin-top:9px}
+#wallChapters a {position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;flex:1 1 0;min-width:0;min-height:48px;padding:9px 2px;border-bottom:2px solid var(--stroke);color:#b7c9dc;text-decoration:none;font-size:clamp(14px,1.1vw,17px);font-weight:620;line-height:1.35}
+#wallChapters small {color:inherit;font-size:.9em;font-variant-numeric:tabular-nums;letter-spacing:.025em}
+#wallChapters a[aria-current] {color:#9ee9f4;border-color:currentColor}
+#wallChapters a:hover {color:var(--ink);border-color:#a8c8df}
+#wallChapters a:active {color:#90f0d0}
+#wallChapters a:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#wallChapters:not([hidden])+.boardControl {padding-top:8px}
+:is(#nativeSlipNote,#nativeRepeatSlipNote,#nativeShutdownNote) {display:none;margin-top:14px;border:0}
+#twoParcels[data-cohort=matched]:has(#pairedTiming [data-timing=offline][aria-pressed=true]):has(#pairedMap [data-layout="6"][aria-pressed=true] .nativeOnly:last-child) #nativeSlipNote {display:block}
+#twoParcels[data-cohort=matched]:has(#pairedTiming [data-timing=realtime][aria-pressed=true]):has(#pairedMap [data-layout="2"][aria-pressed=true] .nativeOnly:last-child) #nativeRepeatSlipNote {display:block}
+#twoParcels[data-cohort=matched]:has(#pairedTiming [data-timing=realtime][aria-pressed=true]):has(#pairedMap [data-layout="2"][aria-pressed=true] b:first-of-type:is(.isPass,.nativeOnly)) #nativeShutdownNote {display:block}
+:is(#nativeSlipNote,#nativeRepeatSlipNote,#nativeShutdownNote) summary {color:var(--duo-amber);font-size:15px;line-height:1.5;padding:10px 6px 10px 0;cursor:pointer;min-height:44px}
+:is(#nativeSlipNote,#nativeRepeatSlipNote,#nativeShutdownNote) summary:hover {color:var(--ink)}
+:is(#nativeSlipNote,#nativeRepeatSlipNote,#nativeShutdownNote) summary svg {width:18px;height:18px;flex-shrink:0}
+:is(#nativeSlipNote,#nativeRepeatSlipNote,#nativeShutdownNote) .note {max-width:78ch;margin:0 0 10px;line-height:1.65}
+#crossLayouts {margin:23px 0 18px;border-block:1px solid var(--line)}
+#crossLayouts summary {display:flex;align-items:center;flex-wrap:wrap;gap:8px 24px;min-height:57px;padding:14px 0;color:var(--ink);cursor:pointer;line-height:1.4;list-style:none}
+#crossLayouts summary::-webkit-details-marker {display:none}
+#crossLayouts summary strong {font-weight:640;font-size:clamp(16px,1.35vw,21px)}
+#crossLayouts summary span {font-size:clamp(14px,1.1vw,16px);color:#90f0d0;flex:1 0 auto}
+#crossLayouts summary svg {width:21px;height:21px;flex:none;margin-left:auto;margin-right:6px}
+#crossLayouts[open] summary svg {transform:rotate(45deg)}
+#crossLayouts summary:hover strong {color:var(--accent)}
+#crossLayouts summary:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+#crossLayouts summary:active strong {color:#90f0d0}
+#crossLayouts .note {margin:4px 0 18px;max-width:86ch}
+#crossLayouts table {margin:0 0 12px}
+#crossLayouts table :is(th,td) {padding:10px 12px;text-align:center}
+#crossLayouts table [scope=row],#crossLayouts table th[rowspan] {text-align:left;width:23%;padding-left:0}
+#crossLayouts table [scope=colgroup]:nth-child(2),#crossLayouts td:nth-child(-n+3) {color:#a1e3ee}
+#crossLayouts table [scope=colgroup]:nth-child(3),#crossLayouts td:nth-child(n+4) {color:#90f0d0}
+#crossLayouts :is(tbody,tfoot) td:nth-child(4),#crossLayouts thead tr:nth-child(2) th:nth-child(3),#crossLayouts th[scope=colgroup]:last-child {border-left:1px solid var(--line)}
+#crossLayouts td b {display:block;font-size:clamp(18px,1.6vw,24px);line-height:1.25;font-weight:665}
+#crossLayouts td small {font-size:.72em;color:#bacde0;font-weight:540}
+#crossLayouts td i {display:block;height:4px;margin:8px 0 0;background:var(--stroke)}
+#crossLayouts td i::before {content:"";height:100%;width:var(--portion);background:currentColor;display:block}
+#crossLayouts table tfoot :is(th,td) {border-bottom:0}
+#crossLayouts table tfoot th {font-weight:700;color:var(--ink)}
+@media(max-width:850px){
+ #crossLayouts summary {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px}
+ #crossLayouts summary svg {grid-area:1/2/3/3}
+ #crossLayouts summary span {grid-column:1}
+ #crossLayouts table :is(th,td) {padding:10px 8px}
+}
+@media(max-width:610px){
+ #wallChapters {margin-top:5px}
+ #wallChapters a {display:grid;justify-items:center;justify-content:stretch;gap:1px;min-height:52px;font-size:13px;padding:7px 0}
+ #wallChapters small {font-size:12px}
+ #wallChapters:not([hidden])+.boardControl {padding-top:2px}
+ #crossLayouts table :is(th,td) {padding:9px 4px;font-size:12px}
+ #crossLayouts table [scope=row],#crossLayouts table th[rowspan] {width:23%;overflow-wrap:anywhere}
+ #crossLayouts th span {display:block;line-height:1.3}
+ #crossLayouts td b {font-size:17px}
+ #crossLayouts td small {font-size:12px}
+}
+@media(max-width:370px){
+ #wallChapters a {font-size:12px}
+ #crossLayouts table :is(th,td) {font-size:11.5px;padding-inline:3px}
+ #crossLayouts td b {font-size:15px}
+ #crossLayouts td small {font-size:11px}
+ #crossLayouts summary span {font-size:13px}
+}

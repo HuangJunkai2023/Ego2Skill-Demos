@@ -11,7 +11,7 @@
 #trioScores span {font-size:16px;font-weight:650}
 #trioScores button>small {color:var(--muted);font-size:14px;font-weight:530}
 #trioScores strong {grid-column:2;grid-row:1/3;font-size:clamp(24px,2.4vw,41px);line-height:1;letter-spacing:-.025em;color:var(--sun)}
-#trioScores strong small {font-size:.53em;font-weight:590}
+#trioScores strong small {font-size:max(11px,.53em);font-weight:590}
 #trioScores button:hover,#trioScores button[aria-pressed=true] {background:#17323b;border-color:var(--accent)}
 #trioFilms {cursor:pointer;background:#0a0e16}
 #trioFilms>div {position:relative;background:#080d14}
@@ -354,6 +354,21 @@
 }
 
 /* Each study owns its own scores, recordings and CSV. */
+#wallResults:not([hidden]) {display:flex;gap:0 clamp(12px,1.4vw,24px);align-items:center;flex-wrap:wrap;color:var(--muted);font-size:clamp(13px,1.1vw,17px);font-weight:560;margin-top:3px}
+#wallResults a {display:inline-flex;align-items:center;color:var(--ink);gap:6px;min-height:38px}
+#wallResults a b {color:var(--accent);font-variant-numeric:tabular-nums;font-weight:760}
+#wallResults a strong {color:#90f0d0;font-variant-numeric:tabular-nums;font-weight:760}
+#wallResults svg {width:14px;height:14px;color:var(--accent)}
+#wallResults a:hover b {text-decoration:underline;text-underline-offset:4px}
+#wallResults a:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+#wallResults a:active {color:var(--accent)}
+@media(max-width:460px){
+ #wallResults:not([hidden]) {font-size:12px;column-gap:12px}
+ #wallResults a {min-height:42px;gap:4px}
+}
+@media(max-width:359px){
+ #wallResults svg {display:none}
+}
 #pairStudies {margin:32px 0 30px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:4vw;align-items:center}
 #pairStudies[hidden],#pairBatchRow[hidden],#twoRounds[hidden],#pairedWatch[hidden] {display:none}
 #pairStudies p {margin:0;line-height:1.6}
@@ -395,3 +410,72 @@
 /* Keep the close control usable when a recording title wraps on a narrow screen. */
 #projectTitle {min-width:0}
 #projectClose {flex:0 0 44px}
+
+/* The pilot keeps its original totals. A formal study reports two outcomes. */
+#twoParcels .heading:first-child a {white-space:normal;max-width:100%;min-width:0}
+#twoParcels .heading:first-child a svg {flex-shrink:0}
+#pairTotalLink {min-width:0;line-height:1.65;text-wrap:balance}
+#twoParcels:not([data-cohort=pilot]) .heading:first-child a {max-width:min(48ch,100%)}
+#duoTotals.dualResults {display:block}
+#duoTotals.dualResults table {margin:0}
+#duoTotals.dualResults :is(th,td) {padding:14px 20px 14px 0}
+#duoTotals.dualResults :is(th,td):first-child {width:23%}
+#duoTotals.dualResults :is(th,td):last-child {width:15%;text-align:right;padding-right:0}
+#duoTotals.dualResults td {font-size:clamp(19px,1.6vw,26px);font-weight:620;line-height:1.25}
+#duoTotals.dualResults b {font-weight:670}
+#duoTotals.dualResults small {font-size:.68em;letter-spacing:0}
+#duoTotals.dualResults tfoot :is(td,th) {font-weight:720;color:var(--ink);border-bottom:0}
+#duoTotals.dualResults tfoot b {font-size:1.26em;letter-spacing:-.03em}
+#duoTotals.dualResults .nativeCount b {color:#a1e3ee}
+#duoTotals.dualResults .controlledCount b {color:#90f0d0}
+#duoTotals.dualResults i {display:block;width:95%;height:5px;margin-top:8px;background:var(--stroke);color:#a1e3ee}
+#duoTotals.dualResults .controlledCount i {color:#90f0d0}
+#duoTotals.dualResults i::before {content:"";display:block;width:var(--portion);height:100%;background:currentColor}
+#controlledReview:not([hidden]) {border-block:1px solid var(--line);padding-block:16px}
+#controlledCriteria {max-width:85ch;margin:0;line-height:1.65}
+#twoParcels:not([data-cohort=matched]) #matchedExitSummary {display:none}
+#matchedExitSummary {max-width:85ch;margin:7px 0 0;line-height:1.65}
+#nextNativeOnly:not([hidden]) {color:var(--duo-amber);text-align:left;min-height:44px;line-height:1.4}
+#nextNativeOnly svg {flex-shrink:0}
+#duelMetric:not([hidden]) {margin-bottom:14px}
+#duelMetric button,#nextNativeOnly {cursor:pointer}
+#duelMetric[hidden],#nextNativeOnly[hidden],#controlledReview[hidden] {display:none}
+#duelMetric button:focus-visible,#nextNativeOnly:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+#duelMetric button:active,#nextNativeOnly:active {color:var(--ink)}
+#nextNativeOnly:hover span {text-decoration:underline;text-underline-offset:4px}
+.mapLine .nativeOnly {background:#3d3027;color:#ffcc99;box-shadow:inset 0 -3px #ffc17e}
+#twoParcels .pairTable td .releaseResult {margin:0;padding:0;display:block}
+#twoParcels .releaseResult[data-outcome=yes] {color:#90f0d0}
+#twoParcels .releaseResult[data-outcome=unknown] {color:var(--duo-amber)}
+@media(max-width:730px) {
+ #duoTotals.dualResults :is(th,td) {padding:10px 7px 10px 0;line-height:1.4}
+ #duoTotals.dualResults :is(th,td):first-child {width:28%}
+ #duoTotals.dualResults :is(th,td):last-child {width:16%}
+ #duoTotals.dualResults th {font-size:clamp(11px,3vw,14px);overflow-wrap:anywhere;vertical-align:middle}
+ #duoTotals.dualResults td {font-size:clamp(16px,4vw,20px)}
+ #duoTotals.dualResults i {height:4px;margin-top:5px}
+ #nextNativeOnly {font-size:14px}
+ #twoParcels #pairedDetails .pairTable td {overflow-wrap:anywhere}
+}
+@media(max-width:360px) {
+ #duoTotals.dualResults :is(th,td) {padding-right:4px}
+ #duoTotals.dualResults td {font-size:15px}
+ #duoTotals.dualResults tfoot b {font-size:1.12em}
+}
+#twoParcels[data-cohort=matched] #trioScores button[data-release=slip] > small {
+ color:var(--duo-amber);
+}
+#twoParcels[data-cohort=matched] #trioScores button > small {
+ text-wrap:pretty;line-height:1.4;
+}
+#twoParcels[data-cohort=matched] #trioMode {
+ text-wrap:balance;line-height:1.35;
+}
+#twoParcels[data-cohort=matched] #trioJump {white-space:normal}
+@media(max-width:540px){
+ #twoParcels[data-cohort=matched] #trioFilms span {
+  top:4px;left:4px;max-width:calc(100% - 8px);line-height:1.3;font-size:12px;padding:4px 6px;
+ }
+ #twoParcels[data-cohort=matched] #trioScores button > small {font-size:12px}
+ #twoParcels[data-cohort=matched] #pairExamples:has(button:nth-child(2)[hidden]) {display:block}
+}

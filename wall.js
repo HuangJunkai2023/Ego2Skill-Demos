@@ -5,7 +5,7 @@ function setupWall(){
  const toggle=$('wallPlay'),modal=$('projection'),movie=$('projectFilm');
  const base=links.map((a,i)=>({
   label:[a.querySelector('b').textContent,a.querySelector('b').dataset.z],
-  file:screens[i].getAttribute('src').slice(0,-4),target:a.getAttribute('href'),
+  file:(screens[i].dataset.classic||screens[i].getAttribute('src')).slice(0,-4),target:a.dataset.classic||a.getAttribute('href'),
   score:i===0?100:0,fps:20,cuts:i===0?[[525,234],[884,203]]:[],posterFrame:i===0?80:0
  }));
  // English text is initialised from the original HTML, even for an initial Chinese visit.
@@ -37,16 +37,84 @@ function setupWall(){
  const closeup=pages[1]?.findIndex(c=>c.key==='fingers');
  if(closeup>0)[pages[0][3],pages[1][closeup]]=[pages[1][closeup],pages[0][3]];
  if(pages[1])[last[4],pages[1][4]]=[pages[1][4],last[4]];
- pages.push(last);
+ const classicPage=Math.min(5,pages.length);
+ pages.splice(classicPage,0,last);
  const featured=pages.flat().filter(clip=>clip.key);
  const names={A:['Rules','固定规则'],B:['Plan once','看图一次'],C:['Replanning allowed','可重规划']};
  const pad=n=>String(n).padStart(2,'0');
- const prefix=c=>(c.study==='benchmark'?(c.cohort==='pilot'?t(['Pilot','试跑']):'RUABench'):t(['Dev','开发']))+' '+pad(c.layout)+' · '+c.arm;
+ const prefix=c=>(c.study==='benchmark'?(c.cohort==='pilot'?t(['Pilot','试跑']):c.cohort==='fresh'?t(['New','新布局']):t(['Known','已见'])):t(['Dev','开发']))+' '+pad(c.layout)+' · '+c.arm;
  const connection=navigator.connection;
  const lowData=()=>connection?.saveData||['slow-2g','2g'].includes(connection?.effectiveType);
  const budget=()=>!motion.matches&&!lowData()&&!document.hidden;
  const selected=url.searchParams.get('wall');
- let page=selected==='demos'?pages.length-1:Math.min(pages.length-1,Math.max(0,Number.parseInt(selected,10)-1||0));
+ // Each route selects a contiguous block of whole five-film pages.
+ function partitions(pages){
+  const bands=[];
+  for(const [index,items] of pages.entries()){
+   const name=items.every(c=>c.cohort==='fresh')?'fresh':items.every(c=>c.cohort==='matched')?'matched':'archive';
+   if(bands.at(-1)?.name!==name)bands.push({name,first:index,last:index});
+   else bands.at(-1).last=index;
+  }
+  return bands;
+ }
+ function landing(query,bands,opener,demo){
+  const alias=query==='pilot'?'archive':query;
+  const range=bands.find(s=>s.name===alias);
+  if(range)return range.first;
+  if(alias==='demos')return demo;
+  if(alias===null||alias==='latest')return Math.max(0,opener);
+  if(!/^\d+$/.test(alias))return 0;
+  return Math.min(bands.at(-1).last,Math.max(0,Number(alias)-1));
+ }
+ const bands=partitions(pages);
+ const opener=pages.findIndex(items=>items[0].key===wall.dataset.opener);
+ let page=landing(selected,bands,opener,classicPage);
+ const shelf=$('wallChapters');
+ const chapterNames={archive:['Early demos','早期精选'],matched:['Known layouts','已见布局'],fresh:['New layouts','新布局']};
+ const chapterNodes=bands.map(s=>{
+  const link=document.createElement('a');
+  const name=document.createElement('span'),range=document.createElement('small');
+  link.dataset.batch=s.name;
+  link.append(name,range);
+  link.onclick=e=>{
+   if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
+   e.preventDefault();
+   if(page!==s.first)turn(s.first-page,true);
+   auto=false;clearTimeout(timer);timer=0;
+   $('wallPage').setAttribute('aria-live','polite');
+   if(location.protocol!=='file:')history.replaceState(null,'',link.href);
+  };
+  shelf.append(link);
+  return {s,link,name,range};
+ });
+ shelf.onkeydown=e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey)return;
+  const i=chapterNodes.findIndex(c=>c.link===e.target);
+  if(i<0)return;
+  const k={ArrowLeft:i-1,ArrowRight:i+1,Home:0,End:bands.length-1}[e.key];
+  if(k===undefined)return;
+  e.preventDefault();chapterNodes[(k+bands.length)%bands.length].link.focus();
+ };
+ function drawChapters(){
+  shelf.hidden=bands.length<2;
+  shelf.setAttribute('aria-label',t(['Browse simulation recordings','切换仿真录像批次']));
+  for(const {s,link,name,range} of chapterNodes){
+   const u=new URL(location.href);
+   for(const k of ['recording','timing','layout','cohort'])u.searchParams.delete(k);
+   u.searchParams.set('lang',lang());u.searchParams.set('wall',s.name);u.hash='demos';
+   link.href=u.href;
+   name.textContent=t(chapterNames[s.name]);
+   range.textContent=pad(s.first+1)+'–'+pad(s.last+1);
+   link.setAttribute('aria-label',name.textContent+t([', pages ','，第 '])+range.textContent+t([', ',' 屏，'])+
+    ((s.last-s.first+1)*5)+t([' recordings',' 条录像']));
+   if(s.first<=page&&page<=s.last)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+  }
+  const block=bands.find(s=>s.first<=page&&page<=s.last);
+  if(block.name!=='archive'){
+   $('wallSummary').textContent=(pages.length*5)+t([' simulation clips · Five 100/100 runs on screen',' 段仿真精选 · 本屏五局均为 100 分']);
+  }
+ }
+ if((selected==='matched'||selected==='fresh')&&!bands.some(s=>s.name===selected))selectQuery('wall','archive');
  let onScreen=false,stopped=false,attempt=0,timer=0,auto=selected===null,current=null;
  let wallFrame=0,movieFrame=0;
  videos.push(...screens,movie);
@@ -89,7 +157,7 @@ function setupWall(){
   timer=setTimeout(()=>{
    timer=0;
    const focus=document.activeElement;
-   if(wall.contains(focus)||$('wallPager').contains(focus)||matchMedia('(hover:hover)').matches&&wall.matches(':hover')){
+   if(wall.contains(focus)||shelf.contains(focus)||$('wallPager').contains(focus)||matchMedia('(hover:hover)').matches&&(wall.matches(':hover')||shelf.matches(':hover'))){
     autoplay();return;
    }
    if(playing()&&budget())turn(1,false);
@@ -143,7 +211,7 @@ function setupWall(){
     v.classList.remove('hasError');
    }
   });
-  face();wallState();
+  drawChapters();face();wallState();
  }
  function turn(step,manual){
   const active=playing();

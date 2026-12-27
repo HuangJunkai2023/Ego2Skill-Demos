@@ -1,6 +1,6 @@
 # Ego2Skill
 
-[Watch the simulations](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en) · [中文版](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh) · [Results](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&cohort=pilot#pairResults) · [Experiment archive](EXPERIMENTS.md)
+[Watch the simulations](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en) · [中文版](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh) · [Results](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&cohort=matched#pairResults) · [Experiment archive](EXPERIMENTS.md)
 
 A five-finger robot hand follows instructions in simulation. Watch it shut off a tap, carry two parcels past a puddle and try again when a grasp misses.
 
@@ -10,6 +10,7 @@ A five-finger robot hand follows instructions in simulation. Watch it shut off a
 
 - [Five views at once](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#demos) · [仿真视频墙](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#demos). Select a RUABench clip to see its layout, clock, camera and score for the full run. The wall highlights selected examples. It does not estimate a success rate.
 - [A missed grasp and a second attempt](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&run=recover#complete) · [双机位重抓回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh&run=recover#complete). In development layout 46 the test held the fingers open during the first attempt. The next visual decision requested a slower grasp with more closure. The benchmark awarded **100/100** after both parcels arrived dry.
+- [Same score, different finish](https://huangjunkai2023.github.io/Ego2Skill-Demos/?cohort=matched&recording=02&lang=en#twoParcels) · [三组同分，结局不同](https://huangjunkai2023.github.io/Ego2Skill-Demos/?cohort=matched&recording=02&lang=zh#twoParcels). All three groups earned 100 in real-time layout 02. A and B placed both parcels under control. C’s mailer slipped into the target. A had a connection error after the verdict.
 - [Watch three pilot runs side by side](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&cohort=pilot#twoParcels) · [双包裹试跑同步回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh&cohort=pilot#twoParcels). In layout 03 one group chose to stop after delivering the carton. In layout 05 the hand stopped when it could not verify a lift. In [real-time layout 02](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&cohort=pilot&recording=02#twoParcels), only the fixed rules stopped before releasing the carton.
 - [First study, three decisions about one carton](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#matched) · [同一布局，三组决策](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#matched). Compare the scene and wrist footage with the grasp choices, lift traces and final scores.
 - [Two ways to lose the last parcel](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#retake) · [扁包交付复测](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#retake). Two development layouts each show a **50/100** run and a **100/100** repeat. Several decisions changed between runs.
@@ -30,6 +31,18 @@ On the same 88 opening videos, the first choice fell within 0.20 seconds of the 
 
 Across the same 47 third-party videos, the full search found 35 clear examples. The first selection found 22 under the original readings and 24 on repeat review. The same AI assistant judged both rounds. Only derived outcomes appear here. The source recordings remain with [HumanoidDojo RW3](https://huggingface.co/datasets/HumanoidLab/HumanoidDojo/tree/3bab9ea32580505f18322ba97bb3046299e677cc/Humanoid-Real/maching/throw_trash_long_dis/30hz).
 
+## Both parcels · 90 trials on known layouts
+
+[Compare all scores](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&cohort=matched#pairResults) · [逐布局对照](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh&cohort=matched#pairResults) · [Download 90 outcomes](two-parcels.csv)
+
+The hand earned 100 points in **81/90** scored runs of the local RUABench leak task, D-LEAK-02-DEX. The formal study started over on the same 15 layouts as the earlier carton study. It excludes every pilot run. Dry carton deliveries changed from 48/90 to 84/90. Several actions changed and the hand also attempted the mailer. These results measure the whole task and cannot isolate any one change. A controlled finish also requires evidence of lift, support and an executed release for each parcel. **79/90** runs met this stricter criterion.
+
+| Decision setting | Native pass · paused | Native pass · real time | All native passes | Controlled finishes | Mean score /100 |
+|---|---:|---:|---:|---:|---:|
+| A · Fixed rules | 15/15 | 14/15 | 29/30 | 29/30 | 97.3 |
+| B · One visual plan | 14/15 | 14/15 | 28/30 | 28/30 | 94.7 |
+| C · Replanning allowed | 15/15 | 9/15 | 24/30 | 22/30 | 87.0 |
+
 ## Both parcels · Interrupted pilot
 
 [Compare all scores](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&cohort=pilot#pairResults) · [逐布局对照](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh&cohort=pilot#pairResults) · [Download 69 outcomes](two-parcels-pilot.csv)
@@ -42,7 +55,9 @@ The hand earned 100 points in **57/69** scored runs of the local RUABench leak t
 | B · One visual plan | 14/15 | 6/8 | 20/23 | 90.9 |
 | C · Replanning allowed | 13/15 | 6/8 | 19/23 | 88.7 |
 
-The wall includes 22 full-score pilot clips and three development clips alongside five other demonstrations. The three synchronized comparisons come from this pilot. They show different outcomes on the same table. Paused-clock excerpts start at 37 s in layout 03 and 25 s in layout 05. Real-time layout 02 starts at 25 s. Each view holds its last frame once that run ends. Scores cover each entire run. Response times in the CSV may overlap movement.
+[Watch 30 formal clips on known layouts](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&wall=matched#demos). Each recording links to the score of that exact trial.
+
+The first six walls include 22 full-score pilot clips and three development clips alongside five other demonstrations. The three pilot comparisons remain available separately. They show different outcomes on the same table. Paused-clock excerpts start at 37 s in layout 03 and 25 s in layout 05. Real-time layout 02 starts at 25 s. Each view holds its last frame once that run ends. Scores cover each entire run. Response times in the CSV may overlap movement.
 
 ## First study · One carton in 90 trials
 

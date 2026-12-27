@@ -3,7 +3,8 @@
  if(typeof parcelPairData==='undefined')return;
  const arms=['A','B','C'],modes=['offline','realtime'];
  const layouts=Array.from({length:15},(_,n)=>n+1);
- const completeGrid=data=>data?.complete===true&&data.rows?.length===90&&modes.every(m=>layouts.every(n=>
+ const completeGrid=data=>data?.complete===true&&data.rows?.length===90&&
+  data.rows.every(r=>typeof r.controlled==='boolean'&&(!r.controlled||r.full)&&r.full===(r.score===100))&&modes.every(m=>layouts.every(n=>
   arms.every(a=>data.rows.some(r=>r.layout===n&&r.clock===m&&r.arm===a))));
  const {published,clips,matched,fresh}=parcelPairData;
  if(parcelPairData.cohort!=='pilot'||parcelPairData.complete!==false)return;
@@ -11,7 +12,12 @@
  if(published&&matched?.cohort==='matched'&&completeGrid(matched))studiesByName.matched=matched;
  if(studiesByName.matched&&fresh?.cohort==='fresh'&&completeGrid(fresh))studiesByName.fresh=fresh;
  const studyNames=Object.keys(studiesByName),multi=studyNames.length>1;
- const studyFrom=u=>studyNames.includes(u.searchParams.get('cohort'))?u.searchParams.get('cohort'):'pilot';
+ function studyFrom(u){
+  const set=u.searchParams.get('cohort');
+  if(set)return studyNames.includes(set)?set:'pilot';
+  if(u.searchParams.has('recording'))return 'pilot';
+  return studiesByName.matched?'matched':'pilot';
+ }
  let cohort=studyFrom(url);
  let rows=studiesByName[cohort].rows;
  const get=(id,mode,arm,set=cohort)=>studiesByName[set]?.rows?.find(r=>r.layout===id&&r.clock===mode&&r.arm===arm);
@@ -40,7 +46,16 @@
   wet:['Parcel got wet','包裹沾水'],
   incomplete:['Incomplete','未完成']
  };
- const overview=r=>t(outcomes[r.terminal]||outcomes.incomplete);
+ const nativeOnly=r=>r.full&&r.controlled===false;
+ const overview=r=>nativeOnly(r)?fmt('Native pass only','仅原生达标'):t(outcomes[r.terminal]||outcomes.incomplete);
+ const controlledOutcome=r=>{
+  if(r.controlled)return fmt('Yes','是');
+  if(!r.full)return fmt('No','否');
+  const both=field=>['carton','mailer'].every(item=>r.plan.some(p=>p.item===item&&p[field]));
+  if(!both('lift'))return fmt('Lift unverified','抬升未确认');
+  if(!both('support'))return fmt('Support unverified','放稳未确认');
+  return fmt('Release unverified','松手未确认');
+ };
  const grip=p=>p.grip==='power'?fmt('Power','包握'):fmt('Pinch','捏取');
  const how=p=>grip(p)+' '+pct(p.closure)+' · '+(p.speed==='slow'?fmt('slow','慢速'):fmt('normal','常速'));
  const followup=r=>extra(r)?.decision==='stop'?'stop':r.refresh;
@@ -78,6 +93,7 @@
     r.calls.length===1?fmt('1 call','1 次请求'):requests(r))+'</span>';
   let html='<table class="pairTable">'+head+'<tbody>';
   if(!slim)html+=line(fmt('Score','原生分'),r=>'<b>'+r.score+'</b> <span>'+overview(r)+'</span>');
+  if(!slim&&cohort!=='pilot')html+=line(fmt('Control','受控完成'),r=>'<span class="releaseResult" data-outcome="'+(r.controlled?'yes':nativeOnly(r)?'unknown':'no')+'">'+controlledOutcome(r)+'</span>');
   html+=line(fmt('Carton','纸箱'),r=>decision(r,'carton'))+
         line(fmt('Mailer','扁包'),r=>decision(r,'mailer'))+
         line(fmt('Response','总响应'),total)+'</tbody></table>';
@@ -85,10 +101,62 @@
  }
  const queryClock=url.searchParams.get('timing');
  let timing=modes.includes(queryClock)&&rows.some(r=>r.clock===queryClock)?queryClock:'offline';
- let layout=+url.searchParams.get('layout')||(cohort==='pilot'?3:1);
- const recordingMode=id=>clips.find(c=>c.layout===id)?.clock;
- const installed=(id,mode=recordingMode(id),set=cohort)=>set==='pilot'&&!!mode&&arms.every(a=>
-  clips.some(c=>c.layout===id&&c.clock===mode&&c.arm===a)&&get(id,mode,a,set));
+ // Synchronized comparisons remain separate from the opening film selection.
+ const knownFilms=[{"key":"known-02-a","layout":2,"arm":"A","clock":"realtime","frames":304,"startFrame":1040,"posterFrame":260,"endS":67.1,"endsRun":true},{"key":"known-02-b","layout":2,"arm":"B","clock":"realtime","frames":533,"startFrame":1040,"posterFrame":260,"endS":78.55,"endsRun":true},{"key":"known-02-c","layout":2,"arm":"C","clock":"realtime","frames":378,"startFrame":1040,"posterFrame":260,"endS":70.8,"endsRun":true,"lastActionS":70.25},{"key":"known-09-a","layout":9,"arm":"A","clock":"offline","frames":571,"startFrame":500,"posterFrame":184,"endS":53.45,"endsRun":true},{"key":"known-09-b","layout":9,"arm":"B","clock":"offline","frames":1702,"startFrame":500,"posterFrame":184,"endS":110.0,"endsRun":true,"lastActionS":36.05},{"key":"known-09-c","layout":9,"arm":"C","clock":"offline","frames":642,"startFrame":500,"posterFrame":184,"endS":57.0,"endsRun":true},{"key":"known-06-a","layout":6,"arm":"A","clock":"offline","frames":273,"startFrame":1020,"posterFrame":220,"endS":64.55,"endsRun":true},{"key":"known-06-b","layout":6,"arm":"B","clock":"offline","frames":373,"startFrame":1020,"posterFrame":220,"endS":69.55,"endsRun":true},{"key":"known-06-c","layout":6,"arm":"C","clock":"offline","frames":297,"startFrame":1020,"posterFrame":220,"endS":65.75,"endsRun":true,"lastActionS":65.15}];
+ const reels={pilot:clips,matched:knownFilms};
+ const library=(set=cohort)=>reels[set]||[];
+ const recordingMode=(id,set=cohort)=>library(set).find(c=>c.layout===id)?.clock;
+ const installed=(id,mode=recordingMode(id),set=cohort)=>!!mode&&arms.every(a=>
+  library(set).some(c=>c.layout===id&&c.clock===mode&&c.arm===a)&&get(id,mode,a,set));
+ const clipChoices={
+  pilot:[[3,'Chose to stop','主动停止'],[5,'Lift check','未确认抬起'],[2,'Support check','未确认放稳']],
+  matched:[[2,'Same score','同分异果'],[9,'Support check','放稳核验'],[6,'Slipped mailer','扁包滑落']]
+ };
+ const choices=(set=cohort)=>(clipChoices[set]||[]).filter(([n])=>installed(n,recordingMode(n,set),set));
+ const opening=(set=cohort)=>choices(set)[0]?.[0];
+ const defaultLayout=set=>opening(set)||1;
+ const formalStory=id=>{
+  if(id===2)return fmt(
+   'All three earned 100. A and B set both parcels down before releasing them. C’s mailer slipped into the target. A’s next request failed after the trial ended.',
+   '三组都得了 100 分。A、B 先放稳两件包裹再松手。C 的扁包滑进目标区。A 在评测结束后发出的等待请求出现通信异常。');
+  if(id===9)return fmt(
+   'B stopped at 36.05 s without confirming support under the carton. It earned 20 points for closing the tap. A and C placed and released both parcels.',
+   'B 未能确认纸箱放稳，在第 36.05 秒停止操作，只拿到关阀的 20 分。A、C 都放稳了两件包裹并松手。');
+  if(id===6)return fmt(
+   'All three earned 100. A and B released the mailer on the mat. In C it slipped onto the mat before the hand could release it.',
+   '三组都得了 100 分。A、B 把扁包放稳在垫上再松手。C 的扁包在搬运途中滑落，恰好落在目标垫上。');
+  return '';
+ };
+ function badgeLabel(r) {
+  if(cohort!=='matched')return overview(r);
+  if(r.layout===2&&r.arm==='A')return fmt('Placed · late error','放稳 · 结束后异常');
+  if(r.full&&!r.controlled)return fmt('Slipped onto mat','滑入目标区');
+  if(r.controlled)return fmt('Controlled finish','受控完成');
+  return overview(r);
+ }
+ function formalEvidence(mode){
+  return (mode==='realtime'?
+   fmt('Simulation time kept running during decisions. A lost its connection after both releases and the final verdict.','等待决策时仿真继续。A 已完成两次松手并获得终局得分，随后发生通信异常。'):
+   fmt('The simulation clock paused during decisions.','等待决策时仿真暂停。'))+
+   fmt(' The three scene cameras start at '+(begin/20).toFixed(2)+' s. Each view holds its last frame when that run ends. Scores cover the entire run.',
+       ' 三路外部机位录像均从第 '+(begin/20).toFixed(2)+' 秒开始。各路结束后停留在末帧。分数取自整局。');
+ }
+ function syncButtons(){
+  const items=choices();
+  for(const [i,b] of Array.from($('pairExamples').children).entries()){
+   const item=items[i];
+   b.disabled=b.hidden=!item;
+   if(!item){b.removeAttribute('data-example');b.setAttribute('aria-pressed','false');continue}
+   const [n,en,zh]=item;
+   b.dataset.example=String(n);
+   b.textContent=pad(n)+' · '+fmt(en,zh);
+   b.title=condition(recordingMode(n));
+   b.setAttribute('aria-pressed',String(n===example));
+  }
+ }
+ let layout=+url.searchParams.get('layout')||defaultLayout(cohort);
+ if(!url.searchParams.has('timing')&&!url.searchParams.has('layout'))
+  timing=recordingMode(layout)||timing;
  const recording=+url.searchParams.get('recording');
  if(!url.searchParams.has('layout')&&installed(recording)){
   layout=recording;
@@ -100,15 +168,52 @@
   u.searchParams.set('layout',pad(layout));
   u.searchParams.set('timing',timing);
   u.searchParams.set('cohort',cohort);
-  if(canPlay&&cohort==='pilot')u.searchParams.set('recording',pad(example));else u.searchParams.delete('recording');
+  if(canPlay&&installed(example))u.searchParams.set('recording',pad(example));else u.searchParams.delete('recording');
   if(destination)u.hash=destination;
   if(push)history.pushState(null,'',u);else history.replaceState(null,'',u);
  }
  const clocks=Array.from($('pairedTiming').children);
  const count=(list,match)=>list.filter(match).length;
  const wins=list=>count(list,r=>r.full);
+ const controlled=list=>count(list,r=>r.controlled===true);
+ const dualNote=list=>fmt(wins(list)+'/'+list.length+' native passes · '+controlled(list)+'/'+list.length+' controlled finishes',
+      '原生达标 '+wins(list)+'/'+list.length+' · 受控完成 '+controlled(list)+'/'+list.length);
+ function studyUrl(set,anchor){
+  const u=new URL(location.href);
+  for(const key of ['recording','layout','timing'])u.searchParams.delete(key);
+  u.searchParams.set('cohort',set);u.hash=anchor;
+  return u.href;
+ }
+ function jumpTo(event,set,anchor){
+  if(event.ctrlKey||event.shiftKey||event.altKey||event.metaKey)return;
+  event.preventDefault();
+  visitStudy(set,anchor);
+ }
+ function wallScores(){
+  const region=$('wallResults');
+  if(!region||!multi)return;
+  region.hidden=false;
+  const intro=document.createElement('span');
+  const single=studyNames.length===2;
+  intro.textContent=single?setLabel(studyNames[1]):fmt('Native passes','原生达标');
+  region.replaceChildren(intro);
+  for(const set of studyNames.slice(1)){
+   const results=studiesByName[set].rows;
+   const score=wins(results)+'/'+results.length;
+   const a=document.createElement('a');
+   a.href=studyUrl(set,'pairResults');
+   a.dataset.study=set;
+   a.setAttribute('aria-label','RUABench · '+setLabel(set)+' · '+dualNote(results)+' · '+fmt('See all scores','查看逐局得分'));
+   a.innerHTML=single?
+    '<b>'+score+'</b> '+fmt('native','原生达标')+' · <strong>'+controlled(results)+'/'+results.length+'</strong> '+fmt('controlled','受控完成')+icon('down'):
+    (set==='matched'?fmt('Known','已见'):fmt('New','新布局'))+' <b>'+score+'</b>'+icon('down');
+   a.onclick=event=>jumpTo(event,set,'pairResults');
+   region.append(a);
+  }
+ }
  function batchLabels(){
   $('twoParcels').dataset.cohort=cohort;
+  wallScores();
   $('pairStudies').hidden=$('pairBatchRow').hidden=!multi;
   $('pairCsv').href=cohort==='matched'?'two-parcels.csv':'two-parcels-'+cohort+'.csv';
   $('pairCsv').setAttribute('aria-label',setLabel(cohort)+' · '+fmt('Download trial records','下载逐局记录'));
@@ -126,16 +231,39 @@
    if(b.hidden)continue;
    const items=studiesByName[set].rows;
    b.setAttribute('aria-pressed',String(set===cohort));
-   b.innerHTML='<span>'+setLabel(set)+'</span><strong>'+wins(items)+'<small>/'+items.length+'</small></strong><small>'+fmt('Full passes','完整通过')+'</small>';
+   b.innerHTML='<span>'+(set==='pilot'?fmt('Pilot replays','试跑录像'):setLabel(set))+'</span><strong>'+wins(items)+'<small>/'+items.length+'</small></strong><small>'+(set==='pilot'?fmt('Full passes','完整通过'):fmt('Native passes','原生达标'))+'</small>';
   }
   $('pairBatchLabel').textContent=setLabel(cohort)+fmt(' · '+rows.length+' runs',' · '+rows.length+' 局');
   $('pairBatchSwitch').querySelector('span').textContent=alternate==='pilot'?fmt('Watch pilot replays','看试跑录像'):alternate==='fresh'?fmt('See new layouts','查看新随机布局'):fmt('See known layouts','查看已见布局');
   const old=document.querySelector('[data-revisit]');
-  if(old){
-   const u=new URL(location.href);
-   u.searchParams.set('cohort','matched');u.searchParams.delete('recording');u.searchParams.delete('layout');u.searchParams.delete('timing');u.hash='pairResults';
-   old.href=u.href;
-  }
+  if(old)old.href=studyUrl('matched','pairResults');
+ }
+ function controlledReport(){
+  const labels=[fmt('Group','分组'),fmt('Native pass','原生达标'),fmt('Controlled finish','受控完成'),fmt('Mean /100','均分 /100')];
+  const report=(list,title)=>{
+   const average=list.reduce((sum,r)=>sum+r.score,0)/list.length;
+   const cell=(number,kind)=>'<td class="'+kind+'"><b>'+number+'<small>/'+list.length+'</small></b><i aria-hidden="true" style="--portion:'+100*number/list.length+'%"></i></td>';
+   return '<tr><th scope="row">'+title+'</th>'+cell(wins(list),'nativeCount')+cell(controlled(list),'controlledCount')+'<td class="nativeAverage">'+average.toFixed(1)+'</td></tr>';
+  };
+  $('duoTotals').innerHTML='<table aria-labelledby="pairReportTitle"><thead><tr>'+labels.map(l=>'<th scope="col">'+l+'</th>').join('')+'</tr></thead>'+
+   '<tbody>'+arms.map(a=>report(rows.filter(r=>r.arm===a),a+' · '+t(names[a]))).join('')+'</tbody><tfoot>'+
+   report(rows,fmt('All groups','合计'))+'</tfoot></table>';
+  const gaps=rows.filter(nativeOnly);
+  $('controlledCriteria').textContent=fmt('A native pass earns 100 points from RUABench. A controlled finish also requires evidence that the hand lifted both parcels, set each on a support and released it.',
+   '原生达标指 RUABench 判定为 100 分。受控完成还需逐件确认抬升、放稳，并实际执行松手。')+
+   (gaps.length?fmt(' A gold mark identifies runs that meet only the first criterion.','金色标记表示仅原生达标。'):'');
+  const button=$('nextNativeOnly');
+  button.hidden=!gaps.length;
+  if(!gaps.length){button.onclick=null;return}
+  button.querySelector('span').textContent=fmt('Review native passes without confirmed control ('+gaps.length+')','逐一查看仅原生达标的 '+gaps.length+' 局');
+  const cases=gaps.filter((r,i)=>!gaps.slice(0,i).some(prev=>prev.clock===r.clock&&prev.layout===r.layout));
+  button.onclick=()=>{
+   const position=cases.findIndex(r=>r.clock===timing&&r.layout===layout);
+   const next=cases[(position+1)%cases.length];
+   timing=next.clock;layout=next.layout;drawScores();remember();
+   $('pairedCaption').focus({preventScroll:true});
+   $('pairedSelected').scrollIntoView({block:'start',behavior:'instant'});
+  };
  }
  function highlights(){
   batchLabels();
@@ -145,17 +273,24 @@
    fmt('Pilot recordings · The test stopped after 69 scored runs. The remaining 21 have no score.','早期试跑录像 · 测试中断前有 69 局有效成绩，余下 21 局不计分。'):
    fmt('Private preview · '+rows.length+' recorded runs · blank cells have no result','本地预览 · 已记录 '+rows.length+' 局 · 空缺不计分');
   $('pairReportTitle').textContent=setLabel(cohort)+fmt(' · '+rows.length+' scored runs',' · '+rows.length+' 局有效成绩');
-  $('pairTotalLink').textContent=fmt(wins(rows)+'/'+rows.length+' full passes · Scores',wins(rows)+'/'+rows.length+' 局完整通过 · 查分');
+  $('pairTotalLink').textContent=(multi?setLabel(cohort)+' · ':'')+(pilot?fmt(wins(rows)+'/'+rows.length+' full passes · Scores',wins(rows)+'/'+rows.length+' 局完整通过 · 查分'):dualNote(rows));
+  $('pairTotalLink').parentElement.href=studyUrl(cohort,'pairResults');
   $('duoReadout').textContent=cohort==='fresh'?
-   fmt('The hand finished '+wins(rows)+' of 90 trials across 15 new arrangements of the same objects. All three groups tried every layout with both clocks.',
-       '换用 15 个随机种子重新摆放相同物体。三组采用两种计时方式逐一测试，共 90 局，完整通过 '+wins(rows)+' 局。'):!pilot?
-   fmt('The hand completed '+wins(rows)+' of 90 trials on the same 15 layouts as the earlier carton study. Each group ran each layout twice, once per clock setting. Results cover one local RUABench task.',
-       '沿用首轮纸箱实验的 15 个布局，每组各跑两种计时。共 90 局，完整通过 '+wins(rows)+' 局。结果仅覆盖本地 RUABench 的这项任务。'):
+   fmt('The same objects appear in 15 new arrangements. All three groups tried each layout with both clocks. ',
+       '相同物体换成 15 种新摆放，三组在两种计时方式下逐一测试。')+dualNote(rows):!pilot?
+   fmt('The three groups tried all 15 layouts from the earlier carton study with both clocks. Results cover one local RUABench task. ',
+       '沿用首轮纸箱实验的 15 个布局，每组各跑两种计时。结果仅覆盖本地 RUABench 的这项任务。')+dualNote(rows):
    fmt('The hand passed '+wins(rows)+' of '+rows.length+' scored pilot runs on one local RUABench task. ', '本地 RUABench 漏水任务的早期试跑中，'+rows.length+' 局有效，'+wins(rows)+' 局完整通过。')+
    (published?fmt('The test stopped after 15 layouts with the clock paused and eight in real time. Dashes mark unscored runs.','暂停计时测了 15 个布局，实时计时测完 8 个布局后中断。横线表示无成绩。'):'');
-  const rubric=[[20,'Tap closed','关阀'],[30,'Dry carton','纸箱干燥送达'],[30,'Dry mailer','扁包干燥送达'],[20,'Full task passed','整局判定通过']];
+  const rubric=[[20,'Tap closed','关阀'],[30,'Dry carton','纸箱干燥送达'],[30,'Dry mailer','扁包干燥送达'],[20,'Full task passed','整局通过']];
   $('duoRubric').innerHTML='<p>'+fmt('How a run earns 100 points','满分 100 分怎么算')+'</p><div>'+
    rubric.map(([points,en,cn])=>'<div><b>+'+points+'</b><span>'+fmt(en,cn)+'</span></div>').join('')+'</div>';
+  $('controlledReview').hidden=pilot;
+  $('duoTotals').classList.toggle('dualResults',!pilot);
+  if(!pilot){controlledReport();return}
+  $('controlledCriteria').textContent='';
+  $('nextNativeOnly').onclick=null;
+  $('nextNativeOnly').querySelector('span').textContent='';
   $('duoTotals').innerHTML=arms.map(a=>{
    const list=rows.filter(r=>r.arm===a);
    const avg=list.reduce((sum,r)=>sum+r.score,0)/(list.length||1);
@@ -201,7 +336,7 @@
   const set=movieSet(c);
   if(!studyNames.includes(set))return false;
   const r=get(c.layout,c.clock,c.arm,set);
-  return !!r&&r.full&&r.score===c.score;
+  return !!r&&r.full&&r.score===c.score&&(set==='pilot'||r.controlled===true);
  }
  function matchingFilms(){
   const shelf=$('scoreClips');
@@ -265,7 +400,7 @@
   });
   $('pairTimingNote').textContent=(timing==='offline'?
    fmt('Simulation pauses while waiting. ','等待决策时，仿真暂停。'):fmt('Simulation continues while waiting. ','等待决策时，仿真继续。'))+
-   fmt(wins(currentRows)+'/'+currentRows.length+' full passes.',wins(currentRows)+'/'+currentRows.length+' 局完整通过。');
+   (cohort==='pilot'?fmt(wins(currentRows)+'/'+currentRows.length+' full passes.',wins(currentRows)+'/'+currentRows.length+' 局完整通过。'):dualNote(currentRows));
   $('pairNext').hidden=!split.length;
   $('pairNext').onclick=()=>{
    const id=split.find(id=>id>layout)??split[0];
@@ -286,8 +421,8 @@
     button.type='button';button.dataset.layout=id;
     button.disabled=!available.includes(id);
     button.innerHTML='<span>'+pad(id)+'</span>'+list.map(r=>
-      r?'<b class="'+(r.full?'isPass':r.score?'isPartial':'isFail')+'">'+r.score+'</b>':'<b class="empty">—</b>').join('');
-    button.setAttribute('aria-label',heading(id)+' · '+list.map((r,i)=>arms[i]+' '+(r?r.score:fmt('pending','暂无记录'))).join(' · '));
+      r?'<b class="'+(nativeOnly(r)?'nativeOnly':r.full?'isPass':r.score?'isPartial':'isFail')+'">'+r.score+'</b>':'<b class="empty">—</b>').join('');
+    button.setAttribute('aria-label',heading(id)+' · '+list.map((r,i)=>arms[i]+' '+(r?r.score+(nativeOnly(r)?' '+overview(r):''):fmt('pending','暂无记录'))).join(' · '));
     button.onclick=()=>{select(id);remember()};
     box.append(button);
    }
@@ -317,10 +452,14 @@
      [old?.score,r?.score,old?success(old.delivered):null,r?success(r.carton):null].map(x=>'<td>'+(x??'—')+'</td>').join('')+'</tr>';
    }).join('')+'</tbody></table>';
  }
- let duel='BC';
+ let duel='BC',duelMetric='full';
  const duels=[...$('duelGroups').children];
  for(const btn of duels)btn.onclick=()=>{duel=btn.dataset.duel;duelChart()};
+ for(const btn of $('duelMetric').children)btn.onclick=()=>{duelMetric=btn.dataset.result;duelChart()};
  function duelChart(){
+  $('duelMetric').hidden=cohort==='pilot';
+  $('duelMetric').setAttribute('aria-label',fmt('Pass criteria','判定标准'));
+  for(const btn of $('duelMetric').children)btn.setAttribute('aria-pressed',String(duelMetric===btn.dataset.result));
   $('duelGroups').setAttribute('aria-label',fmt('Decision groups','对照组别'));
   for(const btn of duels){
    const [a,b]=btn.dataset.duel;
@@ -332,11 +471,12 @@
   for(const clock of modes)for(const n of layouts){
    const first=get(n,clock,a),second=get(n,clock,b);
    if(!first||!second)continue;
-   bins[(first.full?0:2)+(second.full?0:1)].push({clock,n});
+   bins[(first[duelMetric]?0:2)+(second[duelMetric]?0:1)].push({clock,n});
   }
   const total=bins.flat().length;
   const labels=[fmt('Both finished','都完成'),fmt(a+' only','仅 '+a+' 完成'),fmt(b+' only','仅 '+b+' 完成'),fmt('Neither finished','都未完成')];
-  $('duelTitle').textContent=t(names[a])+' '+fmt('vs','与')+' '+t(names[b])+' · '+fmt(total+' paired comparisons',total+' 对相同条件');
+  $('duelTitle').textContent=t(names[a])+' '+fmt('vs','与')+' '+t(names[b])+' · '+fmt(total+' paired comparisons',total+' 对相同条件')+
+   (cohort==='pilot'?'':' · '+(duelMetric==='full'?fmt('Native pass','原生达标'):fmt('Controlled finish','受控完成')));
   const chart=$('duelPairs');
   chart.replaceChildren();
   for(const [i,bin] of bins.entries()){
@@ -364,7 +504,7 @@
  function roundChart(data,prior){
   const chart=$('roundHistory');
   chart.replaceChildren();
-  const groups=[[fmt('Dry carton','纸箱干燥送达'),r=>prior(r).delivered,r=>r.carton],[fmt('Full task','完整任务'),r=>prior(r).full,r=>r.full]];
+  const groups=[[fmt('Dry carton','纸箱干燥送达'),r=>prior(r).delivered,r=>r.carton],[fmt('Native pass','原生达标'),r=>prior(r).full,r=>r.full]];
   if(!data.length)return;
   for(const [title,before,after] of groups){
    const entry=document.createElement('div');
@@ -392,7 +532,7 @@
   const prior=r=>cartonStudy.find(p=>p.layout===r.layout&&p.arm===r.arm&&p.clock===r.clock);
   const data=rows.filter(prior);
   roundChart(data,prior);
-  const cols=[fmt('Group','分组'),fmt('Earlier · carton','首轮纸箱'),fmt('Now · carton','本轮纸箱'),fmt('Earlier · both','首轮完整'),fmt('Now · both','本轮完整')];
+  const cols=[fmt('Group','分组'),fmt('Earlier · carton','首轮纸箱'),fmt('Now · carton','本轮纸箱'),fmt('Earlier · 100','首轮满分'),fmt('Now · 100','本轮满分')];
   $('pairedHistory').innerHTML='<p>'+fmt('All '+data.length+' matched conditions','已配对的 '+data.length+' 个条件')+'</p><table class="pairHistory"><thead><tr>'+cols.map(h=>'<th scope="col">'+h+'</th>').join('')+'</tr></thead><tbody>'+
    arms.map(a=>{
     const next=data.filter(r=>r.arm===a),before=next.map(prior);
@@ -405,7 +545,7 @@
  const views=arms.map(arm=>{
   const node=document.createElement('div');node.dataset.arm=arm;
   const player=document.createElement('video');
-  player.playsInline=true;player.muted=true;player.preload='none';
+  player.playsInline=true;player.muted=true;player.preload='none';player.loading='lazy';
   player.setAttribute('aria-label',arm);
   const status=document.createElement('span');status.hidden=true;
   node.append(player,status);filmHost.append(node);videos.push(player);
@@ -481,7 +621,7 @@
  }
 
  const isActive=()=>views.some(v=>!v.player.paused&&!v.player.ended);
- const createScore=(v,r)=>'<span>'+v.arm+' · '+t(names[v.arm])+'</span><strong>'+score(r)+'</strong><small>'+overview(r)+'</small>';
+ const createScore=(v,r)=>'<span>'+v.arm+' · '+t(names[v.arm])+'</span><strong>'+score(r)+'</strong><small>'+badgeLabel(r)+'</small>';
  function zoom(arm){
   lens=arm;
   trio.dataset.focus=arm;
@@ -503,15 +643,15 @@
   const list=byLayout(example,mode);
   const stopped=views.find(v=>v.meta.lastActionS!=null);
   const label=condition(mode);
-  $('trioMode').textContent=label+fmt(' · Synced replays · Final scores',' · 三路同步 · 终局得分');
-  $('duoSynopsis').textContent=example===2?
+  $('trioMode').textContent=setLabel(cohort)+' · '+label+fmt(' · Synced replays · Final scores',' · 三路同步 · 终局得分');
+  $('duoSynopsis').textContent=cohort==='matched'?formalStory(example):example===2?
    fmt('A and B chose a power grasp at 65% closure and normal speed. A could not confirm support after repeated checks and never issued a release. B and C delivered both parcels.',
        'A、B 都用常速、65% 闭合度包握纸箱。A 多次检查仍未确认放稳，没下达松手指令。B、C 都送达了两件包裹。'):
    example===3?
    fmt('A and B delivered both parcels. C took a second look during the lift. Its decision to stop took effect after the carton arrived.','A、B 两组都送达了两件包裹。C 在抬箱时再次看图，交付纸箱后执行了停止指令，扁包仍留在桌上。'):
    fmt('B stopped when its visual check could not confirm the lift. The carton was still between the fingers. A and C finished both deliveries.','B 组的视觉检查没能确认抬升，随即停止。此时纸箱还在指间。A、C 两组都完成了交付。');
-  $('recordingDetails').innerHTML=detail(list,true);
-  $('trioEvidence').textContent=(mode==='realtime'?
+  $('recordingDetails').innerHTML=detail(list,cohort==='pilot');
+  $('trioEvidence').textContent=cohort==='matched'?formalEvidence(mode):(mode==='realtime'?
    fmt('The clock kept running as decisions came in. These runs have the same initial layout. The difference between A and B cannot be attributed to the selected carton grip.',
        '等待决策时仿真照常计时。三组使用相同初始布局，A、B 的不同结局不能归因于所选纸箱抓型。'):
    fmt('The simulation paused while waiting for decisions. Model requests can overlap movement.','等待决策时仿真暂停。请求与执行可能重叠。'))+
@@ -537,24 +677,21 @@
   $('pairExamples').setAttribute('aria-label',fmt('Recorded layout','录像布局'));
   $('trioScores').setAttribute('aria-label',fmt('Enlarge one group','放大一组'));
   $('trioWide').setAttribute('aria-label',fmt('Toggle fullscreen','切换全屏'));
-  $('trioJump').textContent=fmt('See the stop','看停止时刻')+' '+stopped.meta.lastActionS.toFixed(2)+' s';
+  $('trioJump').textContent=(cohort==='matched'&&example!==9?fmt('See slip alert','看滑落提示'):fmt('See the stop','看停止时刻'))+' '+stopped.meta.lastActionS.toFixed(2)+' s';
   seek.setAttribute('aria-label',fmt('Simulation time','仿真时间'));
-  for(const button of $('pairExamples').children){
-   button.disabled=button.hidden=!installed(+button.dataset.example);
-   if(!button.hidden)button.title=condition(recordingMode(+button.dataset.example));
-   button.setAttribute('aria-pressed',String(+button.dataset.example===example));
-  }
+  syncButtons();
   for(const [i,v] of views.entries()){
    v.player.setAttribute('aria-label',heading(example)+' · '+label+' · '+v.arm+' · '+t(names[v.arm]));
    v.badge.innerHTML=createScore(v,list[i]);
    v.badge.dataset.full=String(list[i].full);
+   v.badge.dataset.release=cohort==='matched'&&nativeOnly(list[i])?'slip':'standard';
    v.badge.title=fmt('Enlarge group ','放大 ')+v.arm;
   }
   zoom(lens);caption();
   frame=-1;renderClock();
  }
  function renderClock(){
-  if(!master||cohort!=='pilot')return;
+  if(!master||!installed(example))return;
   const f=preview?views[0].meta.posterFrame:Math.min(end,Math.max(0,Math.floor(master.currentTime*20+.0001)));
   if(f===frame)return;
   frame=f;
@@ -570,7 +707,10 @@
   for(const v of views){
    const finished=now>=v.meta.endS;
    const idle=v.meta.lastActionS!=null&&now>=v.meta.lastActionS;
-   v.status.textContent=finished?fmt('Ended','已结束'):idle?fmt('Commands stopped','动作停止'):'';
+   const formal=cohort==='matched';
+   v.status.textContent=finished?(formal&&example===2&&v.arm==='A'?
+     fmt('Ended · connection error','结束后通信异常'):fmt('Ended','已结束')):
+     idle?(formal&&example!==9?fmt('Slip alert','滑落提示'):fmt('Commands stopped','动作停止')):'';
    v.status.hidden=!(finished||idle);
   }
  }
@@ -596,12 +736,12 @@
   if(master.ended){stop();return}
   for(const {player,meta} of views){
    if(player===master||player.seeking||player.ended||frame>=meta.frames-1)continue;
-   if(Math.abs(player.currentTime-master.currentTime)>.095)player.currentTime=master.currentTime;
+   if(Math.abs(player.currentTime-master.currentTime)>.075)player.currentTime=master.currentTime;
   }
   if(isActive())raf=requestAnimationFrame(step);
  }
  async function startPlayback(){
-  if(!master||cohort!=='pilot')return;
+  if(!master||!installed(example))return;
   noAutoplay();
   const ticket=++token;
   pauseOthers(...trioPlayers);
@@ -620,10 +760,10 @@
  function chooseClip(id,run=false){
   if(!canPlay||!installed(id))return;
   stop();example=id;preview=true;frame=-1;lens='';
-  trio.dataset.halt=clips.find(c=>c.layout===id&&c.lastActionS!=null).arm;
+  trio.dataset.halt=library().find(c=>c.layout===id&&c.lastActionS!=null).arm;
   $('trioFault').hidden=true;
   for(const v of views){
-   const meta=clips.find(c=>c.arm===v.arm&&c.layout===example);
+   const meta=library().find(c=>c.arm===v.arm&&c.layout===example);
    v.meta=meta;
    if(!v.node.isConnected)filmHost.append(v.node);
    const src='media/paired/'+meta.key;
@@ -648,7 +788,7 @@
    v.player.addEventListener('loadedmetadata',()=>{v.player.playbackRate=rate});
    v.player.addEventListener('pause',caption);
    v.player.addEventListener('playing',caption);
-   v.player.addEventListener('error',()=>{if(!master||cohort!=='pilot')return;stop();$('trioFault').hidden=false});
+   v.player.addEventListener('error',()=>{if(!master||!installed(example)||!v.player.error)return;stop();$('trioFault').hidden=false});
    v.player.addEventListener('seeked',()=>{if(v.player===master)renderClock()});
   }
   transport.onclick=filmHost.onclick=()=>isActive()?stop():startPlayback();
@@ -675,7 +815,7 @@
    timing=recordingMode(example);layout=example;drawScores();remember();
   };
   new IntersectionObserver(([e])=>{
-   if(!master||cohort!=='pilot')return;
+   if(!master||!installed(example))return;
    if(!e.isIntersecting&&document.fullscreenElement!==trio){stop();return}
    if(!autoplayReady||!preview||e.intersectionRatio<.62||legacy||document.hidden||
       motion.matches||navigator.connection?.saveData||$('projection').open)return;
@@ -698,22 +838,27 @@
  }
  function switchStudy(next,id,mode,requested){
   if(!studyNames.includes(next))return;
+  const changed=next!==cohort;
+  if(changed){duelMetric='full';detachReplays()}
   cohort=next;rows=studiesByName[next].rows;
   layout=id;
   timing=modes.includes(mode)&&rows.some(r=>r.clock===mode)?mode:'offline';
-  const playable=cohort==='pilot'&&canPlay;
+  const playable=canPlay&&!!opening();
   $('pairedWatch').hidden=!playable;
   if(playable){
-   const desired=installed(requested)?requested:installed(layout,timing)?layout:(installed(example)?example:3);
+   const desired=installed(requested)?requested:installed(layout,timing)?layout:(!changed&&installed(example)?example:opening());
    if(!master||desired!==example)chooseClip(desired);
   }else detachReplays();
   relabel();
  }
  function visitStudy(next,anchor){
-  if(next===cohort)return;
-  switchStudy(next,next==='pilot'?3:1,timing);
+  if(next!==cohort)switchStudy(next,defaultLayout(next),recordingMode(defaultLayout(next),next)||'offline');
   remember(true,anchor);
   $(anchor).scrollIntoView({block:'start',behavior:'instant'});
+ }
+ $('pairTotalLink').parentElement.onclick=e=>jumpTo(e,cohort,'pairResults');
+ for(const link of document.querySelectorAll('a[href="#twoParcels"]')){
+  link.onclick=e=>jumpTo(e,studiesByName.matched?'matched':'pilot','twoParcels');
  }
  for(const b of $('pairBatches').children)b.onclick=()=>visitStudy(b.dataset.cohort,'pairStudies');
  $('pairBatchSwitch').onclick=()=>visitStudy(nextStudy(),nextStudy()==='pilot'?'pairStudies':'pairResults');
@@ -725,17 +870,17 @@
  window.addEventListener('popstate',()=>{
   const current=new URL(location.href);
   const next=studyFrom(current);
-  const id=+current.searchParams.get('layout')||(next==='pilot'?3:1);
-  const mode=current.searchParams.get('timing')||'offline';
+  const id=+current.searchParams.get('layout')||defaultLayout(next);
+  const mode=current.searchParams.get('timing')||recordingMode(id,next)||'offline';
   const clip=+current.searchParams.get('recording');
-  if(next!==cohort||layout!==id||timing!==mode||next==='pilot'&&clip&&clip!==example)switchStudy(next,id,mode,clip);
+  if(next!==cohort||layout!==id||timing!==mode||clip&&clip!==example)switchStudy(next,id,mode,clip);
  });
  function relabel(){
   highlights();drawScores();compareStudies();
-  if(master&&cohort==='pilot')guide();
+  if(master&&installed(example))guide();
  }
  $('twoParcels').hidden=false;
  document.addEventListener('showcase-language',relabel);
  switchStudy(cohort,layout,timing,recording);
- if((url.searchParams.has('cohort')&&url.searchParams.get('cohort')!==cohort)||(cohort!=='pilot'&&url.searchParams.has('recording')))remember();
+ if((url.searchParams.has('cohort')&&url.searchParams.get('cohort')!==cohort)||(url.searchParams.has('recording')&&!installed(recording)))remember();
 })();

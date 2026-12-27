@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#080c11">
 <link rel="icon" href="symbol.svg">
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/screening/pair.jpg" as="image">
+<link rel="preload" href="media/highlights/known77-01-carton-arrival.jpg" as="image">
 <link rel="stylesheet" href="showcase.css?v=51">
 <link rel="stylesheet" href="parcel.css?v=50">
 <link rel="stylesheet" href="benchmark.css?v=50">
@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="lid.css?v=2">
 <link rel="stylesheet" href="moments.css?v=1">
 <script defer src="evidence.js?v=50"></script>
-<script defer src="showcase.js?v=75"></script>
+<script defer src="showcase.js?v=04421fb82512"></script>
 <script defer src="parcel-data.js?v=50"></script>
 <script defer src="parcel.js?v=75"></script>
 <script defer src="parcel-trials.js?v=50"></script>
@@ -35,8 +35,8 @@
 <script defer src="moments.js?v=1"></script>
 <link rel="stylesheet" href="screening.css?v=75">
 <script defer src="decisions.js?v=75"></script>
-<script defer src="highlights.js?v=860f0da9dd33"></script>
-<script defer src="wall.js?v=d4d271c5632a"></script>
+<script defer src="highlights.js?v=6cd6274fc2b2"></script>
+<script defer src="wall.js?v=b1e67e2f38ad"></script>
 <script defer src="screening.js?v=75"></script>
 <link rel="stylesheet" href="lookup.css?v=75">
 <script defer src="media/lookup/replay.js?v=75"></script>
@@ -46,9 +46,10 @@
 <script defer src="media/commands/language.js"></script>
 <script defer src="commands.js?v=75"></script>
 <link rel="stylesheet" href="dark.css?v=75">
-<link rel="stylesheet" href="two-parcels.css?v=6059fc451e51">
-<script defer src="two-parcels-data.js?v=68e15ff8fda6"></script>
-<script defer src="two-parcels.js?v=67e4ec649850"></script>
+<link rel="stylesheet" href="two-parcels.css?v=11de03db3d8f">
+<script defer src="two-parcels-data.js?v=eb99f56b0a09"></script>
+<script defer src="two-parcels.js?v=f3a50b2a27e3"></script>
+<link rel="stylesheet" href="wall-sections.css?v=577a0c6f35de">
 <link rel="stylesheet" href="first-opening.css?v=2f24c38e9366">
 <script defer src="first-opening.js?v=ae12bdad14de"></script>
 </head>
@@ -77,31 +78,33 @@
 <div>
 <p data-z="从第一视角的人手示范，到能听懂指令的五指机械手。">From first-person demonstrations to a five-finger robot hand that follows instructions.</p>
 <p id="wallSummary" data-z="仿真精选片段 · 点选任一画面回放">Selected simulations · Choose a view to replay</p>
+<div id="wallResults" hidden></div>
 </div>
 </div>
-<div id="wall">
-<a class="screen" id="screenPair" href="#complete" data-start="0">
-<video poster="media/screening/pair.jpg" src="media/screening/pair.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-<span class="timecode" aria-hidden="true"><small>1×</small><small id="sourceClock">00:30.25</small></span>
-<span><svg><use href="#play"/></svg><b data-z="规则组实录 · 两件送达">Rules · Both delivered</b><em>100/100</em></span>
+<div id="wall" data-opener="known77-01-carton-arrival">
+<a class="screen" id="screenPair" data-classic="#complete" href="media/highlights/known77-01-carton-arrival.mp4" data-start="0">
+<video poster="media/highlights/known77-01-carton-arrival.jpg" data-classic="media/screening/pair.mp4" src="media/highlights/known77-01-carton-arrival.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span class="timecode" aria-hidden="true"><small>1×</small><small id="sourceClock">00:32.60</small></span>
+<span><svg><use href="#play"/></svg><b data-z="纸箱送上白垫">Carton to the ivory mat</b><em>100/100</em></span>
 </a>
-<a class="screen" id="screenSort" href="#library" data-film="studio">
-<video poster="media/screening/sort.jpg" src="media/screening/sort.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-<span><svg><use href="#play"/></svg><b data-z="分拣 · 轨迹重绘">Sorting · replay</b></span>
+<a class="screen" id="screenSort" data-classic="#library" href="media/highlights/known77-01-tap-turn.mp4" data-film="studio">
+<video poster="media/highlights/known77-01-tap-turn.jpg" data-classic="media/screening/sort.mp4" src="media/highlights/known77-01-tap-turn.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="旋转阀柄关水">Shut off the tap</b></span>
 </a>
-<a class="screen" id="screenDesk" href="#library" data-film="office">
-<video poster="media/screening/desk.jpg" src="media/screening/desk.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-<span><svg><use href="#play"/></svg><b data-z="双臂演示 · 2 倍速">Two arms · 2×</b></span>
+<a class="screen" id="screenDesk" data-classic="#library" href="media/highlights/known77-01-carton-hold.mp4" data-film="office">
+<video poster="media/highlights/known77-01-carton-hold.jpg" data-classic="media/screening/desk.mp4" src="media/highlights/known77-01-carton-hold.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="腕部看纸箱离桌">Lift the carton</b></span>
 </a>
-<a class="screen" id="screenHand" href="#complete" data-start="21.5">
-<video poster="media/screening/hand.jpg" src="media/screening/hand.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-<span><svg><use href="#play"/></svg><b data-z="腕部视角">Wrist camera</b></span>
+<a class="screen" id="screenHand" data-classic="#complete" href="media/highlights/known77-01-mailer-setdown.mp4" data-start="21.5">
+<video poster="media/highlights/known77-01-mailer-setdown.jpg" data-classic="media/screening/hand.mp4" src="media/highlights/known77-01-mailer-setdown.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="松手放下扁包">Release the mailer</b></span>
 </a>
-<a class="screen" id="screenGrasp" href="#library" data-film="regrasp">
-<video poster="media/screening/grasp.jpg" src="media/screening/grasp.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-<span><svg><use href="#play"/></svg><b data-z="圆柱重抓 · 约 5 倍速">Regrasp · ~5×</b></span>
+<a class="screen" id="screenGrasp" data-classic="#library" href="media/highlights/known77-01-mailer-blue.mp4" data-film="regrasp">
+<video poster="media/highlights/known77-01-mailer-blue.jpg" data-classic="media/screening/grasp.mp4" src="media/highlights/known77-01-mailer-blue.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="扁包送上蓝垫">Mailer to the blue mat</b></span>
 </a>
 </div>
+<nav id="wallChapters" hidden></nav>
 <div class="boardControl">
 <div class="wallTools">
 <button id="wallPlay" type="button"><svg><use href="#play"/></svg><span data-z="播放视频墙">Play all views</span></button>
@@ -197,6 +200,11 @@
 <p class="prose" id="duoReadout"></p>
 <div id="duoRubric"></div>
 <div id="duoTotals" class="pairedColumns"></div>
+<div id="controlledReview" hidden>
+<p class="note" id="controlledCriteria"></p>
+<p class="note" id="matchedExitSummary" data-z="其中 78/90 局受控完成且正常结束。实时布局 02 的 A 组放稳并松手后已获满分，随后通信中断。">78/90 runs finished under control and exited normally. In real-time layout 02, A earned full points after releasing both parcels, then lost its connection.</p>
+<button type="button" class="link" id="nextNativeOnly" hidden><span></span><svg><use href="#arrow"/></svg></button>
+</div>
 <div class="pairedToolbar">
 <div class="tabs" id="pairedTiming" role="group" aria-label="Clock setting">
 <button type="button" data-timing="offline" data-z="暂停计时">Paused clock</button>
@@ -214,6 +222,18 @@
 <a href="#pairedWatch" class="link" id="pairedView"><span data-z="播放这三局">Play these runs</span><svg><use href="#north"/></svg></a>
 </div>
 <div id="pairedDetails" aria-live="polite"></div>
+<details id="nativeSlipNote">
+<summary><span data-z="C 组 · 为什么得了 100 分，仍未计入受控完成？">Why did C earn 100 without a controlled finish?</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<p class="note" data-z="扁包在搬运时滑落，最后仍落在目标区域内。评测按最终状态给了满分。这一局没有确认扁包放稳，也没有执行松手，因此只计入原生达标。">The mailer slipped during transport and landed in the target area. The final position earned full points. The hand never confirmed support or released the mailer on command, so the run counts only as a native pass.</p>
+</details>
+<details id="nativeShutdownNote">
+<summary><span data-z="A 组 · 得到 100 分后出现通信异常">A · Connection error after a 100-point finish</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<p class="note" data-z="机械手最后一次松手后，评测判定任务完成。随后发出的等待请求因本局已结束而失败。原生得分保留，录像未入选展播。">The benchmark marked the task complete after the hand released the second parcel. The next request to wait failed because the run had ended. The native score stands. This run is excluded from the highlights.</p>
+</details>
+<details id="nativeRepeatSlipNote">
+<summary><span data-z="C 组 · 为什么得了 100 分，仍未计入受控完成？">Why did C earn 100 without a controlled finish?</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<p class="note" data-z="扁包在搬运时滑落，最后仍落在目标区域内。评测按最终状态给了满分。这一局没有确认扁包放稳，也没有执行松手，因此只计入原生达标。">The mailer slipped during transport and landed in the target area. The final position earned full points. The hand never confirmed support or released the mailer on command, so the run counts only as a native pass.</p>
+</details>
 <div id="pairMessages"></div>
 <div id="scoreClips" hidden></div>
 </div>
@@ -224,6 +244,10 @@
 <button type="button" data-duel="BC">B / C</button>
 <button type="button" data-duel="AB">A / B</button>
 <button type="button" data-duel="AC">A / C</button>
+</div>
+<div class="tabs" id="duelMetric" role="group" hidden>
+<button type="button" data-result="full" data-z="原生达标">Native pass</button>
+<button type="button" data-result="controlled" data-z="受控完成">Controlled finish</button>
 </div>
 <p id="duelTitle" aria-live="polite"></p>
 <div id="duelPairs"></div>
@@ -262,7 +286,7 @@
 <button type="button" data-arm="C"><span>C <b data-z="可重规划">Can replan</b></span><strong></strong></button>
 </div>
 <div id="gridIntents"></div>
-<div id="gridCrop"><video controls playsinline muted preload="none" id="gridFilm" src="media/parcel/scene02-web.mp4" poster="media/parcel/scene02.jpg" aria-label="Matched carton trials"></video><span id="gridWaiting" role="status" hidden data-z="正在缓冲…">Buffering…</span></div>
+<div id="gridCrop"><video loading="lazy" controls playsinline muted preload="none" id="gridFilm" src="media/parcel/scene02-web.mp4" poster="media/parcel/scene02.jpg" aria-label="Matched carton trials"></video><span id="gridWaiting" role="status" hidden data-z="正在缓冲…">Buffering…</span></div>
 <div class="gridTransport">
 <button id="gridToggle" type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
 <time id="gridTime"></time><input id="gridScrub" type="range" min="0" max="659" step="1" value="0" aria-label="Playback position">
@@ -307,7 +331,7 @@
 <button type="button" data-angle="wrist" aria-pressed="false" data-z="腕部相机">Wrist</button>
 <output id="runNow"></output>
 </div>
-<div class="pairMask"><span class="movieBusy" id="dualBusy" role="status" data-z="正在加载…" hidden>Buffering…</span><video id="dualMovie" controls muted playsinline preload="none" src="media/screening/delivery.mp4" poster="media/screening/delivery.jpg" aria-label="Full tap and delivery run, scene and wrist"></video></div>
+<div class="pairMask"><span class="movieBusy" id="dualBusy" role="status" data-z="正在加载…" hidden>Buffering…</span><video loading="lazy" id="dualMovie" controls muted playsinline preload="none" src="media/screening/delivery.mp4" poster="media/screening/delivery.jpg" aria-label="Full tap and delivery run, scene and wrist"></video></div>
 <div id="dualError" class="projectorError" hidden><span data-z="录像加载失败。">Recording unavailable.</span><button type="button" data-z="重新加载">Reload</button></div>
 <div class="gridTransport" id="dualControl" hidden>
 <button id="dualPlay" type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
@@ -335,7 +359,7 @@
 <p class="prose" id="retakeIntro" aria-live="polite"></p>
 <div class="retakeLabels"><p><span id="retakeBefore"></span><b>50<small>/100</small></b></p>
 <p><span id="retakeAfter"></span><b>100<small>/100</small></b></p></div>
-<div class="retakeMonitor"><video id="retakeFilm" playsinline muted controls preload="none" poster="media/screening/mailer.jpg" src="media/screening/mailer.mp4" aria-label="Matching views of the two mailer runs"></video>
+<div class="retakeMonitor"><video loading="lazy" id="retakeFilm" playsinline muted controls preload="none" poster="media/screening/mailer.jpg" src="media/screening/mailer.mp4" aria-label="Matching views of the two mailer runs"></video>
 <span id="retakeFreeze" hidden data-z="回合结束 · 定格">Ended · last frame</span></div>
 <div class="retakeTools"><button type="button" class="button" id="retakeStart"><svg><use href="#play"/></svg><span data-z="从试抬处开始看">Jump to the lift</span></button>
 <p class="note" id="retakeNote"></p></div>
@@ -348,7 +372,7 @@
 <p class="prose" data-z="选一条分拣指令，回放对应的仿真。交换抓取顺序、目的地和保持时长，观察机械手如何重新组合动作。">Choose a recorded sorting instruction. See how the hand combines the same movements in a different order, changes destinations and holds an object for a specified time.</p>
 <div class="cueSheet">
 <div class="cueFilm">
-<video id="cuePlayer" preload="none" controls muted playsinline poster="media/commands/07.jpg" src="media/task-07.mp4" aria-label="Sorting replay"></video>
+<video loading="lazy" id="cuePlayer" preload="none" controls muted playsinline poster="media/commands/07.jpg" src="media/task-07.mp4" aria-label="Sorting replay"></video>
 <div class="cueBar"><button id="cuePrev" type="button" aria-label="Previous recording"><svg><use href="#arrow"/></svg></button>
 <output id="cueTime"></output><button id="cueNext" type="button" aria-label="Next recording"><svg><use href="#arrow"/></svg></button></div>
 </div>
@@ -371,7 +395,7 @@
 <a class="link" href="#runs"><span data-z="看场景突变的实录">Watch a scene change</span><svg><use href="#down"/></svg></a></div>
 <div class="filmShelf">
 <div class="cinema" id="cinema">
-<video id="hero" muted playsinline preload="none" poster="media/parcel/transfer.jpg" src="media/parcel/transfer.mp4" aria-label="Carton delivery in simulation" controls></video>
+<video loading="lazy" id="hero" muted playsinline preload="none" poster="media/parcel/transfer.jpg" src="media/parcel/transfer.mp4" aria-label="Carton delivery in simulation" controls></video>
 <div class="badge"><i></i><span id="filmName">Carton delivery</span></div>
 <div id="controls" class="controls" hidden>
 <div class="transport"><button id="toggle" aria-label="Play"><svg><use href="#play"/></svg></button>
@@ -404,7 +428,7 @@
 </div>
 <div id="learnStage">
 <div class="learnScene">
-<video id="learnFilm" muted playsinline controls preload="none" poster="media/lookup/live.jpg" src="media/lookup/live.mp4" aria-label="Probe and pedal replay"></video>
+<video loading="lazy" id="learnFilm" muted playsinline controls preload="none" poster="media/lookup/live.jpg" src="media/lookup/live.mp4" aria-label="Probe and pedal replay"></video>
 <div class="learnEvent"><p id="learnEventName"></p><p id="learnEventText"></p></div>
 <div class="learnTracks">
 <div><p data-z="开盖角度">Lid angle</p><strong id="learnDeg"></strong><svg id="learnDegTrace" viewBox="0 0 270 56" preserveAspectRatio="none" aria-hidden="true"></svg></div>
@@ -481,15 +505,15 @@
 <div class="heading"><h2 data-z="中途发生变化，机械手怎么办？">When the scene changes</h2><span data-z="5 段完整实录">5 full recordings</span></div>
 <p class="prose" data-z="第一件物体放好后，测试会挪动第二件物体、让手指抓空，或挡住落点。两个同步视角展示机械手何时继续、何时停下。">Once the first object is in place, the test shifts the next object, interrupts the grasp or blocks the destination. Two cameras show when the hand continues and when it stops.</p>
 <div class="tabs" id="runTabs"></div>
-<video id="run" controls muted playsinline preload="none" poster="media/runs/move.jpg" src="media/runs/move.mp4" aria-label="Full simulation recording"></video>
+<video loading="lazy" id="run" controls muted playsinline preload="none" poster="media/runs/move.jpg" src="media/runs/move.mp4" aria-label="Full simulation recording"></video>
 <blockquote id="prompt"></blockquote>
 <div class="runInfo"><div><h3 id="runTitle"></h3><p id="description"></p></div><button id="event"><svg><use href="#play"/></svg><span></span></button></div>
 <p class="note" data-z="保留完整动作与原始仿真时钟。提示卡会短暂停帧。变化由测试程序注入，机械手没有重置。">Full action sequences at simulation speed. Event cards briefly freeze the frame. The test introduces each change without resetting the robot.</p>
 </div></section>
 <section class="block wrap" id="compare">
 <div class="heading"><h2 data-z="同一物体，两种结果">Two grips, one object</h2><div class="tabs" id="pairs"></div></div>
-<div class="sides"><figure><video id="before" muted playsinline preload="none" poster="media/cup-before.jpg" src="media/cup-before.mp4"></video><figcaption></figcaption></figure>
-<figure><video id="after" muted playsinline preload="none" poster="media/cup.jpg" src="media/cup.mp4"></video><figcaption></figcaption></figure></div>
+<div class="sides"><figure><video loading="lazy" id="before" muted playsinline preload="none" poster="media/cup-before.jpg" src="media/cup-before.mp4"></video><figcaption></figcaption></figure>
+<figure><video loading="lazy" id="after" muted playsinline preload="none" poster="media/cup.jpg" src="media/cup.mp4"></video><figcaption></figcaption></figure></div>
 <div class="dual"><button id="sync" class="button"><svg><use href="#play"/></svg><span data-z="同步播放">Play together</span></button><input id="pairSeek" type="range" min="0" max="1000" value="0" aria-label="Seek both videos"><time id="pairClock">0:00</time></div>
 <p class="note" data-z="精选仿真案例，原回放约为 5 倍速。下方的实验档案包含独立批次的汇总和失败样本。">Selected simulation examples at about 5× speed. The experiment archive includes separate evaluation batches and failures.</p>
 </section>
@@ -562,7 +586,7 @@
 </div>
 <div id="reachScreen" data-view="wrist">
 <div id="reachTitles"><span></span><span></span></div>
-<div id="reachCrop"><video muted playsinline preload="none" id="reachMovie" src="media/reach/start-09.mp4" poster="media/reach/start-09.jpg"></video></div>
+<div id="reachCrop"><video loading="lazy" muted playsinline preload="none" id="reachMovie" src="media/reach/start-09.mp4" poster="media/reach/start-09.jpg"></video></div>
 <div id="reachControl">
 <button type="button" id="reachPlay" aria-label="Play"></button>
 <input id="reachSeek" type="range" min="0" max="34" value="0" aria-label="Seek both views">
@@ -590,7 +614,7 @@
 <div class="lensLabels"><span data-z="外部视角">Scene view</span><span data-z="腕部视角">Wrist view</span></div>
 <div class="mobileLens" role="group" aria-label="View"><button aria-pressed="true" data-z="外部视角">Scene view</button><button aria-pressed="false" data-z="腕部视角">Wrist view</button></div>
 <div class="capture">
-<video id="parcelFilm" controls muted playsinline preload="none" poster="media/parcel/retry.jpg" src="media/parcel/retry.mp4" aria-label="Simulated grasp recovery"></video>
+<video loading="lazy" id="parcelFilm" controls muted playsinline preload="none" poster="media/parcel/retry.jpg" src="media/parcel/retry.mp4" aria-label="Simulated grasp recovery"></video>
 </div>
 <p class="filmError" hidden><span data-z="视频加载失败，请检查网络。">The recording could not load.</span> <button data-z="重新加载">Reload</button></p>
 </div>
@@ -612,7 +636,7 @@
 <div class="lensLabels"><span data-z="改进前 · 20 分">Before · 20/100</span><span data-z="改进后 · 50 分">After · 50/100</span></div>
 <div class="mobileLens" id="compareLens" role="group" aria-label="Comparison"><button aria-pressed="true" data-z="改进前 · 20 分">Before · 20/100</button><button aria-pressed="false" data-z="改进后 · 50 分">After · 50/100</button></div>
 <div class="capture">
-<video id="compareFilm" muted playsinline preload="none" controls poster="media/parcel/side.jpg" src="media/parcel/side.mp4" aria-label="Before and after, one simulated scene"></video>
+<video loading="lazy" id="compareFilm" muted playsinline preload="none" controls poster="media/parcel/side.jpg" src="media/parcel/side.mp4" aria-label="Before and after, one simulated scene"></video>
 </div>
 <div class="replayTools">
 <button id="compareMoment"><svg><use href="#play"/></svg><span data-z="从试抬开始看">Jump to lift</span></button>
@@ -635,7 +659,7 @@
 <div class="lidPair">
 <div>
 <div class="lidScene">
-<video id="lidMovie" muted playsinline preload="none" poster="media/lid/press-1.jpg"></video>
+<video loading="lazy" id="lidMovie" muted playsinline preload="none" poster="media/lid/press-1.jpg"></video>
 <span class="lidTag" data-z="仿真回放">Simulation replay</span>
 </div>
 <div id="lidBar">

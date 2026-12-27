@@ -179,7 +179,7 @@ function language(){
  [...$('strip').children].forEach((b,i)=>{
   const [file,length,name]=films[i];
   b.className='thumb';
-  b.innerHTML='<span class="frame"><img alt="" src="media/'+(file==='studio'?'second':file)+'.jpg">'+icon('play')+'<span class="dur">'+stamp(length)+'</span></span><span>'+t(name)+'</span>';
+  b.innerHTML='<span class="frame"><img loading="lazy" alt="" src="media/'+(file==='studio'?'second':file)+'.jpg">'+icon('play')+'<span class="dur">'+stamp(length)+'</span></span><span>'+t(name)+'</span>';
  });
  for(const [id,list] of Object.entries({studyTabs:studies,runTabs:runs,pairs}))
   [...$(id).children].forEach((el,i)=>el.textContent=t(list[i][1]));
