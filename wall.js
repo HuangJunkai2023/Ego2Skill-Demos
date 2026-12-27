@@ -140,7 +140,21 @@ function setupWall(){
   cancelAnimationFrame(wallFrame);face();
   if(!screens[0].paused)wallFrame=requestAnimationFrame(tick);
  }
+ const failed=new Set(),retry=document.createElement('button');
+ const summary=$('wallSummary');
+ let summaryText='';
+ retry.type='button';retry.className='link';
+ retry.onclick=()=>{stopped=false;toggle.focus({preventScroll:true});startWall()};
+ function failedStart(v){
+  if(!onScreen||stopped||document.hidden||modal.open)return;
+  failed.add(v);wallState();
+ }
  function wallState(){
+  if(failed.size){
+   clearTimeout(timer);timer=0;
+   retry.textContent=t([failed.size+' of 5 videos did not start · Retry','有 '+failed.size+' 路未播放 · 点击重试']);
+   if(retry.parentElement!==summary)summary.replaceChildren(retry);
+  }else if(retry.parentElement===summary)summary.textContent=summaryText;
   const active=playing();
   toggle.querySelector('use').setAttribute('href',active?'#pause':'#play');
   toggle.querySelector('span').textContent=t(active?['Pause','暂停']:['Play all','播放全部']);
@@ -148,12 +162,12 @@ function setupWall(){
   if(!active){clearTimeout(timer);timer=0;}
  }
  function pauseWall(){
-  clearTimeout(timer);timer=0;attempt++;
+  clearTimeout(timer);timer=0;attempt++;failed.clear();
   for(const v of screens)v.pause();
   wallState();
  }
  function autoplay(){
-  if(timer||!auto||!onScreen||!playing()||pages.length===1||!budget()||modal.open||stopped)return;
+  if(failed.size||timer||!auto||!onScreen||!playing()||pages.length===1||!budget()||modal.open||stopped)return;
   timer=setTimeout(()=>{
    timer=0;
    const focus=document.activeElement;
@@ -164,16 +178,21 @@ function setupWall(){
   },17500);
  }
  function startWall(){
-  if(modal.open)return;
+  if(modal.open||document.hidden||!onScreen)return;
   const run=++attempt;
+  failed.clear();wallState();
   pauseOthers(...screens);
   for(const v of screens){
    v.muted=true;
+   if(!v.paused&&!v.error&&v.readyState>=2)continue;
    if(v.error)v.load();
    v.play().then(()=>{
-    if(run!==attempt&&(!onScreen||stopped||modal.open))v.pause();
-    wallState();
-   }).catch(wallState);
+    if(document.hidden||!onScreen||stopped||modal.open){v.pause();return}
+    if(run!==attempt)return;
+    failed.delete(v);wallState();autoplay();
+   }).catch(err=>{
+    if(run===attempt&&err?.name!=='AbortError')failedStart(v);
+   });
   }
  }
  function manage(){
@@ -211,7 +230,7 @@ function setupWall(){
     v.classList.remove('hasError');
    }
   });
-  drawChapters();face();wallState();
+  drawChapters();summaryText=summary.textContent;face();wallState();
  }
  function turn(step,manual){
   const active=playing();
@@ -263,7 +282,8 @@ function setupWall(){
   if(!modal.open)modal.showModal();
   movie.pause();
   movie.poster=c.file+'.jpg';
-  movie.src=c.target;movie.load();
+  if(movie.getAttribute('src')!==c.target||movie.error){movie.src=c.target;movie.load()}
+  else if(movie.currentTime)movie.currentTime=0;
   movieTime();play(movie);
  }
  function moveProject(n){
@@ -281,6 +301,7 @@ function setupWall(){
  $('projectPrev').onclick=()=>moveProject(-1);
  $('projectClose').onclick=()=>modal.close();
  modal.addEventListener('close',()=>{
+  if(modal.open)return;
   movie.pause();movie.removeAttribute('src');movie.load();current=null;
   manage();
  });
@@ -309,10 +330,11 @@ function setupWall(){
    if(modal.showModal)project(c);else location.href=c.target;
   },true);
   const v=screens[i];
-  v.addEventListener('playing',wallState);
+  v.addEventListener('playing',()=>{failed.delete(v);wallState()});
   v.addEventListener('pause',wallState);
   v.addEventListener('error',()=>{
-   v.classList.add('hasError');wallState();
+   if(!v.error)return;
+   v.classList.add('hasError');failedStart(v);
   });
   v.addEventListener('canplay',()=>v.classList.remove('hasError'));
  }
@@ -320,8 +342,10 @@ function setupWall(){
  screens[0].addEventListener('pause',()=>{cancelAnimationFrame(wallFrame);face()});
  screens[0].addEventListener('seeked',face);
  new IntersectionObserver(([entry])=>{
-  onScreen=entry.isIntersecting;manage();
- },{rootMargin:'-50px 0px 0px 0px'}).observe(wall);
+  onScreen=entry.isIntersecting&&entry.intersectionRatio>0;manage();
+ },{rootMargin:'-50px 0px 0px 0px',threshold:[0,.001]}).observe(wall);
+ window.addEventListener('pagehide',()=>{pauseWall();movie.pause()});
+ window.addEventListener('pageshow',e=>{if(e.persisted)manage()});
  document.addEventListener('visibilitychange',manage);
  connection?.addEventListener?.('change',()=>{
   if(lowData())pauseWall();else manage();
@@ -333,3 +357,52 @@ function setupWall(){
  draw();
  return {wall,wallState,pauseWall,allowMotion:()=>budget()&&!stopped&&!modal.open};
 }
+
+// Independent sets. Equal layout numbers on different sets refer to different arrangements.
+document.addEventListener('DOMContentLoaded',()=>{
+ const compare=$('crossLayouts');
+ if(!compare||typeof parcelPairData==='undefined'||!parcelPairData.published)return;
+ const {matched,fresh}=parcelPairData;
+ const valid=(study,name)=>study?.cohort===name&&study.complete===true&&study.rows?.length===90&&
+  study.rows.every(r=>typeof r.controlled==='boolean'&&(!r.controlled||r.full)&&r.full===(r.score===100))&&
+  !$('pairBatches').querySelector('[data-cohort="'+name+'"]').hidden;
+ if(!valid(matched,'matched')||!valid(fresh,'fresh'))return;
+ const scope=compare.querySelector('summary strong');
+ const headline=compare.querySelector('summary span');
+ const table=compare.querySelector('table');
+ const lead=compare.querySelector('p');
+ const total=(study,arm,field)=>{
+  const subset=study.rows.filter(row=>!arm||row.arm===arm);
+  return [subset.filter(r=>r[field]).length,subset.length];
+ };
+ function render(){
+  const known=total(matched,null,'controlled').join('/');
+  const novel=total(fresh,null,'controlled').join('/');
+  scope.textContent=t(['Known vs new layouts · 180 trials','已见与新布局对照 · 180 局']);
+  headline.textContent=t(['Controlled finishes · Known '+known+' · New '+novel,'受控完成 · 已见 '+known+' · 新布局 '+novel]);
+  lead.textContent=t([
+   'Each set uses the same objects in 15 arrangements, with 30 trials per decision group. Layout numbers start over, so the same number refers to a different scene in each set.',
+   '两批使用相同物体，各有 15 种摆放，每组各跑 30 局。两批独立编号，同号布局对应不同摆放。'
+  ]);
+  const group=t(['Group','组别']),old=t(['Known','已见']),recent=t(['New','新布局']);
+  const columns=[t(['Native pass','原生达标']),t(['Controlled finish','受控完成'])];
+  const labels={A:t(['Rules','固定规则']),B:t(['Plan once','看图一次']),C:t(['Can replan','可重规划'])};
+  const heading='<thead><tr><th scope="col" rowspan="2">'+group+'</th>'+
+    columns.map(name=>'<th scope="colgroup" colspan="2">'+name+'</th>').join('')+'</tr><tr>'+
+    [old,recent,old,recent].map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead>';
+  function result(arm){
+   const title=arm?arm+' <span>'+labels[arm]+'</span>':t(['All groups','合计']);
+   let row='<tr><th scope="row">'+title+'</th>';
+   for(const field of ['full','controlled']){
+    for(const study of [matched,fresh]){
+     const [n,d]=total(study,arm,field);
+     row+='<td><b>'+n+'<small>/'+d+'</small></b><i aria-hidden="true" style="--portion:'+100*n/d+'%"></i></td>';
+    }
+   }
+   return row+'</tr>';
+  }
+  table.innerHTML=heading+'<tbody>'+['A','B','C'].map(result).join('')+'</tbody><tfoot>'+result(null)+'</tfoot>';
+ }
+ render();compare.hidden=false;
+ document.addEventListener('showcase-language',render);
+});

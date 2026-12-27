@@ -1,0 +1,309 @@
+#pedalHand {
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: calc(var(--mast) + 16px);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+#pedalHeading {
+  max-width: 28ch;
+  font-size: clamp(32px, 3.55vw, 56px);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+#pedalHand .ph-intro {
+  max-width: 68ch;
+  margin: 16px 0 clamp(26px, 3vw, 44px);
+  font-size: clamp(16px, 1.2vw, 19px);
+  color: var(--muted);
+  text-wrap: pretty;
+}
+#pedalHand .ph-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(380px, 1fr);
+  align-items: start;
+  gap: clamp(24px, 3vw, 52px);
+}
+#pedalHand figure {scroll-margin-top: calc(var(--mast) + 12px)}
+#pedalHand video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--navy);
+  scroll-margin-block: calc(var(--mast) + 20px);
+}
+#pedalHand .ph-player,
+#pedalAngles,
+#pedalGroups {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 18px;
+}
+#pedalHand .ph-player {
+  padding-block: 8px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+#pedalNow {
+  font-size: 15px;
+  font-weight: 680;
+  text-wrap: pretty;
+}
+#pedalAngles button,
+#pedalGroups button {
+  font-size: 15px;
+  min-height: 44px;
+  min-width: 44px;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+}
+#pedalHand button:hover, #pedalHand button[aria-pressed=true] {
+  color: var(--sun);
+  border-color: currentColor;
+}
+#pedalHand table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: clamp(14px, 1vw, 16px);
+  line-height: 1.35;
+}
+#pedalHand caption {
+  padding-bottom: 14px;
+  font-size: 19px;
+  text-align: left;
+  font-weight: 720;
+  color: var(--ink);
+}
+#pedalGroups:not([hidden]) + table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#pedalHand :is(th, td) {
+  padding: 6px 4px;
+  height: 54px;
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  text-wrap: pretty;
+}
+#pedalHand th[scope=row],
+#pedalHand thead th:first-child {
+  width: 38%;
+  text-align: left;
+  padding-left: 0;
+}
+#pedalHand thead th {
+  height: 38px;
+  color: var(--muted);
+  font-weight: 550;
+}
+#pedalHand th[scope=row] {font-weight: 620}
+#pedalHand [data-result=pass] {color: #94f2cf}
+#pedalHand [data-result=miss] {color: #ffbd89}
+#pedalHand [data-result=skip] {color: #b1bdce}
+#pedalHand td button {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  font-weight: 670;
+  line-height: inherit;
+  color: inherit;
+}
+#pedalHand td button::before {
+  content: "";
+  display: inline-block;
+  width: 0;
+  height: 0;
+  border-block: .33em solid transparent;
+  border-left: .54em solid currentColor;
+  margin-right: .35em;
+}
+#pedalHand td button[aria-pressed=true] {
+  color: inherit;
+  background: #16242d;
+  box-shadow: inset 0 -2px var(--sun);
+}
+#pedalHand td button:hover {
+  background: #1c303c;
+  color: inherit;
+}
+#pedalHand :is(button, summary):focus-visible {
+  outline: 2px solid var(--sun);
+  outline-offset: 2px;
+}
+#pedalOrigin, #pedalScope, #pedalHand details p, #pedalError {
+  display: block;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 12px 0 0;
+  color: var(--muted);
+  max-width: 69ch;
+  text-wrap: pretty;
+}
+#pedalError {color: #ffbd89}
+#pedalHand details {margin-top: 8px; border: 0}
+#pedalHand summary {
+  padding-block: 10px;
+  font-size: 15px;
+  line-height: 1.5;
+  min-height: 44px;
+  color: var(--sun);
+}
+#pedalHand summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  margin-right: 4px;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+  transform: rotate(45deg);
+}
+#pedalHand details[open] summary::after {transform: rotate(225deg)}
+#pedalHand details p {margin-top: 4px}
+@media (max-width: 940px) {
+  #pedalHand .ph-body {grid-template-columns: 1fr; gap: 28px}
+  #pedalHand .ph-results {min-width: 0}
+}
+@media (max-width: 540px) {
+  #pedalHand .ph-player {display: block; padding: 12px 0 0}
+  #pedalAngles button, #pedalGroups button {font-size: 14px}
+  #pedalHand :is(th, td) {padding-inline: 2px}
+  #pedalHand th[scope=row], #pedalHand thead th:first-child {width: 36%}
+  #pedalHand td button {padding: 4px 1px}
+}
+#pedalRuns:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(248px, .9fr) minmax(0, 2fr);
+  align-items: center;
+  gap: clamp(22px, 3vw, 52px);
+  margin: 0 0 28px;
+  padding: 20px 0;
+  border-block: 1px solid var(--line);
+}
+#pedalHand .ph-run-intro h3 {font-size: 21px; letter-spacing: -.02em}
+#pedalHand .ph-run-intro p, #pedalScale, #pedalOrigin,
+#pedalWhy, #pedalAvailability, #pedalHand .ph-run span {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+#pedalHand .ph-run-intro p {max-width: 43ch; margin-top: 6px}
+#pedalSeries {display: grid; grid-auto-columns: minmax(0, 1fr); grid-auto-flow: column; gap: 6px}
+#pedalHand .ph-run {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px 10px;
+  padding: 12px 10px;
+  text-align: left;
+  border-top: 2px solid var(--line);
+}
+#pedalHand .ph-run > b {font-size: 16px; grid-column: 1/-1; font-weight: 650}
+#pedalHand .ph-run strong {display: block; color: #ffbd89; font-size: clamp(16px,1.5vw,22px); line-height: 1.18}
+#pedalHand .ph-run [data-full=true] strong {color: #94f2cf}
+#pedalHand .ph-run small {font-size:.72em; font-weight:520}
+#pedalHand .ph-run:is(:hover,[aria-pressed=true]) {background: #15232d; border-color: var(--sun)}
+#pedalHand #pedalAvailability {margin-block: 12px; color: var(--ink)}
+#pedalHand .ph-measured {font-size: 13px; display: block; font-weight: 540}
+#pedalTrace {--ph-blue:#86e2f5; --ph-green:#94f2cf; margin: 12px 0 16px}
+#pedalTrace .ph-read {display: flex; align-items: center; flex-wrap: wrap; gap: 6px 18px; font-size: 14px}
+#pedalTrace .ph-read i {
+  display:inline-block;
+  width: 10px;
+  height: 3px;
+  margin: 0 5px 3px 0;
+  background: var(--ph-blue);
+}
+#pedalTrace .ph-read > span:nth-child(2) i {background: var(--ph-green)}
+#pedalTrace .ph-read b {font-weight: 650}
+#pedalTime, #pedalJump {margin-left:auto}
+#pedalTime {color: var(--muted)}
+#pedalTrace .ph-plot {position: relative; margin: 8px 0}
+#pedalTrace svg {display: block; width:100%; height:clamp(112px,10vw,148px); background:#0c161f}
+#pedalTrace svg path {fill:none; vector-effect:non-scaling-stroke; stroke-width:1.7px}
+#pedalTrace .ph-axis {stroke: var(--line); stroke-width: 1px}
+#pedalRange {fill: rgba(155,193,242,.11)}
+#pedalTrace .ph-load {stroke:var(--ph-blue)}
+#pedalTrace .ph-lid {stroke:var(--ph-green)}
+#pedalTrace #pedalHead {stroke: #fff; stroke-width:1px}
+#pedalTrace .ph-plot > span {position:absolute;left:5px;top:3px;font-size:12px;color:var(--muted);line-height:1.25}
+#pedalTrace #pedalBottom {top:calc(50% + 3px)}
+#pedalScrub {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin:0;
+  opacity:0;
+  cursor: ew-resize;
+}
+#pedalTrace .ph-plot:has(input:focus-visible) {outline: 2px solid var(--sun); outline-offset: 3px}
+#pedalTrace .ph-verdict {gap: 2px 10px; margin-top: 6px}
+#pedalCount {font-size: 18px}
+#pedalJump {color:var(--sun); min-height:44px; font-weight:620}
+#pedalDots, #pedalHand .ph-strip {display:grid;grid-template-columns:repeat(101,minmax(0,1fr));gap:1px;height:16px}
+#pedalDots span, #pedalHand .ph-strip span {background:#94f2cf}
+#pedalDots [data-missed=true], #pedalHand .ph-strip [data-missed=true] {background:#ff9f68; height:20px;margin-top:-2px}
+#pedalDots [aria-current] {outline: 2px solid white; z-index:1}
+#pedalWhy {margin-top: 9px}
+#pedalHand #pedalOrigin {margin-top: 8px}
+@media(max-width:1020px) {
+  #pedalRuns:not([hidden]) {grid-template-columns:minmax(0,1fr); gap:14px}
+  #pedalHand .ph-run-intro p {max-width: 70ch}
+}
+#pedalHand #pedalTiming {margin-block:24px 12px}
+#pedalTiming h3 {font-size:21px;line-height:1.25;letter-spacing:-.02em}
+#pedalTiming p,#pedalHand .ph-time-detail {font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
+#pedalTiming p {margin-top:8px;max-width:60ch}
+#pedalTimeChoices {margin-block:14px}
+#pedalTimeChoices button {
+  display:block;
+  text-align:left;
+  width:100%;
+  color:var(--ink);
+  padding:12px 10px;
+  border-top:1px solid var(--line);
+  font-size:14px;
+}
+#pedalTimeChoices .ph-time-label {
+  display:flex;
+  gap:5px 12px;
+  align-items:baseline;
+  flex-wrap:wrap;
+  font-size:13px;
+}
+#pedalTimeChoices .ph-time-label b {margin-right:auto;font-size:15px}
+#pedalTimeChoices button[aria-pressed=true] {background:#15232d;border-top-color:var(--sun)}
+#pedalTimeChoices .ph-strip {margin-block:10px;}
+#pedalTimeChoices .ph-time-detail {font-size:13px}
+#pedalSwap {min-height:44px;color:var(--sun);font-size:14px;line-height:1.4;text-align:left}
+@media (max-width:440px){
+  #pedalTimeChoices .ph-time-label b {flex-basis:100%}
+}
+@media(max-width:590px) {
+  #pedalHand .ph-run {grid-template-columns:minmax(0,1fr); gap:7px; padding:9px 5px}
+  #pedalHand .ph-run > b {font-size: 15px}
+  #pedalHand .ph-run span {font-size: 12px}
+  #pedalHand .ph-run strong {font-size:17px}
+  #pedalHand .ph-run span {display:flex; flex-wrap:wrap;gap:3px;align-items:baseline}
+  #pedalHand .ph-run span small {font-size: 12px}
+  #pedalTrace .ph-read {font-size: 13px; gap:3px 10px}
+  #pedalTrace .ph-read > span {display:grid}
+  #pedalTrace .ph-read i {display:none}
+  #pedalTrace .ph-read > span:first-child b {color:var(--ph-blue)}
+  #pedalTrace .ph-read > span:nth-child(2) b {color:var(--ph-green)}
+  #pedalTime {align-self:flex-end}
+  #pedalScale, #pedalWhy {font-size:13px}
+}
+@media(max-width:380px) {
+  #pedalHand .ph-run span {display:grid; justify-items:start}
+  #pedalTrace .ph-read {font-size: 12px}
+}

@@ -479,3 +479,16 @@
  #twoParcels[data-cohort=matched] #trioScores button > small {font-size:12px}
  #twoParcels[data-cohort=matched] #pairExamples:has(button:nth-child(2)[hidden]) {display:block}
 }
+#twoParcels[data-cohort=fresh] #trioScores button[data-release=check]>small {color:var(--duo-amber)}
+#twoParcels[data-cohort=fresh] #trioScores button>small {text-wrap:pretty;line-height:1.4}
+#twoParcels[data-cohort=fresh] #trioMode {text-wrap:balance;line-height:1.35}
+#twoParcels[data-cohort=fresh] #trioJump {white-space:normal}
+#twoParcels[data-cohort=fresh] #trioEnds button {font-variant-numeric:tabular-nums}
+@media(max-width:540px) {
+ #twoParcels[data-cohort=fresh] #trioFilms span {
+  top:4px;left:4px;max-width:calc(100% - 8px);line-height:1.3;font-size:12px;padding:4px 6px;
+ }
+ #twoParcels[data-cohort=fresh] #trioScores button>small {font-size:12px}
+ #twoParcels[data-cohort=fresh] #pairExamples button {min-height:42px;font-variant-numeric:tabular-nums}
+ #twoParcels[data-cohort=fresh] #trioRead {line-height:1.35;text-wrap:balance}
+}

@@ -1,0 +1,57 @@
+#pedalRelay {
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  font-size:14px;
+  line-height:1.4;
+  color:var(--sun);
+  font-weight:650;
+  text-decoration:none;
+}
+#pedalRelay:hover {text-decoration:underline;text-underline-offset:4px}
+#pedalRelay:focus-visible {outline:2px solid var(--sun);outline-offset:5px}
+#pedalBridge {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(380px,1fr);
+  align-items:center;
+  gap:clamp(22px,5vw,74px);
+  padding-block:clamp(26px,4.8vw,64px);
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+  scroll-margin-top:calc(var(--mast) + 12px);
+  font-variant-numeric:tabular-nums;
+}
+#pedalBridge b {color:var(--sun);font-size:14px;font-weight:600}
+#pedalBridge h3 {
+  margin-block:12px 16px;
+  max-width:25ch;
+  font-size:clamp(25px,2.5vw,40px);
+  letter-spacing:-.035em;
+  line-height:1.13;
+  text-wrap:balance;
+}
+#pedalBridge p {font-size:clamp(15px,1.12vw,18px);line-height:1.48;max-width:56ch;color:var(--muted);text-wrap:pretty}
+#pedalBridge p+p {margin-top:10px}
+#pedalBridge table {table-layout:fixed;border-collapse:collapse;width:100%;font-size:clamp(14px,1.22vw,18px)}
+#pedalBridge th,#pedalBridge td {white-space:normal;padding:13px 0;border-bottom:1px solid var(--line);text-align:center;line-height:1.24}
+#pedalBridge th {font-weight:550}
+#pedalBridge tr>*:first-child {width:44%;text-align:left}
+#pedalBridge tr>*:last-child {width:15%;text-align:right}
+#pedalBridge thead th {color:var(--muted);font-size:.93em}
+#pedalBridge td {font-weight:660}
+#pedalBridge [data-stage=yes] {color:#8ee7c7}
+#pedalBridge [data-stage=no] {color:#ffa275}
+#pedalBridge tbody tr:last-child>* {border:0}
+#pedalBridge tbody tr:last-child td:last-child {color:var(--sun)}
+@media (max-width:840px) {
+  #pedalBridge {grid-template-columns:minmax(0,1fr)}
+  #pedalBridge p {max-width:66ch}
+  #pedalBridge th,#pedalBridge td {padding-block:11px}
+}
+@media(max-width:380px) {
+  #pedalBridge tr>*:first-child {width:40%}
+  #pedalBridge tr>*:last-child {width:17%}
+}
+@media(max-width:460px) {
+  #pedalBridge h3:lang(zh) {max-width:9.35em;line-height:1.24;text-wrap:wrap}
+}

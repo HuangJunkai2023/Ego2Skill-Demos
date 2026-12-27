@@ -16,7 +16,7 @@
   const set=u.searchParams.get('cohort');
   if(set)return studyNames.includes(set)?set:'pilot';
   if(u.searchParams.has('recording'))return 'pilot';
-  return studiesByName.matched?'matched':'pilot';
+  return studiesByName.fresh&&u.hash!=='#pairResults'?'fresh':studiesByName.matched?'matched':'pilot';
  }
  let cohort=studyFrom(url);
  let rows=studiesByName[cohort].rows;
@@ -48,9 +48,29 @@
  };
  const nativeOnly=r=>r.full&&r.controlled===false;
  const overview=r=>nativeOnly(r)?fmt('Native pass only','仅原生达标'):t(outcomes[r.terminal]||outcomes.incomplete);
+ const freshNotices=[...document.querySelectorAll('#twoParcels .freshOutcome')];
+ function freshNotice(r){
+  if(cohort!=='fresh'||!r?.full||r.score!==100)return;
+  return freshNotices.find(({dataset:n})=>n.clock===r.clock&&+n.layout===r.layout&&n.arm===r.arm&&
+   (['ended','exit'].includes(n.fact)?r.controlled===true:r.controlled===false));
+ }
+ function updateNotices(list){
+  const visible=list.map(freshNotice);
+  for(const notice of freshNotices){
+   notice.hidden=!visible.includes(notice);
+   if(notice.hidden)notice.open=false;
+  }
+ }
  const controlledOutcome=r=>{
   if(r.controlled)return fmt('Yes','是');
   if(!r.full)return fmt('No','否');
+  if(cohort==='fresh'){
+   const issue=freshNotice(r)?.dataset.fact;
+   if(issue==='slip')return fmt('Mailer slipped','扁包滑落');
+   if(issue==='grip-loss')return fmt('Grip force lost','夹持力丢失');
+   if(issue==='support')return fmt('Support unconfirmed','未确认放稳');
+   return fmt('Not confirmed','未确认');
+  }
   const both=field=>['carton','mailer'].every(item=>r.plan.some(p=>p.item===item&&p[field]));
   if(!both('lift'))return fmt('Lift unverified','抬升未确认');
   if(!both('support'))return fmt('Support unverified','放稳未确认');
@@ -103,13 +123,61 @@
  let timing=modes.includes(queryClock)&&rows.some(r=>r.clock===queryClock)?queryClock:'offline';
  // Synchronized comparisons remain separate from the opening film selection.
  const knownFilms=[{"key":"known-02-a","layout":2,"arm":"A","clock":"realtime","frames":304,"startFrame":1040,"posterFrame":260,"endS":67.1,"endsRun":true},{"key":"known-02-b","layout":2,"arm":"B","clock":"realtime","frames":533,"startFrame":1040,"posterFrame":260,"endS":78.55,"endsRun":true},{"key":"known-02-c","layout":2,"arm":"C","clock":"realtime","frames":378,"startFrame":1040,"posterFrame":260,"endS":70.8,"endsRun":true,"lastActionS":70.25},{"key":"known-09-a","layout":9,"arm":"A","clock":"offline","frames":571,"startFrame":500,"posterFrame":184,"endS":53.45,"endsRun":true},{"key":"known-09-b","layout":9,"arm":"B","clock":"offline","frames":1702,"startFrame":500,"posterFrame":184,"endS":110.0,"endsRun":true,"lastActionS":36.05},{"key":"known-09-c","layout":9,"arm":"C","clock":"offline","frames":642,"startFrame":500,"posterFrame":184,"endS":57.0,"endsRun":true},{"key":"known-06-a","layout":6,"arm":"A","clock":"offline","frames":273,"startFrame":1020,"posterFrame":220,"endS":64.55,"endsRun":true},{"key":"known-06-b","layout":6,"arm":"B","clock":"offline","frames":373,"startFrame":1020,"posterFrame":220,"endS":69.55,"endsRun":true},{"key":"known-06-c","layout":6,"arm":"C","clock":"offline","frames":297,"startFrame":1020,"posterFrame":220,"endS":65.75,"endsRun":true,"lastActionS":65.15}];
- const reels={pilot:clips,matched:knownFilms};
+ const freshFilms=[{"key":"fresh-05-a","layout":5,"arm":"A","clock":"offline","startFrame":500,"posterFrame":190,"frames":577,"endS":53.75,"endsRun":true},{"key":"fresh-05-b","layout":5,"arm":"B","clock":"offline","startFrame":500,"posterFrame":190,"frames":1702,"endS":110.0,"endsRun":true,"lastActionS":36.3},{"key":"fresh-05-c","layout":5,"arm":"C","clock":"offline","startFrame":500,"posterFrame":190,"frames":1702,"endS":110.0,"endsRun":true,"lastActionS":39.1},{"key":"fresh-02-a","layout":2,"arm":"A","clock":"offline","startFrame":1060,"posterFrame":180,"frames":594,"endS":82.6,"endsRun":true,"lastActionS":64.25,"loadLossS":62.7},{"key":"fresh-02-b","layout":2,"arm":"B","clock":"offline","startFrame":1060,"posterFrame":180,"frames":336,"endS":69.7,"endsRun":true},{"key":"fresh-02-c","layout":2,"arm":"C","clock":"offline","startFrame":1060,"posterFrame":180,"frames":336,"endS":69.7,"endsRun":true},{"key":"fresh-01-a","layout":1,"arm":"A","clock":"offline","startFrame":840,"posterFrame":160,"frames":217,"endS":52.75,"endsRun":true},{"key":"fresh-01-b","layout":1,"arm":"B","clock":"offline","startFrame":840,"posterFrame":160,"frames":288,"endS":56.3,"endsRun":true},{"key":"fresh-01-c","layout":1,"arm":"C","clock":"offline","startFrame":840,"posterFrame":160,"frames":286,"endS":56.2,"endsRun":true}];
+ const reels={pilot:clips,matched:knownFilms,fresh:freshFilms};
+ function newStory(id){
+  if(id===5)return fmt(
+   'A delivered both parcels for 100. B closed the tap but could not confirm the carton was resting on the mat. It earned 20. C placed the carton, then chose to stop before the mailer. It earned 50.',
+   'A 放稳两件包裹，拿到 100 分。B 没能确认纸箱放稳，只拿到关阀的 20 分。C 放稳纸箱后主动停止，没搬扁包，得到 50 分。');
+  if(id===2)return fmt(
+   'A lost gripping force while lowering the mailer and never commanded a release. All three still scored 100. Only B and C placed both parcels under control.',
+   'A 在下放扁包时失去夹持力，没有执行松手。三组原生得分仍然都是 100 分，只有 B、C 两组受控完成。');
+  if(id===1)return fmt(
+   'All three placed both parcels under control. Watch when each hand opens over the blue mat to release the mailer.',
+   '三组都放稳两件包裹并松手。看三只手分别在什么时候张开手指，把扁包留在蓝垫上。');
+  return '';
+ }
+ function newBadge(r){
+  if(r.controlled)return fmt('Controlled finish','受控完成');
+  if(r.layout===5&&r.arm==='B')return fmt('Carton unverified','纸箱未确认放稳');
+  if(r.layout===5&&r.arm==='C')return fmt('Chose to stop','主动停止');
+  if(r.layout===2&&r.arm==='A')return fmt('Grip force lost','夹持力丢失');
+  return overview(r);
+ }
+ function newStatus(arm,id){
+  if(id===2&&arm==='A')return fmt('Grip force lost','夹持力丢失');
+  return id===5&&arm==='C'?fmt('Chose to stop','主动停止'):fmt('Support unconfirmed','未确认放稳');
+ }
+ function newEvidence(){
+  return fmt('The simulation paused for decisions. All three clips start at '+(begin/20).toFixed(2)+' s. Scores cover each entire run.',
+             '等待决策时仿真暂停。三路录像均从仿真第 '+(begin/20).toFixed(2)+' 秒开始，分数取自整局。')+
+   (example===5?fmt(' After their last commands, B and C kept recording to 110 s.',' B、C 停止下达动作后仍录到 110 秒。'):
+    example===2?fmt(' In A, opposing finger force fell from 2.938 N at 62.50 s to zero at 62.70 s. The last command was at 64.25 s. The run ended at 82.60 s.',
+                    ' A 的对向夹持力从 62.50 秒的 2.938 N 降至 62.70 秒的零。末次操作在 64.25 秒，仿真在 82.60 秒结束。'):'')+
+   fmt(' Each view holds its final frame once it ends.',' 各路结束后停在末帧。');
+ }
+ function firstSignal(){
+  const stops=views.map(v=>v.meta.loadLossS??v.meta.lastActionS).filter(Number.isFinite);
+  return Math.min(...(stops.length?stops:views.map(v=>v.meta.endS)));
+ }
+ function newWatchAt(meta){
+  return meta.lastActionS??meta.endS;
+ }
+ function stoppedRead(now){
+  if(views.some(({meta:m})=>m.loadLossS!=null&&m.loadLossS<=now&&now<m.lastActionS))
+   return fmt('A lost gripping force during descent.','A 组下降时失去夹持力。');
+  const group=views.filter(v=>v.meta.lastActionS!=null&&now>=v.meta.lastActionS&&now<v.meta.endS).map(v=>v.arm);
+  if(!group.length)return '';
+  return fmt(group.join(' and ')+' stopped issuing commands. The clock continues.',
+             group.join('、')+' 组已停止操作，仿真继续计时。');
+ }
  const library=(set=cohort)=>reels[set]||[];
  const recordingMode=(id,set=cohort)=>library(set).find(c=>c.layout===id)?.clock;
  const installed=(id,mode=recordingMode(id),set=cohort)=>!!mode&&arms.every(a=>
   library(set).some(c=>c.layout===id&&c.clock===mode&&c.arm===a)&&get(id,mode,a,set));
  const clipChoices={
   pilot:[[3,'Chose to stop','主动停止'],[5,'Lift check','未确认抬起'],[2,'Support check','未确认放稳']],
+  fresh:[[5,'100 / 20 / 50','100 / 20 / 50'],[2,'Same score','同分异果'],[1,'All placed','全部放稳']],
   matched:[[2,'Same score','同分异果'],[9,'Support check','放稳核验'],[6,'Slipped mailer','扁包滑落']]
  };
  const choices=(set=cohort)=>(clipChoices[set]||[]).filter(([n])=>installed(n,recordingMode(n,set),set));
@@ -128,6 +196,7 @@
   return '';
  };
  function badgeLabel(r) {
+  if(cohort==='fresh')return newBadge(r);
   if(cohort!=='matched')return overview(r);
   if(r.layout===2&&r.arm==='A')return fmt('Placed · late error','放稳 · 结束后异常');
   if(r.full&&!r.controlled)return fmt('Slipped onto mat','滑入目标区');
@@ -317,6 +386,7 @@
   const list=byLayout(layout,timing);
   $('pairedCaption').textContent=setLabel(cohort)+' · '+heading(layout)+' · '+condition(timing);
   $('pairedDetails').innerHTML=detail(list);
+  updateNotices(list);
   callPlot(list);
   matchingFilms();
   selectedStudy(list);
@@ -622,7 +692,11 @@
 
  const isActive=()=>views.some(v=>!v.player.paused&&!v.player.ended);
  const createScore=(v,r)=>'<span>'+v.arm+' · '+t(names[v.arm])+'</span><strong>'+score(r)+'</strong><small>'+badgeLabel(r)+'</small>';
+ const activeLane=v=>!v.node.hidden||v.player===master;
  function zoom(arm){
+  const changed=arm!==lens&&!!master;
+  const sync=changed&&!preview, resume=sync&&isActive(), at=master?.currentTime||0;
+  if(sync)stop();
   lens=arm;
   trio.dataset.focus=arm;
   $('trioAll').setAttribute('aria-pressed',String(!lens));
@@ -630,6 +704,15 @@
    v.badge.setAttribute('aria-pressed',String(lens===v.arm));
    v.node.hidden=!!lens&&lens!==v.arm;
   }
+  if(!changed)return;
+  const main=views.find(v=>v.arm===arm&&v.meta.frames===end+1);
+  if(main)master=main.player;
+  if(!sync)return;
+  for(const v of views.filter(activeLane)){
+   const target=Math.min(at,(v.meta.frames-1)/20);
+   if(Math.abs(v.player.currentTime-target)>.001)v.player.currentTime=target;
+  }
+  if(resume)startPlayback();
  }
  function caption(){
   const moving=isActive();
@@ -644,14 +727,14 @@
   const stopped=views.find(v=>v.meta.lastActionS!=null);
   const label=condition(mode);
   $('trioMode').textContent=setLabel(cohort)+' · '+label+fmt(' · Synced replays · Final scores',' · 三路同步 · 终局得分');
-  $('duoSynopsis').textContent=cohort==='matched'?formalStory(example):example===2?
+  $('duoSynopsis').textContent=cohort==='fresh'?newStory(example):cohort==='matched'?formalStory(example):example===2?
    fmt('A and B chose a power grasp at 65% closure and normal speed. A could not confirm support after repeated checks and never issued a release. B and C delivered both parcels.',
        'A、B 都用常速、65% 闭合度包握纸箱。A 多次检查仍未确认放稳，没下达松手指令。B、C 都送达了两件包裹。'):
    example===3?
    fmt('A and B delivered both parcels. C took a second look during the lift. Its decision to stop took effect after the carton arrived.','A、B 两组都送达了两件包裹。C 在抬箱时再次看图，交付纸箱后执行了停止指令，扁包仍留在桌上。'):
    fmt('B stopped when its visual check could not confirm the lift. The carton was still between the fingers. A and C finished both deliveries.','B 组的视觉检查没能确认抬升，随即停止。此时纸箱还在指间。A、C 两组都完成了交付。');
   $('recordingDetails').innerHTML=detail(list,cohort==='pilot');
-  $('trioEvidence').textContent=cohort==='matched'?formalEvidence(mode):(mode==='realtime'?
+  $('trioEvidence').textContent=cohort==='fresh'?newEvidence():cohort==='matched'?formalEvidence(mode):(mode==='realtime'?
    fmt('The clock kept running as decisions came in. These runs have the same initial layout. The difference between A and B cannot be attributed to the selected carton grip.',
        '等待决策时仿真照常计时。三组使用相同初始布局，A、B 的不同结局不能归因于所选纸箱抓型。'):
    fmt('The simulation paused while waiting for decisions. Model requests can overlap movement.','等待决策时仿真暂停。请求与执行可能重叠。'))+
@@ -660,10 +743,12 @@
   $('trioEnds').replaceChildren();
   for(const v of views){
    const b=document.createElement('button');b.type='button';b.dataset.arm=v.arm;
-   const time=v.meta.endS.toFixed(2)+' s';
-   b.innerHTML=icon('play')+'<span>'+v.arm+fmt(' ends at ',' 结束于 ')+time+'</span>';
-   b.title=fmt('Watch the final seconds of ','查看该路末段 ')+v.arm;
-   b.onclick=()=>{zoom(v.arm);playNear(v.meta.endS)};
+   const early=cohort==='fresh'&&v.meta.lastActionS!=null;
+   const target=early?newWatchAt(v.meta):v.meta.endS;
+   const label=early?fmt(' stops at ',' 停止于 '):fmt(' ends at ',' 结束于 ');
+   b.innerHTML=icon('play')+'<span>'+v.arm+label+target.toFixed(2)+' s</span>';
+   b.title=(early?fmt('Watch the last commands of ','查看末次操作 '):fmt('Watch the final seconds of ','查看该路末段 '))+v.arm;
+   b.onclick=()=>{zoom(v.arm);playNear(target)};
    const film=document.createElement('a');
    film.href=v.player.getAttribute('src');
    film.className='link';
@@ -677,14 +762,17 @@
   $('pairExamples').setAttribute('aria-label',fmt('Recorded layout','录像布局'));
   $('trioScores').setAttribute('aria-label',fmt('Enlarge one group','放大一组'));
   $('trioWide').setAttribute('aria-label',fmt('Toggle fullscreen','切换全屏'));
-  $('trioJump').textContent=(cohort==='matched'&&example!==9?fmt('See slip alert','看滑落提示'):fmt('See the stop','看停止时刻'))+' '+stopped.meta.lastActionS.toFixed(2)+' s';
+  $('trioJump').textContent=cohort==='fresh'?
+   (example===1?fmt('See releases','看松手'):example===5?fmt('See both stops','看两次停止'):fmt('See force loss','看夹持力丢失'))+
+    ' '+firstSignal().toFixed(2)+' s':(cohort==='matched'&&example!==9?fmt('See slip alert','看滑落提示'):fmt('See the stop','看停止时刻'))+' '+stopped.meta.lastActionS.toFixed(2)+' s';
   seek.setAttribute('aria-label',fmt('Simulation time','仿真时间'));
   syncButtons();
   for(const [i,v] of views.entries()){
    v.player.setAttribute('aria-label',heading(example)+' · '+label+' · '+v.arm+' · '+t(names[v.arm]));
    v.badge.innerHTML=createScore(v,list[i]);
    v.badge.dataset.full=String(list[i].full);
-   v.badge.dataset.release=cohort==='matched'&&nativeOnly(list[i])?'slip':'standard';
+   v.badge.dataset.release=cohort==='fresh'&&!list[i].controlled?'check':
+    cohort==='matched'&&nativeOnly(list[i])?'slip':'standard';
    v.badge.title=fmt('Enlarge group ','放大 ')+v.arm;
   }
   zoom(lens);caption();
@@ -702,16 +790,18 @@
   seek.setAttribute('aria-valuetext',now.toFixed(2)+fmt(' seconds',' 秒'));
   const sig=views.find(v=>v.meta.lastActionS!=null);
   $('trioRead').textContent=preview?fmt('Preview · simulation time','预览 · 仿真时间'):
-   sig&&now>=sig.meta.lastActionS&&frame<end?sig.arm+fmt(' stopped issuing commands. The clock continues.',' 组停止下达动作，仿真继续计时。'):
+   cohort==='fresh'&&frame<end&&stoppedRead(now)?stoppedRead(now):
+   cohort!=='fresh'&&sig&&now>=sig.meta.lastActionS&&frame<end?sig.arm+fmt(' stopped issuing commands. The clock continues.',' 组停止下达动作，仿真继续计时。'):
    frame===end?fmt('End of recordings','录像结束'):fmt('Select a group to enlarge','点组名放大');
   for(const v of views){
    const finished=now>=v.meta.endS;
    const idle=v.meta.lastActionS!=null&&now>=v.meta.lastActionS;
+   const lost=cohort==='fresh'&&v.meta.loadLossS!=null&&now>=v.meta.loadLossS;
    const formal=cohort==='matched';
    v.status.textContent=finished?(formal&&example===2&&v.arm==='A'?
      fmt('Ended · connection error','结束后通信异常'):fmt('Ended','已结束')):
-     idle?(formal&&example!==9?fmt('Slip alert','滑落提示'):fmt('Commands stopped','动作停止')):'';
-   v.status.hidden=!(finished||idle);
+     (idle||lost)?(cohort==='fresh'?newStatus(v.arm,example):formal&&example!==9?fmt('Slip alert','滑落提示'):fmt('Commands stopped','动作停止')):'';
+   v.status.hidden=!(finished||idle||lost);
   }
  }
  function stop(){
@@ -724,7 +814,7 @@
   preview=false;frame=-1;
   const resume=isActive();
   stop();
-  for(const {player,meta} of views){
+  for(const {player,meta} of views.filter(activeLane)){
    if(!player.readyState)player.preload='metadata';
    player.currentTime=Math.min(f,meta.frames-1)/20;
   }
@@ -734,21 +824,21 @@
  function step(){
   cancelAnimationFrame(raf);renderClock();
   if(master.ended){stop();return}
-  for(const {player,meta} of views){
-   if(player===master||player.seeking||player.ended||frame>=meta.frames-1)continue;
+  for(const {player,meta,node} of views){
+   if(node.hidden||player===master||player.seeking||player.ended||frame>=meta.frames-1)continue;
    if(Math.abs(player.currentTime-master.currentTime)>.075)player.currentTime=master.currentTime;
   }
   if(isActive())raf=requestAnimationFrame(step);
  }
  async function startPlayback(){
-  if(!master||!installed(example))return;
+  if(document.hidden||!master||!installed(example))return;
   noAutoplay();
   const ticket=++token;
   pauseOthers(...trioPlayers);
   $('trioFault').hidden=true;
   if(master.ended||(!preview&&frame>=end))for(const p of trioPlayers)p.currentTime=0;
   preview=false;frame=-1;
-  const ready=views.filter(v=>master.currentTime<(v.meta.frames-1)/20);
+  const ready=views.filter(v=>activeLane(v)&&master.currentTime<(v.meta.frames-1)/20);
   try{
    await Promise.all(ready.map(({player})=>player.play()));
    if(ticket!==token)return;
@@ -760,14 +850,16 @@
  function chooseClip(id,run=false){
   if(!canPlay||!installed(id))return;
   stop();example=id;preview=true;frame=-1;lens='';
-  trio.dataset.halt=library().find(c=>c.layout===id&&c.lastActionS!=null).arm;
+  trio.dataset.halt=library().find(c=>c.layout===id&&c.lastActionS!=null)?.arm||'A';
   $('trioFault').hidden=true;
   for(const v of views){
    const meta=library().find(c=>c.arm===v.arm&&c.layout===example);
    v.meta=meta;
    if(!v.node.isConnected)filmHost.append(v.node);
    const src='media/paired/'+meta.key;
-   v.player.poster=src+'.jpg';v.player.preload='none';v.player.src=src+'.mp4';
+   if(v.player.getAttribute('src')!==src+'.mp4'||v.player.error){
+    v.player.poster=src+'.jpg';v.player.preload='none';v.player.src=src+'.mp4';
+   }else if(v.player.currentTime)v.player.currentTime=0;
    v.player.playbackRate=rate;
   }
   const longest=views.reduce((p,q)=>p.meta.frames>q.meta.frames?p:q);
@@ -800,7 +892,8 @@
   };
   $('trioAll').onclick=()=>zoom('');
   $('trioJump').onclick=()=>{
-   const at=views.find(v=>v.meta.lastActionS!==undefined)?.meta.lastActionS;
+   if(cohort==='fresh')zoom('');
+   const at=cohort==='fresh'?firstSignal():views.find(v=>v.meta.lastActionS!==undefined)?.meta.lastActionS;
    if(at===undefined)return;
    playNear(at);
   };
@@ -816,13 +909,15 @@
   };
   new IntersectionObserver(([e])=>{
    if(!master||!installed(example))return;
-   if(!e.isIntersecting&&document.fullscreenElement!==trio){stop();return}
+   if((!e.isIntersecting||!e.intersectionRatio)&&document.fullscreenElement!==trio){stop();return}
    if(!autoplayReady||!preview||e.intersectionRatio<.62||legacy||document.hidden||
       motion.matches||navigator.connection?.saveData||$('projection').open)return;
    if(videos.some(p=>!p.paused&&!p.closest('#wall')))return;
    if(!document.dispatchEvent(new Event('paired-autoplay',{cancelable:true})))return;
    startPlayback();
-  },{threshold:[0,.62]}).observe(trio);
+  },{threshold:[0,.001,.62]}).observe(trio);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+  window.addEventListener('pagehide',stop);
  }
  function detachReplays(){
   stop();master=null;
@@ -858,7 +953,16 @@
  }
  $('pairTotalLink').parentElement.onclick=e=>jumpTo(e,cohort,'pairResults');
  for(const link of document.querySelectorAll('a[href="#twoParcels"]')){
-  link.onclick=e=>jumpTo(e,studiesByName.matched?'matched':'pilot','twoParcels');
+  link.onclick=e=>{
+   if(e.ctrlKey||e.shiftKey||e.altKey||e.metaKey)return;
+   const set=studiesByName.fresh?'fresh':studiesByName.matched?'matched':'pilot';
+   const featured=opening(set);
+   if(featured&&set==='fresh'){
+    switchStudy(set,featured,recordingMode(featured,set),featured);
+    zoom('');
+   }
+   jumpTo(e,set,'twoParcels');
+  };
  }
  for(const b of $('pairBatches').children)b.onclick=()=>visitStudy(b.dataset.cohort,'pairStudies');
  $('pairBatchSwitch').onclick=()=>visitStudy(nextStudy(),nextStudy()==='pilot'?'pairStudies':'pairResults');
