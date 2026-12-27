@@ -208,7 +208,7 @@
    fmt('Simulation time kept running during decisions. A lost its connection after both releases and the final verdict.','等待决策时仿真继续。A 已完成两次松手并获得终局得分，随后发生通信异常。'):
    fmt('The simulation clock paused during decisions.','等待决策时仿真暂停。'))+
    fmt(' All three excerpts start at recording time '+(begin/20).toFixed(2)+' s. Each view holds its last frame when that run ends. Scores cover the entire run.',
-       ' 三路片段的起点为录像时间 '+(begin/20).toFixed(2)+' 秒开始。各路结束后停留在末帧。分数取自整局。');
+       ' 三路片段的起点为录像时间 '+(begin/20).toFixed(2)+' 秒。各路结束后停留在末帧。分数取自整局。');
  }
  function syncButtons(){
   const items=choices();
@@ -742,7 +742,7 @@
        '等待决策时仿真照常计时。三组使用相同初始布局，A、B 的不同结局不能归因于所选纸箱抓型。'):
    fmt('The simulation paused while waiting for decisions. Model requests can overlap movement.','等待决策时仿真暂停。请求与执行可能重叠。'))+
    fmt(' All three clips start at recording time '+(begin/20).toFixed(2)+' s. After a run ends its view holds the last frame while the others continue. The simulation can keep running to 110 s after the last command.',
-       ' 三路片段的起点为录像时间 '+(begin/20).toFixed(2)+' 秒开始。提前结束的录像保留末帧，其他两路继续播放。停止下达动作后仿真仍可能计时至 110 秒。');
+       ' 三路片段的起点为录像时间 '+(begin/20).toFixed(2)+' 秒。提前结束的录像保留末帧，其他两路继续播放。停止下达动作后仿真仍可能计时至 110 秒。');
   $('trioEnds').replaceChildren();
   for(const v of views){
    const b=document.createElement('button');b.type='button';b.dataset.arm=v.arm;

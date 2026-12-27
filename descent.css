@@ -1,0 +1,84 @@
+:root{--warm:#ffbd80}
+#first span,.measurement#regular{color:var(--warm)}
+#second span,.measurement#slower{color:var(--mint)}
+.head{padding:18px 0}
+h1{font-size:clamp(27px,3.2vw,43px)}
+.views button{min-height:40px}
+.stage[data-view=wrist] .stamp,.stage[data-view=wrist] .clock{
+ top:auto;bottom:12px
+}
+.motion{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:0 30px;margin:18px 0 0;align-items:center}
+.measurement{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.measurement strong{font-size:14px;line-height:1.3;font-weight:680}
+.measurement b{font-size:clamp(27px,2.45vw,35px);line-height:1.2;letter-spacing:-.025em;font-weight:710;margin-block:3px 5px}
+.measurement small{font-size:14px;line-height:1;font-weight:650}
+.measurement output{font:13px/1.45 ui-monospace,Consolas,monospace;color:var(--muted);white-space:nowrap}
+#slower{grid-column:3;align-items:flex-end}
+.wave{grid-row:1;grid-column:2;min-width:0}
+.motion h2{font-size:14px;line-height:1.3;text-align:center;font-weight:670}
+.waveRail{margin:4px 7px 0}
+#trace{display:block;width:100%;height:65px;overflow:visible;cursor:crosshair}
+#trace .grid{stroke:#2b3947;stroke-width:1}
+#trace polyline{stroke:currentColor;stroke-width:2;fill:none;vector-effect:non-scaling-stroke}
+#trace circle{fill:var(--paper);stroke:currentColor;stroke-width:1.75;vector-effect:non-scaling-stroke}
+#trace circle.sample{fill:currentColor;stroke:#fff;stroke-width:1.5}
+#regularLine{color:var(--warm)}
+#slowLine{color:var(--mint)}
+#timeLine{stroke:#d7e5f0;stroke-width:1.5;vector-effect:non-scaling-stroke}
+.ticks{position:relative;margin-top:3px;height:14px;color:var(--muted);font:12px/1.2 ui-monospace,Consolas,monospace}
+.ticks span{position:absolute;transform:translateX(-50%)}
+.ticks span:nth-child(2){left:25.641%}
+.ticks span:nth-child(3){left:51.282%}
+.ticks span:nth-child(4){left:76.923%}
+.ticks span:last-child{right:-6px;transform:none}
+#plotNote{grid-column:1/-1;color:var(--muted);font-size:13px;text-align:center;margin-top:9px;text-wrap:balance;line-height:1.45}
+#chapters{margin:16px 0 8px}
+#reading{font-size:clamp(16px,1.34vw,19px)}
+#facts summary{line-height:1.35}
+#breakdown{width:100%;border-collapse:collapse;text-align:left;font-size:14px;color:var(--ink)}
+#breakdown caption{font-weight:670;text-align:left;padding-bottom:8px}
+#breakdown :is(td,th){border-bottom:1px solid var(--line);padding:6px 4px 6px 0}
+#breakdown :is(td,th):not(:first-child){text-align:right}
+#breakdown td:last-child{color:var(--mint)}
+#breakdown tr:first-child td:last-child{color:var(--warm)}
+#breakdown thead{font-size:13px;color:var(--muted)}
+#breakdown tbody th{font-weight:550}
+.foot span{color:var(--muted)}
+.facts{gap:44px}
+@media(min-width:661px) and (max-width:940px){
+ .head{align-items:center;flex-direction:row;gap:12px}
+ .motion{gap:0 17px}
+ .measurement output{font-size:12px}
+ .motion h2{font-size:13px}
+}
+@media(max-width:660px){
+ .head{padding:12px 0 9px;gap:9px}
+ h1{font-size:clamp(20px,5.75vw,27px)}
+ .views button{min-height:36px}
+ .stage.stacked[data-view=wrist] #second,.stage.stacked[data-view=wrist] #bClock{top:auto;bottom:9px}
+ .stage.stacked[data-view=wrist] #first,.stage.stacked[data-view=wrist] #aClock{top:auto;bottom:calc(50% + 9px)}
+ .motion{margin-top:12px;grid-template-columns:1fr 1fr;gap:9px 4px}
+ #slower{grid-column:2}
+ .measurement strong{font-size:13px}
+ .measurement b{font-size:25px;line-height:1.05;margin:3px 0 4px}
+ .measurement small{font-size:12px}
+ .measurement output{font-size:clamp(10px,2.8vw,12px)}
+ .wave{grid-column:1/-1;grid-row:2}
+ .motion h2{font-size:13px}
+ #plotNote{font-size:12px;text-align:left;margin-top:0}
+ .ticks{font-size:11px}
+ #reading{font-size:15px}
+ #chapters{margin-top:11px}
+ #breakdown{font-size:13px}
+ #breakdown thead{font-size:12px}
+ .facts{gap:20px}
+}
+@media(prefers-contrast:more){
+ .measurement output,.ticks,#plotNote{color:var(--ink)}
+}
+@media(forced-colors:active){
+ #trace polyline{stroke:CanvasText}
+ #trace #slowLine polyline{stroke-dasharray:4 3}
+ #trace circle{stroke:CanvasText;fill:Canvas}
+ #timeLine{stroke:Highlight}
+}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d13">
+<title>Ego2Skill · Two perfect scores. One slip.</title>
+<meta name="description" content="See a mailer slip and a controlled delivery in synchronized simulation replays. Compare wrist and fixed views, frame by frame.">
+<link rel="icon" href="symbol.svg">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="closeup.css?v=e1fef39ac3f0">
+<link rel="stylesheet" href="descent.css?v=1b3a2bdb5f66">
+<script defer src="descent.js?v=d46342b20401"></script>
+</head>
+<body>
+<svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M7.5 4v16m9-16v16"/></symbol>
+<symbol id="prev" viewBox="0 0 24 24"><path d="M5 5v14M19 5 9 12l10 7Z"/></symbol>
+<symbol id="next" viewBox="0 0 24 24"><path d="M19 5v14M5 5l10 7-10 7Z"/></symbol>
+<symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6M7 11l-3 3a4.3 4.3 0 0 0 6 6l3-3M11 7l3-3a4.3 4.3 0 0 1 6 6l-3 3"/></symbol>
+<symbol id="again" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 0 5M4 4v6h6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+<header>
+<div class="wrap">
+<a id="return" href="index.html#demos"><svg aria-hidden="true"><use href="#back"/></svg>Ego2Skill</a>
+<span class="context" data-z="仿真 · 同一开发布局">Simulation · One development layout</span>
+<button type="button" id="language" aria-label="切换中文"><span lang="en">EN</span><span lang="zh-CN">中文</span></button>
+</div>
+</header>
+<main class="wrap">
+<section id="player" aria-labelledby="title">
+<div class="head">
+<h1 id="title">Two perfect scores. One slip.</h1>
+<div class="views" id="camera" role="group" aria-label="Camera">
+<button type="button" id="table" aria-pressed="false" data-z="固定机位">Fixed camera</button>
+<button type="button" id="wrist" aria-pressed="true" data-z="腕部机位">Wrist</button>
+</div>
+</div>
+<div class="stage" id="stage">
+<video muted playsinline preload="metadata" id="pair" width="840" height="280" disablepictureinpicture></video>
+<canvas id="column" width="420" height="560" aria-hidden="true"></canvas>
+<div id="first" class="stamp"><span id="left"></span><strong id="leftScore"></strong></div>
+<div id="second" class="stamp"><span id="right"></span><strong id="rightScore"></strong></div>
+<span class="clock" id="aClock" aria-hidden="true"></span><span class="clock" id="bClock" aria-hidden="true"></span>
+<div id="tap" aria-hidden="true"><svg aria-hidden="true"><use href="#play"/></svg></div>
+<div id="pending" role="status" data-z="正在载入实录">Loading recordings</div>
+<div id="error" hidden role="alert"><span data-z="这段实录暂时无法加载。">The recording could not load.</span>
+<button type="button" id="retry" data-z="重试">Try again</button></div>
+</div>
+<div class="transport">
+<button id="playback" type="button" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
+<time id="now">0.00 s</time>
+<input type="range" id="cursor" min="0" max="78" step="1" value="0" aria-label="Elapsed from lowering">
+<button type="button" id="before" aria-label="Previous frame"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+<button type="button" id="after" aria-label="Next frame"><svg aria-hidden="true"><use href="#next"/></svg></button>
+<button type="button" id="rate" aria-label="Playback speed">1×</button>
+<button type="button" id="wide" aria-label="Fullscreen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+</div>
+<div class="motion" aria-labelledby="plotTitle" role="group">
+<div class="measurement" id="regular">
+<strong data-z="常速 · 峰值">Normal · Peak</strong>
+<b><span id="normalPeak"></span> <small>mm</small></b>
+<output id="normalPoint" for="cursor" aria-live="off"></output>
+</div>
+<div class="measurement" id="slower">
+<strong data-z="慢速 · 峰值">Slow · Peak</strong>
+<b><span id="slowPeak"></span> <small>mm</small></b>
+<output id="slowPoint" for="cursor" aria-live="off"></output>
+</div>
+<div class="wave">
+<h2 id="plotTitle" data-z="扁包相对手部的水平位移">Horizontal shift of the parcel relative to the hand</h2>
+<div class="waveRail">
+<div id="samples" role="slider" tabindex="0" aria-labelledby="plotTitle" aria-describedby="plotNote" aria-valuemin="0" aria-valuemax="61" aria-valuenow="0">
+<svg role="img" id="trace" viewBox="0 0 780 72" preserveAspectRatio="none" aria-labelledby="plotTitle plotNote">
+<path class="grid" d="M0 4H780M0 36H780M0 68H780 M200 4V68M400 4V68M600 4V68M780 4V68"/>
+<g id="regularLine"></g><g id="slowLine"></g>
+<path id="timeLine" d="M0 0V72"/>
+</svg>
+</div>
+<div class="ticks" aria-hidden="true"><span>0</span><span>1 s</span><span>2 s</span><span>3 s</span><span>3.90 s</span></div>
+</div>
+</div>
+<p id="plotNote" data-z="同一刻度，读数取最近采样。常速和慢速的下放分别在 2.40 秒和 3.05 秒结束。点选曲线或用方向键逐点回看。">One scale. Readouts show the latest sample. Lowering ends at 2.40 s and 3.05 s respectively. Click the plot or use arrow keys to revisit a sample.</p>
+</div>
+
+<div id="chapters" role="group" aria-label="Jump to a frame"></div>
+<p id="reading"></p>
+<span id="spoken" aria-live="polite"></span>
+</section>
+<div class="under">
+<p id="sync"></p>
+<button type="button" id="share"><svg aria-hidden="true"><use href="#link"/></svg><span id="shareText" data-z="分享此刻">Share frame</span></button>
+</div>
+<input type="text" hidden readonly id="fallback" aria-label="Link to this frame">
+<details id="facts">
+<summary><span data-z="8 局满分，为什么只有 6 局受控完成？">Why did all eight score 100 but only six pass the control check?</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<div class="facts">
+<div><table id="breakdown"><caption data-z="四种条件，各重复两次">Four conditions, two runs each</caption>
+<thead><tr><th scope="col" data-z="条件">Setting</th><th scope="col" data-z="横移峰值">Peak shift</th><th scope="col" data-z="原生满分">Full score</th><th scope="col" data-z="受控完成">Controlled</th></tr></thead><tbody>
+<tr><th scope="row" data-z="I · 常速">I · Normal</th><td>63.671 mm</td><td>2/2</td><td>0/2</td></tr>
+<tr><th scope="row" data-z="I · 慢速">I · Slow</th><td>0.455 mm</td><td>2/2</td><td>2/2</td></tr>
+<tr><th scope="row" data-z="II · 常速">II · Normal</th><td>1.233 mm</td><td>2/2</td><td>2/2</td></tr>
+<tr><th scope="row" data-z="II · 慢速">II · Slow</th><td>0.415 mm</td><td>2/2</td><td>2/2</td></tr>
+</tbody></table>
+<p id="scope" data-z="I 和 II 是两种抓持设置。录像来自 I 的第一轮，表中每组两轮的横移峰值相同，保留至 0.001 毫米。">I and II are two grip settings. The clips show the first round with setting I. Within each row the peaks matched across both runs to 0.001 mm.</p>
+<p data-z="这些仿真实验复用了同一开发布局，未计入正式评测。慢速局在接近扁包时就已经减速，不能由此推断只在下放时减速也有相同效果。">All eight simulations used one development layout, separate from the main evaluation. The slower run was already slower on approach. The comparison cannot isolate the effect of slowing only the descent.</p></div>
+<div><h2 data-z="原生分如何计算">How the benchmark scores a run</h2>
+<p data-z="关阀得 20 分，两件包裹干燥交付各得 30 分，完成整个任务再得 20 分。画面上的分数是整局最终得分。">Closing the tap earns 20 points. Each dry delivery earns 30, with 20 more for completing the task. Scores shown are final scores for the entire run.</p>
+<p data-z="受控完成还要求两件物品都有抬起、放稳和主动松手的记录。两次滑脱后，扁包仍落到了目标垫上，原生得分没有因此扣分。">Controlled completion also requires evidence of lifting, supporting and deliberately releasing both parcels. In both slips the parcel still landed on the target, so the native score stayed at 100.</p>
+</div>
+</div>
+</details>
+<p class="foot"><a id="results" href="index.html#pairResults" data-z="返回正式评测">Back to the main evaluation</a>
+<a href="closeup.html?case=place" id="more" data-z="查看另三组实录">Three more comparisons</a></p>
+<noscript>This comparison needs JavaScript. <a href="index.html">Return to Ego2Skill</a></noscript>
+</main>
+</body>
+</html>
