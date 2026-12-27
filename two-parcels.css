@@ -1,0 +1,397 @@
+#twoParcels {border:0;font-variant-numeric:tabular-nums;--duo-amber:#ffc49e}
+#twoParcels .prose {max-width:84ch;margin-top:1em}
+#pairResults,#pairStudies,#pairedWatch,#trioStage,#pairedSelected {scroll-margin-top:calc(var(--mast) + 20px)}
+.checkSample {margin-top:16px;color:var(--duo-amber);font-size:14px}
+.pairedToolbar {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:26px;font-size:14px;line-height:1.4}
+.pairedToolbar>span,.pairedToolbar>p {color:var(--muted)}
+#duoSynopsis {width:min(100%,70ch);font-size:clamp(17px,1.42vw,22px);font-weight:630;line-height:1.5;margin:22px 0}
+.pairedColumns {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px}
+#trioStage {isolation:isolate;position:relative;background:#0f151d}
+#trioScores button {background:var(--panel);color:var(--ink);padding:15px 17px;border-top:2px solid var(--stroke);display:grid;align-items:center;text-align:left;grid-template-columns:minmax(0,1fr) auto;gap:4px 9px}
+#trioScores span {font-size:16px;font-weight:650}
+#trioScores button>small {color:var(--muted);font-size:14px;font-weight:530}
+#trioScores strong {grid-column:2;grid-row:1/3;font-size:clamp(24px,2.4vw,41px);line-height:1;letter-spacing:-.025em;color:var(--sun)}
+#trioScores strong small {font-size:.53em;font-weight:590}
+#trioScores button:hover,#trioScores button[aria-pressed=true] {background:#17323b;border-color:var(--accent)}
+#trioFilms {cursor:pointer;background:#0a0e16}
+#trioFilms>div {position:relative;background:#080d14}
+#trioFilms video {display:block;width:100%;aspect-ratio:4/3;object-fit:contain;cursor:pointer}
+#trioFilms span {position:absolute;top:10px;left:10px;background:#0a111dec;color:var(--ink);font-size:13px;padding:4px 9px;pointer-events:none}
+#trioStage:not([data-focus=""]) #trioFilms {display:flex;justify-content:center}
+#trioStage:not([data-focus=""]) #trioFilms>div {width:min(100%,740px)}
+#trioStage:fullscreen {display:flex;flex-direction:column;justify-content:center}
+#trioStage:fullscreen #trioFilms {max-height:calc(100dvh - 220px)}
+#trioStage:fullscreen #trioFilms video {max-height:calc(100dvh - 220px)}
+#trioControl {padding:4px 12px}
+#trioClock {white-space:nowrap;min-width:72px}
+.trioTools {margin:0;padding:4px 14px;border-top:1px solid #2d3a4b;min-height:44px}
+.trioTools button,#trioFault button {min-height:40px;color:var(--sun);font-size:14px}
+.trioTools button:hover,#trioFault button:hover {text-decoration:underline;text-underline-offset:.3em}
+.trioTools #trioAll[aria-pressed=true] {color:#b6c2d1}
+#trioFault {color:var(--duo-amber);font-size:14px;padding:10px 16px}
+#recordingDetails {margin-top:18px}
+#twoParcels table {width:100%;border-spacing:0;border-collapse:collapse;table-layout:fixed;margin-top:10px}
+#twoParcels table td,#twoParcels table th {padding:11px 9px;border-bottom:1px solid var(--line);border-top:1px solid var(--line);text-align:left;font-size:15px;line-height:1.55}
+#twoParcels .pairTable th:first-child {width:12%;padding-left:0}
+#twoParcels table th {font-weight:580;color:#c0ccdb}
+#twoParcels table td {color:var(--ink)}
+#twoParcels table td span {font-size:14px;font-weight:540;color:#bacadf;margin-left:5px}
+#twoParcels table td span.noOrder {margin-left:0;color:var(--duo-amber)}
+.secondLook {display:flex;align-items:center;gap:16px;padding:15px 0 10px;flex-wrap:wrap;color:#c3cedd;font-size:15px}
+.secondLook b,.secondLook svg {color:var(--sun)}
+.secondLook svg {width:19px;height:19px;flex:none}
+#pairResults {margin-top:clamp(48px,5vw,86px)}
+#pairResults .heading {align-items:baseline}
+#duoTotals {gap:clamp(18px,3vw,45px);margin-top:28px}
+#duoTotals>div {padding-block:14px 8px;border-top:1px solid var(--stroke)}
+#duoTotals p {font-size:16px;line-height:1.5;font-weight:610;color:#c9d5e3}
+#duoTotals strong {display:block;font-weight:730;font-size:clamp(36px,3.9vw,64px);line-height:1.3;margin:4px 0 8px;letter-spacing:-.03em}
+#duoTotals small {font-size:.6em;color:var(--muted);font-weight:580}
+#duoTotals p:last-child {font-size:14px;font-weight:520}
+#duoTotals p b {font-size:1.18em;margin-left:6px;font-weight:650}
+.completeBar {display:block;width:100%;height:6px;background:var(--stroke);margin-bottom:10px}
+.completeBar i {display:block;height:100%;background:var(--sun)}
+#pairedTiming button:disabled {opacity:.6;cursor:default;pointer-events:none}
+#pairedMap {margin:14px 0 18px}
+.mapLine {display:grid;grid-template-columns:64px repeat(var(--slots),minmax(0,1fr));gap:4px}
+.mapLine>div,.mapLine>button {display:grid;grid-template-rows:31px repeat(3,40px);gap:4px;align-items:stretch}
+.mapLine>div {text-align:left}
+.mapLine span,.mapLine b {display:grid;place-items:center;font-size:14px;line-height:1.2;font-weight:620}
+.mapLine span {color:#b2bfd2;font-size:13px}
+.mapLine>div span,.mapLine>div b {justify-content:start}
+.mapLine>button b {border-radius:2px;background:var(--panel)}
+.mapLine .isPass {background:#17404a;color:#bdedf4}
+.mapLine .isPartial {color:#fcd1b2;background:#3e2c29}
+.mapLine .isFail {color:#ecc0b2;background:#261e24}
+.mapLine .empty {color:#a6b3c6}
+.mapLine button[aria-pressed=true] {outline:2px solid var(--sun);outline-offset:0}
+.mapLine button:hover span,.mapLine button[aria-pressed=true] span {color:var(--sun)}
+.mapLine button:disabled {cursor:default;opacity:.52}
+.mapLine button:focus-visible {outline-color:#fff;outline-offset:2px}
+#pairedSelected {background:#101721;padding:12px 18px;margin-top:24px}
+#pairedSelected .pairedToolbar {margin-top:0}
+#pairedCaption {font-size:17px}
+#pairedView {font-size:14px}
+#pairedRefresh,#pairedHistory {padding-bottom:22px}
+.followLines {margin-top:20px}
+.followLines>div {display:grid;grid-template-columns:minmax(180px,26%) minmax(0,1fr) 30px;align-items:center;gap:20px;padding:8px 0;font-size:15px}
+.followLines>div>div {display:flex;gap:4px;flex-wrap:wrap}
+.followLines i {display:block;background:var(--sun);height:16px;flex:0 0 calc(3.333% - 4px)}
+#twoRounds .link {margin-top:18px}
+@media(max-width:1050px){
+ #trioScores button {display:flex;flex-direction:column;align-items:start;padding:10px 13px;gap:6px}
+ #trioScores span {font-size:14px}
+ #trioScores button>small {font-size:13px}
+ #twoParcels table td span {display:block;margin-left:0}
+ #twoParcels .pairTable th:first-child {width:16%}
+ #twoParcels table td,#twoParcels table th {font-size:14px}
+ .mapLine {grid-template-columns:51px repeat(var(--slots),minmax(0,1fr))}
+}
+@media(max-width:730px){
+ #twoParcels .heading {display:grid;gap:12px}
+ #pairResults .heading {display:grid;gap:14px}
+ #twoParcels .tabs {gap:6px}
+ #twoParcels .tabs button {font-size:13px;line-height:1.4;padding:10px 12px;min-height:43px}
+ #pairExamples {display:grid;grid-template-columns:1fr 1fr;width:100%}
+ #pairExamples button {padding:7px 6px;font-size:12px;height:100%}
+ .pairedToolbar {margin-top:20px;font-size:13px}
+ #trioScores button {padding:9px 7px;gap:7px}
+ #trioScores span {font-size:12px;line-height:1.25}
+ #trioScores button>small {font-size:12px;line-height:1.3}
+ #trioScores strong {font-size:25px}
+ #trioFilms span {font-size:11px;top:3px;left:3px;padding:2px 4px}
+ #trioControl {padding:3px 6px;gap:6px}
+ #trioControl button {min-width:32px}
+ #trioClock {font-size:12px;min-width:53px}
+ .trioTools {display:grid;grid-template-columns:auto auto;gap:0 6px;margin:0;padding:4px 10px 10px}
+ #trioRead {grid-column:1/-1;grid-row:2;font-size:12px}
+ .trioTools button {justify-self:start;font-size:13px}
+ #trioJump {justify-self:end}
+ #duoTotals {gap:9px}
+ #duoTotals p {font-size:13px}
+ #duoTotals p:last-child {font-size:12px}
+ #duoTotals p b {display:block;margin:0}
+ #duoTotals strong {font-size:clamp(27px,7.75vw,37px)}
+ #twoParcels .pairTable th:first-child {width:18%;overflow-wrap:anywhere}
+ #twoParcels table th,#twoParcels table td,#twoParcels table td span {font-size:12px;padding:8px 3px;line-height:1.4}
+ #twoParcels table td span {padding:3px 0 0}
+ #twoParcels table thead span {display:block}
+ #twoParcels .pairHistory th:first-child {width:14%}
+ #pairedSelected {padding:8px 9px}
+ #pairedCaption {font-size:14px}
+ #pairedSelected .pairedToolbar {margin:0}
+ #pairedView {font-size:13px}
+ .secondLook {display:grid;gap:6px;font-size:13px;grid-template-columns:auto minmax(0,1fr);align-items:baseline}
+ .secondLook span {grid-column:1/-1}
+ .secondLook svg {align-self:center}
+ .mapLine {grid-template-columns:44px repeat(var(--slots),minmax(0,1fr));gap:3px}
+ .mapLine+.mapLine {margin-top:10px}
+ .mapLine>div,.mapLine>button {grid-template-rows:29px repeat(3,32px);gap:3px}
+ .mapLine span,.mapLine b {font-size:12px}
+ .followLines>div {font-size:13px;gap:8px;grid-template-columns:minmax(100px,34%) minmax(0,1fr) 26px}
+ .followLines>div>div {gap:3px}
+ .followLines i {flex:0 0 calc(6.666% - 3px)}
+}
+@media(max-width:370px){
+ #trioScores button {padding:9px 5px}
+ #trioScores span,#trioScores button>small {font-size:11px}
+ #trioControl {gap:3px}
+ #trioClock {font-size:11px;min-width:51px}
+ #twoParcels table th,#twoParcels table td,#twoParcels table td span {font-size:11px}
+ #twoParcels .pairTable th:first-child {width:19%}
+ .mapLine {grid-template-columns:39px repeat(var(--slots),minmax(0,1fr))}
+}
+#pairBeforeNow p,#pairedHistory p {margin:18px 0 8px;color:var(--sun);font-size:15px;font-weight:660}
+#pairExamples button:disabled {pointer-events:none;opacity:.55}
+#twoParcels #recordingDetails .pairTable thead th {border-top:none}
+#twoParcels #recordingDetails table tr:last-child td {vertical-align:top}
+
+#twoParcels .heading h2 {text-wrap:balance}
+#twoParcels .heading:first-child {align-items:baseline}
+#twoParcels .heading:first-child a {white-space:nowrap;flex-shrink:0;color:var(--sun)}
+#twoParcels .prose {max-width:73ch;line-height:1.55}
+#twoParcels .note {max-width:82ch}
+#trioScores button[data-full=false] strong {color:var(--duo-amber)}
+#trioScores button:focus-visible {z-index:2;outline-offset:-3px}
+#trioScores button:before {display:none}
+#trioStage .gridTransport {border-radius:0}
+#trioStage .gridTransport button {color:var(--ink)}
+#trioStage .gridTransport button:hover {color:var(--sun)}
+#trioStage .gridTransport button:focus-visible {outline-offset:0}
+#trioClock {width:auto}
+#trioFilms span {color:var(--duo-amber)}
+#trioTrack {--lead:24px;--tail:140px;--second:#d2b7f1;--first:#a1e3ee;padding:8px 18px 12px}
+.trioLines {position:relative}
+.trackKey {display:flex;align-items:center;gap:20px;padding:4px 0 9px;font-size:13px;color:#d2dfec}
+.trackKey p {margin-right:auto;color:var(--muted)}
+.trackKey span {display:flex;align-items:center;gap:7px}
+.trackKey span:before {content:"";width:11px;height:11px;background:#455466}
+.trackKey span:first-of-type:before {background:var(--first)}
+.trackKey span:nth-of-type(2):before {background:var(--second)}
+.trioLine {display:grid;align-items:center;grid-template-columns:var(--lead) minmax(0,1fr) var(--tail);min-height:32px}
+.trioLine>span {font-size:13px;text-align:right;color:#e0e9f2}
+.trioLine>b {font-size:14px}
+.trioLine>div {height:28px;position:relative;background:#253142}
+.trioLine button {display:flex;align-items:center;justify-content:center;gap:6px;position:absolute;top:0;bottom:0;white-space:nowrap;color:var(--first);background:#225563;font-size:13px;font-weight:650;container-type:inline-size}
+.trioLine button[data-item=mailer] {color:#e5d3ff;background:#503d6b}
+.trioLine button.atHand,.trioLine button:hover {background:var(--first);color:#0c1620}
+.trioLine button[data-item=mailer]:is(.atHand,:hover) {background:var(--second);color:#140d24}
+.trioLine button:focus-visible {outline-color:#fff;outline-offset:1px;z-index:3}
+.trioLine button b {font-weight:650}
+@container (max-width:94px){.trioLine button span {display:none}}
+@container (max-width:38px){.trioLine button b {display:none}}
+.trioCursor {position:absolute;z-index:2;top:0;bottom:0;width:2px;left:calc(var(--lead) + (100% - var(--lead) - var(--tail))*var(--at));background:#f3f7fc;pointer-events:none}
+.trioCursor:before {content:"";position:absolute;left:-3px;top:-4px;width:8px;height:6px;background:#f3f7fc}
+#duoRubric {display:flex;align-items:center;margin-top:26px;gap:24px;font-size:14px}
+#duoRubric p {font-size:16px;font-weight:630}
+#duoRubric>div {display:grid;grid-template-columns:20fr 30fr 30fr 20fr;gap:4px;flex:1}
+#duoRubric>div>div {display:flex;gap:8px;align-items:center;padding:10px 8px 2px 0;border-top:4px solid var(--muted)}
+#duoRubric>div>div:nth-child(2) {border-color:#a1e3ee}
+#duoRubric>div>div:nth-child(3) {border-color:#d2b7f1}
+#duoRubric>div>div:last-child {border-color:#eef6ff}
+#duoRubric b {color:var(--ink);font-weight:660}
+#duoRubric span {color:#c5d1e0}
+#duoGuide {display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;color:var(--muted);font-size:14px}
+#pairNext {display:flex;align-items:center;gap:7px;color:var(--sun);min-height:37px}
+#pairNext:hover {text-decoration:underline;text-underline-offset:.26em}
+#pairNext svg {height:17px;width:17px}
+#pairMessages p {margin:14px 0 8px;font-size:14px;font-weight:640;line-height:1.5}
+#pairMessages>div {display:grid;grid-template-columns:minmax(158px,20%) minmax(0,1fr) 84px 92px;align-items:center;padding:6px 0;font-size:14px;gap:20px}
+#pairMessages i {display:block;background:#273345;height:9px}
+#pairMessages i b {display:block;background:var(--sun);height:100%}
+#pairMessages .unused {background:var(--duo-amber)}
+#pairMessages>div>b {text-align:right}
+#pairMessages>div span:nth-child(3) {color:#c4d0df}
+#pairMessages>div:last-child {padding-bottom:13px}
+#pairResults,#recordingPlan,#twoRounds {scroll-margin-top:calc(var(--mast) + 20px)}
+#recordingPlan {margin-top:16px}
+#pairResults .pairedToolbar {line-height:1.5}
+#trioStage:fullscreen #trioFilms,#trioStage:fullscreen #trioFilms video {max-height:calc(100dvh - 366px)}
+#trioStage:fullscreen #trioTrack {max-width:100%}
+@media(max-width:1150px){
+ #duoRubric {display:block}
+ #duoRubric p {margin:0 0 14px}
+ #duoRubric>div>div {display:grid;gap:3px;align-content:start}
+}
+@media(max-width:840px){
+ #trioTrack {--tail:118px;--lead:20px;padding:6px 12px 9px}
+ .trioLine>span {font-size:12px}
+ #trioStage:fullscreen #trioFilms,#trioStage:fullscreen #trioFilms video {max-height:calc(100dvh - 400px)}
+ #twoParcels .heading:first-child {align-items:start;flex-wrap:wrap}
+}
+@media(max-width:730px){
+ #duoSynopsis {font-size:15px;line-height:1.5;margin:14px 0}
+ #twoParcels .heading:first-child a {font-size:14px}
+ #twoParcels .prose {font-size:15px;margin-top:13px}
+ #pairExamples {margin-top:0}
+ #pairedWatch>.pairedToolbar {gap:9px;margin-top:14px}
+ #duoGuide {font-size:13px;gap:4px 14px}
+ #duoRubric p {font-size:15px}
+ #duoRubric>div {font-size:13px;line-height:1.35;grid-template-columns:20fr 30fr 30fr 20fr}
+ #duoRubric>div>div {padding:7px 4px 0 0}
+ #duoRubric b {font-size:15px}
+ #pairMessages>div {grid-template-columns:minmax(100px,32%) minmax(0,1fr) 64px 54px;font-size:12px;gap:9px}
+ #trioTrack {--tail:94px;--lead:19px;padding:8px 11px 7px}
+ .trackKey {gap:10px;font-size:12px;flex-wrap:wrap}
+ .trackKey p {margin-right:auto}
+ .trackKey span {gap:5px}
+ .trackKey span:before {width:9px;height:9px}
+ .trioLine {min-height:34px}
+ .trioLine button {font-size:12px}
+ .trioLine>div {height:31px}
+ #duoTotals p:first-child {min-height:3em}
+ #duoTotals p:first-child:lang(zh-CN) {min-height:1.5em}
+ #trioScores button {justify-content:flex-start}
+ #trioScores span {font-weight:630}
+ #trioScores strong {font-size:clamp(23px,5.8vw,31px)}
+ #trioStage #trioFilms>div:before {content:attr(data-arm);position:absolute;z-index:1;top:5px;left:5px;color:#eef6ff;background:#070c13ef;width:21px;height:21px;display:grid;place-items:center;font-size:13px;font-weight:700;pointer-events:none}
+ #trioStage #trioFilms>div span {top:5px;left:auto;right:5px;min-height:21px;display:grid;align-items:center;font-size:12px;line-height:1.3}
+}
+@media(max-width:600px) and (min-height:520px){
+ #trioStage[data-focus=""] #trioFilms {grid-template-columns:repeat(2,minmax(0,1fr))}
+ #trioStage[data-halt=A][data-focus=""] [data-arm=A],#trioStage[data-halt=B][data-focus=""] [data-arm=B],#trioStage[data-halt=C][data-focus=""] [data-arm=C] {grid-column:1/-1;grid-row:1}
+ #trioStage:fullscreen[data-focus=""] #trioFilms {max-height:calc(100dvh - 400px)}
+ #trioStage:fullscreen[data-focus=""] #trioFilms video {max-height:calc((100dvh - 400px)*.333)}
+ #trioStage[data-halt=A]:fullscreen[data-focus=""] [data-arm=A] video,#trioStage[data-halt=B]:fullscreen[data-focus=""] [data-arm=B] video,#trioStage[data-halt=C]:fullscreen[data-focus=""] [data-arm=C] video {max-height:calc((100dvh - 400px)*.667)}
+}
+@media(max-width:470px){
+ #trioTrack {--lead:16px;--tail:86px;padding-left:8px;padding-right:8px}
+ .trackKey {gap:7px 14px}
+ .trackKey p {flex:0 0 100%}
+ #pairMessages>div {grid-template-columns:minmax(97px,31%) minmax(0,1fr) 54px 54px;font-size:12px;gap:8px}
+ #duoRubric>div {font-size:12px}
+}
+@media(max-width:370px){
+ #trioTrack {--tail:74px}
+ .trioLine>span,.trioLine button {font-size:11px}
+ .trioLine>span {line-height:1.3}
+ #duoRubric span {line-break:auto;overflow-wrap:anywhere}
+ #pairMessages>div {grid-template-columns:82px minmax(0,1fr) 50px 48px;gap:6px;font-size:11px}
+}
+@media(max-height:620px) {
+ #trioStage:fullscreen #trioTrack {display:none}
+ #trioStage:fullscreen .trioTools {min-height:32px;padding:0 12px}
+ #trioStage:fullscreen #trioFilms,#trioStage:fullscreen #trioFilms video {max-height:calc(100dvh - 219px)}
+ #trioStage:fullscreen #trioScores button {padding:6px;display:grid;grid-template-columns:1fr auto;align-items:center}
+ #trioStage:fullscreen #trioScores strong {font-size:20px}
+ #trioStage:fullscreen #trioScores button>small {display:none}
+}
+
+#projectResults {display:inline-flex;align-items:center;gap:6px;margin-left:13px;font-weight:650;color:var(--sun)}
+#projectResults svg {width:17px;height:17px}
+#projectResults:hover {text-decoration:underline;text-underline-offset:3px}
+#scoreClips {display:flex;align-items:flex-start;flex-wrap:wrap;gap:16px;margin:6px 0 8px;padding:16px 0 0;border-top:1px solid var(--line)}
+#scoreClips p {width:100%;font-size:14px;font-weight:640;line-height:1.35}
+#scoreClips a {display:block;width:min(21%,216px);font-size:13px;color:#c3cfe0}
+#scoreClips a:hover {color:var(--sun)}
+#scoreClips a:focus-visible {outline-offset:3px}
+#scoreClips img {display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;margin-bottom:7px}
+#scoreClips span {display:flex;gap:7px;align-items:baseline}
+#scoreClips svg {width:15px;height:15px;align-self:center;flex-shrink:0;color:var(--sun)}
+@media(max-width:875px){
+ #projectResults {display:flex;width:fit-content;max-width:100%;margin:6px 0 0}
+ #scoreClips a {width:calc(33.333% - 11px)}
+}
+@media(max-width:590px){
+ #scoreClips {gap:9px}
+ #scoreClips a {width:calc(50% - 5px);font-size:12px}
+ #scoreClips span {gap:4px}
+}
+
+#duelGroups {margin:20px 0 12px}
+#duelTitle {font-size:16px;line-height:1.55;font-weight:620;padding:8px 0 14px;color:var(--sun)}
+#duelPairs {display:grid;gap:14px}
+.duelCase {display:grid;grid-template-columns:minmax(150px,18%) 1fr 40px;align-items:center;gap:8px 14px;font-size:15px}
+.duelCase>div {display:flex;flex-wrap:wrap;grid-column:2/-1;gap:4px 20px;font-size:14px}
+.duelCase button {min-height:33px;color:var(--sun);text-decoration:underline;text-underline-offset:.35em}
+.duelCase button:hover {color:var(--ink)}
+.duelCase i,#roundHistory i {display:block;background:#212a35;height:12px}
+.duelCase i b,#roundHistory i b {display:block;background:var(--sun);height:100%}
+.duelCase:nth-child(2) i b {background:var(--duo-amber)}
+.duelCase:nth-child(3) i b {background:#d2b7f1}
+.duelCase:nth-child(4) i b,#roundHistory>div>div:first-of-type i b {background:#8693a4}
+.duelCase strong {text-align:right}
+#roundHistory {display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,50px);margin:22px 0 28px}
+#roundHistory>div>strong {display:block;font-size:16px;margin-bottom:12px;font-weight:650}
+#roundHistory>div>div {display:grid;grid-template-columns:52px minmax(0,1fr) 60px;align-items:center;gap:10px;font-size:14px;min-height:30px}
+#roundHistory>div>div>b {text-align:right}
+@media(max-width:730px){
+ .duelCase {grid-template-columns:112px 1fr 28px;gap:6px;font-size:13px}
+ .duelCase>div {grid-column:1/-1;gap:6px 16px}
+ .duelCase button {font-size:13px}
+ #roundHistory {grid-template-columns:1fr}
+ #roundHistory>div>div {grid-template-columns:44px 1fr 48px}
+}
+
+#trioEnds {display:flex;align-items:center;gap:12px 26px;flex-wrap:wrap;margin-top:14px}
+#trioEnds button {display:flex;align-items:center;gap:6px;font-size:14px;min-height:42px;color:var(--sun)}
+#trioEnds button:hover {text-decoration:underline;text-underline-offset:4px}
+#trioEnds svg {width:16px;height:16px}
+@media(max-width:730px){
+ #pairExamples:has(button:not([hidden]):nth-child(3)) {grid-template-columns:repeat(3,minmax(0,1fr))}
+ #pairExamples button {white-space:normal;text-wrap:balance;line-height:1.35}
+ #trioEnds {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ #trioEnds button {gap:3px;font-size:12px;line-height:1.42;text-align:left}
+ #trioEnds svg {flex-shrink:0;width:12px;height:12px}
+}
+
+#trioEnds>div {display:flex;gap:12px;align-items:center}
+#trioEnds>div>a {font-size:13px;color:var(--muted);gap:6px}
+#trioEnds>div>a:hover {color:var(--ink)}
+.trioLine>b span {display:none}
+@media(min-width:800px){
+ #trioStage {--slab:18px;--timeline-left:132px;--timeline-right:140px}
+ #trioTrack {--lead:var(--timeline-left);--tail:var(--timeline-right);padding-inline:var(--slab)}
+ .trioLine>b {display:flex;align-items:center;gap:11px}
+ .trioLine>b span {display:inline;font-size:13px;font-weight:590;color:var(--muted)}
+ #trioControl {display:grid;align-items:center;grid-template-columns:40px calc(var(--timeline-left) - 40px) minmax(0,1fr) calc(var(--timeline-right) - 42px) 42px;padding-inline:var(--slab);gap:0}
+ #trioClock {padding-left:5px}
+ #trioSeek {width:calc(100% + 11px);margin-inline:-5.5px;background-size:calc(100% - 11px) 3px}
+}
+@media(max-width:730px){
+ #trioEnds>div {display:grid;gap:0}
+ #trioEnds>div>a {font-size:12px;min-height:36px}
+}
+
+/* Each study owns its own scores, recordings and CSV. */
+#pairStudies {margin:32px 0 30px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,1fr);gap:4vw;align-items:center}
+#pairStudies[hidden],#pairBatchRow[hidden],#twoRounds[hidden],#pairedWatch[hidden] {display:none}
+#pairStudies p {margin:0;line-height:1.6}
+#pairBatches {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px}
+#pairBatches button[hidden] {display:none}
+#pairBatches[data-count="3"] button {grid-template-columns:minmax(0,1fr)}
+#pairBatches button {text-align:left;background:var(--panel);color:var(--muted);border:1px solid transparent;border-top:2px solid var(--stroke);padding:17px 20px 19px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:baseline;gap:5px 14px;cursor:pointer}
+#pairBatches button > span {font-size:clamp(14px,1.2vw,19px);font-weight:670;grid-column:1/-1}
+#pairBatches strong {font-size:clamp(30px,2.8vw,44px);line-height:1.22;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+#pairBatches strong small {font-size:.57em;color:var(--muted);font-weight:500;letter-spacing:-.02em}
+#pairBatches button > small {line-height:1.4;font-size:14px;color:var(--muted)}
+#pairBatches button[aria-pressed=true] {border-top-color:var(--accent);color:var(--accent);background:#112630}
+#pairBatches button:hover {background:#163642;color:var(--ink)}
+#pairBatches button:focus-visible,#pairBatchSwitch:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#pairBatchRow {margin-bottom:21px;border-bottom:1px solid var(--stroke);padding-bottom:8px;align-items:center}
+#pairBatchRow .link {min-height:42px}
+#pairBatchLabel {font-size:15px;color:var(--accent);font-weight:620}
+#pairBatchRow .link svg {transform:rotate(0)}
+#twoParcels[data-cohort=fresh] #pairBatchRow .link svg {transform:rotate(180deg)}
+#twoParcels:not([data-cohort=pilot]) #pairResults {margin-top:24px}
+@media(max-width:1090px){
+ #pairStudies {grid-template-columns:1fr;gap:15px}
+ #pairStudies p {max-width:86ch}
+ #pairBatches button {padding:14px 16px 15px}
+}
+@media(max-width:610px){
+ #pairStudies {margin:20px 0;gap:11px}
+ #pairBatches button {padding:11px 12px 13px;grid-template-columns:1fr;gap:3px}
+ #pairBatches button > small {font-size:12px}
+ #pairBatchRow {align-items:baseline;display:flex;flex-wrap:wrap;gap:3px 10px}
+ #pairBatchLabel,#pairBatchSwitch {font-size:13px}
+ #pairBatchSwitch {min-height:42px;flex-wrap:wrap}
+}
+@media(max-width:365px){
+ #pairBatches button {padding:11px 9px}
+ #pairBatches button > span {font-size:13px}
+}
+
+/* Keep the close control usable when a recording title wraps on a narrow screen. */
+#projectTitle {min-width:0}
+#projectClose {flex:0 0 44px}

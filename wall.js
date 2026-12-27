@@ -41,8 +41,10 @@ function setupWall(){
  const featured=pages.flat().filter(clip=>clip.key);
  const names={A:['Rules','固定规则'],B:['Plan once','看图一次'],C:['Replanning allowed','可重规划']};
  const pad=n=>String(n).padStart(2,'0');
- const prefix=c=>(c.study==='benchmark'?'RUABench':t(['Dev','开发']))+' '+pad(c.layout)+' · '+c.arm;
- const budget=()=>!motion.matches&&!navigator.connection?.saveData&&!document.hidden;
+ const prefix=c=>(c.study==='benchmark'?(c.cohort==='pilot'?t(['Pilot','试跑']):'RUABench'):t(['Dev','开发']))+' '+pad(c.layout)+' · '+c.arm;
+ const connection=navigator.connection;
+ const lowData=()=>connection?.saveData||['slow-2g','2g'].includes(connection?.effectiveType);
+ const budget=()=>!motion.matches&&!lowData()&&!document.hidden;
  const selected=url.searchParams.get('wall');
  let page=selected==='demos'?pages.length-1:Math.min(pages.length-1,Math.max(0,Number.parseInt(selected,10)-1||0));
  let onScreen=false,stopped=false,attempt=0,timer=0,auto=selected===null,current=null;
@@ -174,7 +176,7 @@ function setupWall(){
   if(!c)return;
   $('projectTitle').textContent=t(c.label)+' · '+t(['Run score ','本局得分 '])+c.score+'/100';
   $('projectSource').textContent=[
-   c.study==='benchmark'?t(['Local RUABench trial','本地 RUABench 评测']):t(['RUABench development example','RUABench 开发样例']),
+   c.study==='benchmark'?t(['Local RUABench','本地 RUABench'])+(c.cohort==='pilot'?t([' · Pilot',' · 早期试跑']):c.cohort==='fresh'?t([' · New layouts',' · 新随机布局']):t([' · Known layouts',' · 已见布局'])):t(['RUABench development example','RUABench 开发样例']),
    t(['Layout ','布局 '])+pad(c.layout),c.arm+' '+t(names[c.arm]),
    t(c.clock==='offline'?['Paused clock','暂停计时']:['Real time','实时计时']),
    t(c.view==='scene'?(c.crop?['Scene · crop','外部机位 · 裁切']:['Scene','外部机位']):['Wrist','腕部机位']),
@@ -183,6 +185,7 @@ function setupWall(){
   $('projectClose').setAttribute('aria-label',t(['Close clip','关闭回放']));
   $('projectClock').setAttribute('aria-label',t(['Source time','原片时间']));
   $('projectDirect').href=c.target;
+  document.dispatchEvent(new CustomEvent('wall-projection',{detail:c}));
   movie.setAttribute('aria-label',$('projectTitle').textContent);
  }
  function project(c){
@@ -199,6 +202,13 @@ function setupWall(){
   const at=featured.indexOf(current);
   project(featured[(featured.length+at+n)%featured.length]);
  }
+ document.addEventListener('wall-inspect',e=>{
+  const c=featured.find(movie=>movie.key===e.detail);
+  if(c&&modal.showModal)project(c);
+ });
+ document.addEventListener('paired-autoplay',e=>{
+  if(stopped||!budget()||modal.open)e.preventDefault();
+ });
  $('projectNext').onclick=()=>moveProject(1);
  $('projectPrev').onclick=()=>moveProject(-1);
  $('projectClose').onclick=()=>modal.close();
@@ -245,6 +255,9 @@ function setupWall(){
   onScreen=entry.isIntersecting;manage();
  },{rootMargin:'-50px 0px 0px 0px'}).observe(wall);
  document.addEventListener('visibilitychange',manage);
+ connection?.addEventListener?.('change',()=>{
+  if(lowData())pauseWall();else manage();
+ });
  document.addEventListener('showcase-language',()=>{draw();modalCopy()});
  motion.addEventListener('change',()=>{
   if(motion.matches)pauseWall();else manage();

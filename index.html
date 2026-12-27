@@ -35,8 +35,8 @@
 <script defer src="moments.js?v=1"></script>
 <link rel="stylesheet" href="screening.css?v=75">
 <script defer src="decisions.js?v=75"></script>
-<script defer src="highlights.js?v=75b"></script>
-<script defer src="wall.js?v=75b"></script>
+<script defer src="highlights.js?v=860f0da9dd33"></script>
+<script defer src="wall.js?v=d4d271c5632a"></script>
 <script defer src="screening.js?v=75"></script>
 <link rel="stylesheet" href="lookup.css?v=75">
 <script defer src="media/lookup/replay.js?v=75"></script>
@@ -46,6 +46,9 @@
 <script defer src="media/commands/language.js"></script>
 <script defer src="commands.js?v=75"></script>
 <link rel="stylesheet" href="dark.css?v=75">
+<link rel="stylesheet" href="two-parcels.css?v=6059fc451e51">
+<script defer src="two-parcels-data.js?v=68e15ff8fda6"></script>
+<script defer src="two-parcels.js?v=67e4ec649850"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -60,7 +63,7 @@
 </svg>
 <header><div class="screenWidth mast">
 <a href="#top" class="brand"><svg class="palm" viewBox="0 0 40 40" aria-hidden="true"><path d="M12 17V7m8 9V3m8 14V7m7 8v8l-9 12H15L4 21v-6"/><circle cx="20" cy="25" r="4"/></svg><span data-z="黄俊凯">Junkai Huang</span></a>
-<nav id="siteNav"><a href="#demos" data-z="视频墙">Demos</a><a href="#matched" data-z="智能体对照">Agent comparison</a><a href="#complete" data-z="完整任务">Full run</a><a href="#commands" data-z="分拣指令">Instructions</a><a href="#lookup" data-z="在线查手册">Lookup</a><a href="#results" data-z="实验结果">Results</a><a href="experiments.html#results" data-archive><span data-z="实验档案">Archive</span><svg><use href="#north"/></svg></a></nav>
+<nav id="siteNav"><a href="#demos" data-z="视频墙">Demos</a><a href="#twoParcels" data-z="智能体对照">Agent comparison</a><a href="#complete" data-z="完整回放">Full run</a><a href="#commands" data-z="分拣指令">Instructions</a><a href="#lookup" data-z="在线查手册">Lookup</a><a href="#results" data-z="实验结果">Results</a><a href="experiments.html#results" data-archive><span data-z="实验档案">Archive</span><svg><use href="#north"/></svg></a></nav>
 <button id="lang" aria-label="切换到中文"><span>EN</span><i></i><span lang="zh-CN">中文</span></button>
 <button id="menuToggle" type="button" aria-label="Menu" aria-controls="siteNav" aria-expanded="false"><svg><use href="#menu"/></svg></button>
 </div></header>
@@ -107,7 +110,7 @@
 </div>
 </div>
 <a class="premiere" href="#complete" data-start="0" data-replay="recover"><svg><use href="#play"/></svg><span data-z="看重抓演示 · 双机位">Recovery demo · Two views</span><time>1:11</time></a>
-<a href="#matched"><span data-z="对比三个决策组">Compare agents</span><svg><use href="#down"/></svg></a>
+<a href="#twoParcels"><span data-z="对比三个决策组">Compare agents</span><svg><use href="#down"/></svg></a>
 </div>
 </div>
 </section>
@@ -130,8 +133,118 @@
 <button type="button" id="projectNext"><span data-z="下一段">Next</span><svg><use href="#arrow"/></svg></button>
 </div>
 </dialog>
+<section class="wrap block" id="twoParcels" hidden aria-labelledby="duoTitle">
+<div class="heading">
+<h2 id="duoTitle" data-z="谁能把两件都送到？">Who delivers both parcels?</h2>
+<a class="link" href="#pairResults"><span id="pairTotalLink">Compare every score</span><svg><use href="#down"/></svg></a>
+</div>
+<p class="prose" data-z="三组面对相同的桌面。关掉水龙头，纸箱送到白垫，扁包送到蓝垫。两件都要保持干燥。">Three runs start with the same table. Shut off the tap, move the carton to the ivory mat and the mailer to the blue mat. Keep both parcels dry.</p>
+<p class="checkSample" id="pairPreview" hidden></p>
+<div id="pairStudies" hidden>
+<div id="pairBatches" role="group" aria-label="Layout sets">
+<button type="button" data-cohort="pilot"></button>
+<button type="button" data-cohort="matched"></button>
+<button type="button" data-cohort="fresh"></button>
+</div>
+<p class="note" id="pairStudyNote"></p>
+</div>
+<div id="pairedWatch" hidden>
+<div class="pairedToolbar">
+<div class="tabs" id="pairExamples" role="group" aria-label="Recorded layout">
+<button type="button" data-example="3" data-z="03 · 主动停止">03 · Chose to stop</button>
+<button type="button" data-example="5" data-z="05 · 未确认抬起">05 · Lift check</button>
+<button type="button" data-example="2" data-z="02 · 未确认放稳" hidden>02 · Support check</button>
+</div>
+<span id="trioMode"></span>
+</div>
+<div id="duoSynopsis" aria-live="polite"></div>
+<div id="trioStage">
+<div id="trioScores" class="pairedColumns" role="group" aria-label="Enlarge one group"></div>
+<div id="trioFilms" class="pairedColumns"></div>
+<div class="gridTransport" id="trioControl">
+<button id="trioPlay" type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
+<time id="trioClock"></time>
+<input aria-label="Frame" id="trioSeek" type="range" step="1" min="0" max="1" value="0">
+<button id="trioSpeed" type="button">1×</button>
+<button id="trioWide" type="button" aria-label="Toggle fullscreen"><svg><use href="#expand"/></svg></button>
+</div>
+<div id="trioTrack"></div>
+<div class="pairedToolbar trioTools">
+<button id="trioAll" type="button" data-z="三组同屏" aria-pressed="true">Show all three</button>
+<p id="trioRead"></p>
+<button id="trioJump" type="button"></button>
+</div>
+<p id="trioFault" hidden role="status"><span data-z="一个机位未能加载。">A recording failed to load.</span> <button type="button" data-z="重试">Retry</button></p>
+</div>
+<details id="recordingPlan">
+<summary><span data-z="三组的抓型、闭合度与响应时间">Grasp choices and response times</span><svg><use href="#plus"/></svg></summary>
+<div id="recordingDetails"></div>
+<div id="trioEnds"></div>
+<p class="note" id="trioEvidence"></p>
+</details>
+</div>
+<div id="pairResults" aria-labelledby="pairReportTitle">
+<div class="pairedToolbar" id="pairBatchRow" hidden>
+<span id="pairBatchLabel"></span>
+<button type="button" class="link" id="pairBatchSwitch"><span></span><svg><use href="#arrow"/></svg></button>
+</div>
+<div class="heading">
+<h3 id="pairReportTitle"></h3>
+<a class="link" download href="two-parcels-pilot.csv" id="pairCsv"><span data-z="下载逐局记录">Download trial records</span><svg><use href="#down"/></svg></a>
+</div>
+<p class="prose" id="duoReadout"></p>
+<div id="duoRubric"></div>
+<div id="duoTotals" class="pairedColumns"></div>
+<div class="pairedToolbar">
+<div class="tabs" id="pairedTiming" role="group" aria-label="Clock setting">
+<button type="button" data-timing="offline" data-z="暂停计时">Paused clock</button>
+<button type="button" data-timing="realtime" data-z="实时计时">Real time</button>
+</div>
+<p id="pairTimingNote"></p>
+</div>
+<div id="pairedMap"></div>
+<div id="duoGuide"><span data-z="选择布局，比较同一列的三次决策。">Select a layout to inspect all three decisions.</span>
+<button type="button" id="pairNext" hidden><span data-z="下一个分差场景">Next split result</span><svg><use href="#arrow"/></svg></button>
+</div>
+<div id="pairedSelected">
+<div class="pairedToolbar">
+<strong id="pairedCaption" tabindex="-1"></strong>
+<a href="#pairedWatch" class="link" id="pairedView"><span data-z="播放这三局">Play these runs</span><svg><use href="#north"/></svg></a>
+</div>
+<div id="pairedDetails" aria-live="polite"></div>
+<div id="pairMessages"></div>
+<div id="scoreClips" hidden></div>
+</div>
+<p class="note" data-z="闭合度表示希望手指收紧多少。一次看图可以安排两件包裹，只计一次请求。总响应时间为该组各次请求的实际往返时间之和。请求与执行可能重叠。">Closure is how far the hand was asked to close. One request can plan both transfers. Total response time sums the separate round trips, which can overlap movement.</p>
+<details id="pairDuel">
+<summary><span data-z="两两对照时，谁完成了任务？">Who finished in each head-to-head comparison?</span><svg><use href="#plus"/></svg></summary>
+<div class="tabs" id="duelGroups" role="group" aria-label="Decision groups">
+<button type="button" data-duel="BC">B / C</button>
+<button type="button" data-duel="AB">A / B</button>
+<button type="button" data-duel="AC">A / C</button>
+</div>
+<p id="duelTitle" aria-live="polite"></p>
+<div id="duelPairs"></div>
+<p class="note" data-z="按布局和计时逐一配对。点选下划线处的布局可核对决策。两组都只拿到部分分数时，记为都未完成。">Each pair uses the same layout and clock. Choose a split result to inspect the decisions. If both earned partial scores, neither finished.</p>
+</details>
+<details id="decisionBreakdown">
+<summary><span data-z="第二次看图后，改了什么？">What changed after a second look?</span><svg><use href="#plus"/></svg></summary>
+<div id="pairedRefresh"></div>
+</details>
+<details id="twoRounds">
+<summary><span data-z="首轮为什么是 0/90？">Why did the first study finish 0/90?</span><svg><use href="#plus"/></svg></summary>
+<p class="note" data-z="首轮有 48/90 局把纸箱送到干处。90 局都没有尝试交付扁包，因此没有一局满足两件都送达的要求。">The first study tried to deliver only the carton. It reached the dry mat in 48 of 90 runs. None attempted the mailer, and the full task requires both.</p>
+<div id="roundHistory"></div>
+<div id="pairBeforeNow"></div>
+<div id="pairedHistory"></div>
+<p class="note" data-z="两轮使用相同的布局、计时和决策组别。首轮只尝试纸箱，本轮还尝试扁包，多项操作也有调整。两轮差异反映整个系统的变化，无法归因于某一次视觉决策。">Both studies use matching layouts, clock settings and decision groups. The earlier study attempted the carton alone. The new study also attempts the mailer, with several other changes to the task sequence. Differences between studies cannot isolate the contribution of one visual decision.</p>
+<a class="link" href="#matched"><span data-z="查看首轮三组同步录像">See the earlier matched recordings</span><svg><use href="#down"/></svg></a>
+</details>
+</div>
+</section>
+
 <section class="wrap block" id="matched" aria-labelledby="matchedTitle" hidden>
-<div class="heading"><h2 id="matchedTitle" data-z="同一布局，三种决策">Same scene, three decisions</h2>
+<div class="heading"><h2 id="matchedTitle" data-z="首轮对照，单件纸箱">First study, carton only</h2>
 <a class="link" id="gridOpen" href="media/parcel/scene02.mp4"><span data-z="打开高清原片">Open HD recording</span><svg><use href="#north"/></svg></a></div>
 <p class="pairedContext" data-z="第一轮实验只交付纸箱。三组面对相同的布局，比较一次看图和允许重规划能否超过固定规则。">In the first study the hand attempted just the carton. The same layout puts a single visual decision and the option to replan up against fixed rules.</p>
 <div class="gridBar">
@@ -367,7 +480,7 @@
 <div id="paired"></div>
 <p class="note" id="measurement"></p>
 </details>
-<a class="link studyReturn" href="#complete"><span data-z="看后续双包裹完整任务开发样例">Watch later development runs with both parcels</span><svg><use href="#north"/></svg></a>
+<a class="link studyReturn" data-revisit href="#pairResults"><span data-z="查看双包裹成绩">See the two-parcel scores</span><svg><use href="#north"/></svg></a>
 <p class="note" data-z="RUABench 模拟漏水任务 D-LEAK-02-DEX，本地评测。每一组先按固定流程关阀，再尝试交付棕色纸箱。完整任务还需要将浅色扁包送到蓝垫上。">Local RUABench simulation, D-LEAK-02-DEX. Every run starts with a fixed shutoff and attempts to deliver the brown carton. The full task also requires moving the pale parcel to the blue mat.</p>
 </section>
 <section class="block wrap" id="retest" aria-labelledby="retestTitle" hidden>
