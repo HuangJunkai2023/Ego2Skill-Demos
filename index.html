@@ -46,7 +46,7 @@
 <script defer src="media/commands/language.js"></script>
 <script defer src="commands.js?v=75"></script>
 <link rel="stylesheet" href="dark.css?v=75">
-<link rel="stylesheet" href="two-parcels.css?v=75c4e5f8ccd7">
+<link rel="stylesheet" href="two-parcels.css?v=03a33050dd1b">
 <script defer src="two-parcels-data.js?v=1423b54e51be"></script>
 <script defer src="two-parcels.js?v=140876f95b70"></script>
 <link rel="stylesheet" href="wall-sections.css?v=0dcaa26b08cf">
@@ -188,6 +188,97 @@
 </div>
 <p id="trioFault" hidden role="status"><span data-z="一个机位未能加载。">A recording failed to load.</span> <button type="button" data-z="重试">Retry</button></p>
 </div>
+<details id="gripCheck">
+<summary>
+<span class="gf-mini" aria-hidden="true"><i style="height:41.762%"></i><i style="height:26.952%"></i><i style="height:29.405%"></i><i style="height:86.991%"></i></span>
+<span class="gf-title"><strong data-z="抓紧还是放稳？">Can the hand let go?</strong><span data-z="A 和 B 在四个时刻的读数都相同，只有 A 松手。">A and B had the same four force readings. Only A let go.</span></span>
+<svg aria-hidden="true"><use href="#plus"/></svg>
+</summary>
+<div id="grip" class="gf-body">
+<div class="gf-context"><span data-z="新布局 05 · 纸箱 · A 与 B · 决策时仿真暂停">New layout 05 · Carton · A and B · Clock paused during decisions</span></div>
+<div class="gf-review">
+<fieldset class="gf-plot">
+<legend><span data-z="五指合力">Net force across five fingers</span> <span>A = B</span></legend>
+<p><span data-z="点选时刻，对照两组画面。">Select a moment to compare the frames.</span></p>
+<label class="gf-choice">
+<input type="radio" id="gripStep1" name="gripMoment" aria-controls="gripStep1Views" aria-describedby="gripStep1Note">
+<span data-z="合拢">Close</span><time datetime="PT28.60S">28.60 s</time><i class="gf-track" aria-hidden="true"><i style="width:41.7620%"></i></i><b>2.92 N</b></label>
+<label class="gf-choice">
+<input type="radio" id="gripStep2" name="gripMoment" aria-controls="gripStep2Views" aria-describedby="gripStep2Note">
+<span data-z="抬升">Lift</span><time datetime="PT30.35S">30.35 s</time><i class="gf-track" aria-hidden="true"><i style="width:26.9516%"></i></i><b>1.89 N</b></label>
+<label class="gf-choice">
+<input type="radio" id="gripStep3" name="gripMoment" aria-controls="gripStep3Views" aria-describedby="gripStep3Note">
+<span data-z="搬运">Carry</span><time datetime="PT34.15S">34.15 s</time><i class="gf-track" aria-hidden="true"><i style="width:29.4054%"></i></i><b>2.06 N</b></label>
+<label class="gf-choice">
+<input type="radio" id="gripStep4" name="gripMoment" aria-controls="gripStep4Views" aria-describedby="gripStep4Note">
+<span data-z="下放">Lower</span><time datetime="PT36.10S">36.10 s</time><i class="gf-track" aria-hidden="true"><i style="width:86.9910%"></i></i><b>6.09 N</b></label>
+<label class="gf-choice">
+<input type="radio" id="gripStep5" name="gripMoment" aria-controls="gripStep5Views" aria-describedby="gripStep5Note" checked>
+<span data-z="两秒后">2 s later</span><time datetime="PT38.10S">38.10 s</time><i class="gf-forward" aria-hidden="true"></i><b data-z="看结果">See outcome</b></label>
+</fieldset>
+<div class="gf-frames" aria-live="polite" aria-atomic="true">
+<div id="gripStep1Views" class="gf-shot">
+<div class="gf-clock"><span data-z="仿真时刻">Simulation time</span> <time datetime="PT28.60S">28.60 s</time><span data-z="整局原生分">Final native scores</span></div>
+<div class="gf-duo"><figure><img loading="lazy" width="240" height="240" alt="" src="media/paired/grip-a-1.jpg">
+<figcaption><b>A</b><span>100<small>/100</small></span></figcaption></figure><figure><img loading="lazy" width="240" height="240" alt="" src="media/paired/grip-b-1.jpg">
+<figcaption><b>B</b><span>20<small>/100</small></span></figcaption></figure></div>
+<p id="gripStep1Note"><span data-z="两组都已合拢手指，纸箱还在桌面。">Both hands close around the carton, still on the table.</span></p></div>
+<div id="gripStep2Views" class="gf-shot">
+<div class="gf-clock"><span data-z="仿真时刻">Simulation time</span> <time datetime="PT30.35S">30.35 s</time><span data-z="整局原生分">Final native scores</span></div>
+<div class="gf-duo"><figure><img loading="lazy" width="240" height="240" alt="" src="media/paired/grip-a-2.jpg">
+<figcaption><b>A</b><span>100<small>/100</small></span></figcaption></figure><figure><img loading="lazy" width="240" height="240" alt="" src="media/paired/grip-b-2.jpg">
+<figcaption><b>B</b><span>20<small>/100</small></span></figcaption></figure></div>
+<p id="gripStep2Note"><span data-z="两组都已将纸箱抬离桌面。">The carton has cleared the table in both runs.</span></p></div>
+<div id="gripStep3Views" class="gf-shot">
+<div class="gf-clock"><span data-z="仿真时刻">Simulation time</span> <time datetime="PT34.15S">34.15 s</time><span data-z="整局原生分">Final native scores</span></div>
+<div class="gf-duo"><figure><img loading="lazy" width="240" height="240" alt="" src="media/paired/grip-a-3.jpg">
+<figcaption><b>A</b><span>100<small>/100</small></span></figcaption></figure><figure><img loading="lazy" width="240" height="240" alt="" src="media/paired/grip-b-3.jpg">
+<figcaption><b>B</b><span>20<small>/100</small></span></figcaption></figure></div>
+<p id="gripStep3Note"><span data-z="两组都已把纸箱搬到白垫上方。">Both hands carry the carton above the ivory mat.</span></p></div>
+<div id="gripStep4Views" class="gf-shot">
+<div class="gf-clock"><span data-z="仿真时刻">Simulation time</span> <time datetime="PT36.10S">36.10 s</time><span data-z="整局原生分">Final native scores</span></div>
+<div class="gf-duo"><figure><img loading="lazy" width="240" height="240" alt="" src="media/paired/grip-a-4.jpg">
+<figcaption><b>A</b><span>100<small>/100</small></span></figcaption></figure><figure><img loading="lazy" width="240" height="240" alt="" src="media/paired/grip-b-4.jpg">
+<figcaption><b>B</b><span>20<small>/100</small></span></figcaption></figure></div>
+<p id="gripStep4Note"><span data-z="首次检查支撑时，两组都还握着纸箱。">Both hands still grip the carton at the first support check.</span></p></div>
+<div id="gripStep5Views" class="gf-shot">
+<div class="gf-clock"><span data-z="仿真时刻">Simulation time</span> <time datetime="PT38.10S">38.10 s</time><span data-z="整局原生分">Final native scores</span></div>
+<div class="gf-duo"><figure><img loading="lazy" width="240" height="240" alt="" src="media/paired/grip-a-5.jpg">
+<figcaption><b>A</b><span>100<small>/100</small></span></figcaption></figure><figure><img loading="lazy" width="240" height="240" alt="" src="media/paired/grip-b-5.jpg">
+<figcaption><b>B</b><span>20<small>/100</small></span></figcaption></figure></div>
+<p id="gripStep5Note"><span data-z="A 已松开纸箱，B 仍然握着。">A released the carton. B still holds it.</span></p></div>
+</div>
+</div>
+<div class="gf-lesson">
+<p><span data-z="A 确认纸箱放稳后才松手。B 两次检查都未能确认支撑，随即停下。">A confirmed support before releasing the carton. B stopped after two inconclusive checks.</span></p>
+<p><strong data-z="单看五指合力，数值再大也无法确认白垫是否已托住纸箱，或判断何时可以松手。">A high force reading alone cannot tell us whether the mat supports the carton or when to let go.</strong></p>
+</div>
+<details id="gripRanges">
+<summary><span data-z="对照两组各 90 局的合力分布">How do these readings compare with all 180 runs?</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<p><span data-z="每组包含 15 个布局，每个布局 6 局。圆点为各阶段中位数，线段为第 10 至第 90 百分位，单位为牛顿。">Each set covers 15 layouts, six runs per layout. Dots mark the median and lines span the 10th to 90th percentiles, in newtons.</span></p>
+<div class="gf-groups">
+<div class="gf-key"><span data-z="组别">Set</span><i aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8 N</span></i><span data-z="中位数">Median</span><span>P10–P90</span></div>
+<div class="gf-group"><strong data-z="合拢">Close</strong><div><div class="gf-band"><span data-z="已见">Seen</span>
+<i style="--lo:32.5265%;--hi:40.5110%;--mid:34.9984%" aria-hidden="true"></i>
+<b>2.80 N</b><small>2.60–3.24</small></div><div class="gf-band"><span data-z="新布局">New</span>
+<i style="--lo:31.7876%;--hi:42.9470%;--mid:36.9648%" aria-hidden="true"></i>
+<b>2.96 N</b><small>2.54–3.44</small></div></div></div><div class="gf-group"><strong data-z="抬升">Lift</strong><div><div class="gf-band"><span data-z="已见">Seen</span>
+<i style="--lo:19.0537%;--hi:25.6519%;--mid:21.3023%" aria-hidden="true"></i>
+<b>1.70 N</b><small>1.52–2.05</small></div><div class="gf-band"><span data-z="新布局">New</span>
+<i style="--lo:20.0479%;--hi:24.6364%;--mid:21.9266%" aria-hidden="true"></i>
+<b>1.75 N</b><small>1.60–1.97</small></div></div></div><div class="gf-group"><strong data-z="搬运">Carry</strong><div><div class="gf-band"><span data-z="已见">Seen</span>
+<i style="--lo:3.2828%;--hi:24.7937%;--mid:21.5183%" aria-hidden="true"></i>
+<b>1.72 N</b><small>0.26–1.98</small></div><div class="gf-band"><span data-z="新布局">New</span>
+<i style="--lo:2.8234%;--hi:24.6209%;--mid:20.7433%" aria-hidden="true"></i>
+<b>1.66 N</b><small>0.23–1.97</small></div></div></div><div class="gf-group"><strong data-z="下放">Lower</strong><div><div class="gf-band"><span data-z="已见">Seen</span>
+<i style="--lo:44.9504%;--hi:86.0357%;--mid:72.1295%" aria-hidden="true"></i>
+<b>5.77 N</b><small>3.60–6.88</small></div><div class="gf-band"><span data-z="新布局">New</span>
+<i style="--lo:50.0758%;--hi:88.0977%;--mid:67.3751%" aria-hidden="true"></i>
+<b>5.39 N</b><small>4.01–7.05</small></div></div></div>
+</div>
+</details>
+</div>
+</details>
 <details id="recordingPlan">
 <summary><span data-z="三组的抓型、闭合度与响应时间">Grasp choices and response times</span><svg><use href="#plus"/></svg></summary>
 <div id="recordingDetails"></div>
