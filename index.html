@@ -46,9 +46,9 @@
 <script defer src="media/commands/language.js"></script>
 <script defer src="commands.js?v=75"></script>
 <link rel="stylesheet" href="dark.css?v=75">
-<link rel="stylesheet" href="two-parcels.css?v=03a33050dd1b">
+<link rel="stylesheet" href="two-parcels.css?v=2124d3e1c8ab">
 <script defer src="two-parcels-data.js?v=1423b54e51be"></script>
-<script defer src="two-parcels.js?v=140876f95b70"></script>
+<script defer src="two-parcels.js?v=a83de3875639"></script>
 <link rel="stylesheet" href="wall-sections.css?v=0dcaa26b08cf">
 <link rel="stylesheet" href="first-opening.css?v=655c44bfc124">
 <script defer src="first-opening.js?v=ae12bdad14de"></script>
@@ -201,20 +201,21 @@
 <legend><span data-z="五指合力">Net force across five fingers</span> <span>A = B</span></legend>
 <p><span data-z="点选时刻，对照两组画面。">Select a moment to compare the frames.</span></p>
 <label class="gf-choice">
-<input type="radio" id="gripStep1" name="gripMoment" aria-controls="gripStep1Views" aria-describedby="gripStep1Note">
+<input type="radio" id="gripStep1" name="gripMoment" value="73" aria-controls="gripStep1Views" aria-describedby="gripStep1Note">
 <span data-z="合拢">Close</span><time datetime="PT28.60S">28.60 s</time><i class="gf-track" aria-hidden="true"><i style="width:41.7620%"></i></i><b>2.92 N</b></label>
 <label class="gf-choice">
-<input type="radio" id="gripStep2" name="gripMoment" aria-controls="gripStep2Views" aria-describedby="gripStep2Note">
+<input type="radio" id="gripStep2" name="gripMoment" value="108" aria-controls="gripStep2Views" aria-describedby="gripStep2Note">
 <span data-z="抬升">Lift</span><time datetime="PT30.35S">30.35 s</time><i class="gf-track" aria-hidden="true"><i style="width:26.9516%"></i></i><b>1.89 N</b></label>
 <label class="gf-choice">
-<input type="radio" id="gripStep3" name="gripMoment" aria-controls="gripStep3Views" aria-describedby="gripStep3Note">
+<input type="radio" id="gripStep3" name="gripMoment" value="184" aria-controls="gripStep3Views" aria-describedby="gripStep3Note">
 <span data-z="搬运">Carry</span><time datetime="PT34.15S">34.15 s</time><i class="gf-track" aria-hidden="true"><i style="width:29.4054%"></i></i><b>2.06 N</b></label>
 <label class="gf-choice">
-<input type="radio" id="gripStep4" name="gripMoment" aria-controls="gripStep4Views" aria-describedby="gripStep4Note">
+<input type="radio" id="gripStep4" name="gripMoment" value="223" aria-controls="gripStep4Views" aria-describedby="gripStep4Note">
 <span data-z="下放">Lower</span><time datetime="PT36.10S">36.10 s</time><i class="gf-track" aria-hidden="true"><i style="width:86.9910%"></i></i><b>6.09 N</b></label>
 <label class="gf-choice">
-<input type="radio" id="gripStep5" name="gripMoment" aria-controls="gripStep5Views" aria-describedby="gripStep5Note" checked>
+<input type="radio" id="gripStep5" name="gripMoment" value="263" aria-controls="gripStep5Views" aria-describedby="gripStep5Note" checked>
 <span data-z="两秒后">2 s later</span><time datetime="PT38.10S">38.10 s</time><i class="gf-forward" aria-hidden="true"></i><b data-z="看结果">See outcome</b></label>
+<button type="button" id="gripJump" aria-controls="trioStage" hidden><span data-z="在三路回放中定位">Show all three at</span><time></time><svg aria-hidden="true"><use href="#arrow"/></svg></button>
 </fieldset>
 <div class="gf-frames" aria-live="polite" aria-atomic="true">
 <div id="gripStep1Views" class="gf-shot">

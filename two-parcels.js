@@ -149,8 +149,8 @@
   return id===5&&arm==='C'?fmt('Chose to stop','主动停止'):fmt('Support unconfirmed','未确认放稳');
  }
  function newEvidence(){
-  return fmt('The simulation paused for decisions. All three clips start at '+(begin/20).toFixed(2)+' s. Scores cover each entire run.',
-             '等待决策时仿真暂停。三路录像均从仿真第 '+(begin/20).toFixed(2)+' 秒开始，分数取自整局。')+
+  return fmt('The simulation paused for decisions. All three clips start at '+(begin/20).toFixed(2)+' s ('+clockLabel().toLowerCase()+'). Scores cover each entire run.',
+             '等待决策时仿真暂停。三路片段的起点为'+clockLabel()+' '+(begin/20).toFixed(2)+' 秒，分数取自整局。')+
    (example===5?fmt(' After their last commands, B and C kept recording to 110 s.',' B、C 停止下达动作后仍录到 110 秒。'):
     example===2?fmt(' In A, opposing finger force fell from 2.938 N at 62.50 s to zero at 62.70 s. The last command was at 64.25 s. The run ended at 82.60 s.',
                     ' A 的对向夹持力从 62.50 秒的 2.938 N 降至 62.70 秒的零。末次操作在 64.25 秒，仿真在 82.60 秒结束。'):'')+
@@ -207,8 +207,8 @@
   return (mode==='realtime'?
    fmt('Simulation time kept running during decisions. A lost its connection after both releases and the final verdict.','等待决策时仿真继续。A 已完成两次松手并获得终局得分，随后发生通信异常。'):
    fmt('The simulation clock paused during decisions.','等待决策时仿真暂停。'))+
-   fmt(' The three scene cameras start at '+(begin/20).toFixed(2)+' s. Each view holds its last frame when that run ends. Scores cover the entire run.',
-       ' 三路外部机位录像均从第 '+(begin/20).toFixed(2)+' 秒开始。各路结束后停留在末帧。分数取自整局。');
+   fmt(' All three excerpts start at recording time '+(begin/20).toFixed(2)+' s. Each view holds its last frame when that run ends. Scores cover the entire run.',
+       ' 三路片段的起点为录像时间 '+(begin/20).toFixed(2)+' 秒开始。各路结束后停留在末帧。分数取自整局。');
  }
  function syncButtons(){
   const items=choices();
@@ -610,7 +610,7 @@
      [count(before,r=>r.delivered),count(next,r=>r.carton),wins(before),wins(next)].map(v=>'<td>'+(next.length?v+'/'+next.length:'—')+'</td>').join('')+'</tr>';
    }).join('')+'</tbody></table>';
  }
- // All three unmodified recordings use one simulation clock. Images stop at their own last frames.
+
  const trio=$('trioStage'),filmHost=$('trioFilms'),seek=$('trioSeek'),transport=$('trioPlay');
  const views=arms.map(arm=>{
   const node=document.createElement('div');node.dataset.arm=arm;
@@ -624,6 +624,9 @@
  const canPlay=installed(3,'offline','pilot')&&installed(5,'offline','pilot');
  let example=3,lens='',master,begin=0,end=0,frame=-1,rate=1,preview=true,raf=0,token=0;
  const trioPlayers=views.map(v=>v.player);
+ const sourceTime=()=>cohort==='fresh'&&example===5;
+ const clockLabel=()=>sourceTime()?fmt('Simulation time','仿真时间'):fmt('Recording time','录像时间');
+ let refreshJump=()=>{};
  let autoplayReady=true;
  const noAutoplay=()=>{autoplayReady=false};
  $('pairedWatch').addEventListener('pointerdown',noAutoplay,{capture:true,once:true});
@@ -738,8 +741,8 @@
    fmt('The clock kept running as decisions came in. These runs have the same initial layout. The difference between A and B cannot be attributed to the selected carton grip.',
        '等待决策时仿真照常计时。三组使用相同初始布局，A、B 的不同结局不能归因于所选纸箱抓型。'):
    fmt('The simulation paused while waiting for decisions. Model requests can overlap movement.','等待决策时仿真暂停。请求与执行可能重叠。'))+
-   fmt(' Excerpts start at '+(begin/20).toFixed(2)+' s. After a run ends its view holds the last frame while the others continue. The simulation can keep running to 110 s after the last command.',
-       ' 三路片段均从仿真第 '+(begin/20).toFixed(2)+' 秒开始。提前结束的录像保留末帧，其他两路继续播放。停止下达动作后仿真仍可能计时至 110 秒。');
+   fmt(' All three clips start at recording time '+(begin/20).toFixed(2)+' s. After a run ends its view holds the last frame while the others continue. The simulation can keep running to 110 s after the last command.',
+       ' 三路片段的起点为录像时间 '+(begin/20).toFixed(2)+' 秒开始。提前结束的录像保留末帧，其他两路继续播放。停止下达动作后仿真仍可能计时至 110 秒。');
   $('trioEnds').replaceChildren();
   for(const v of views){
    const b=document.createElement('button');b.type='button';b.dataset.arm=v.arm;
@@ -765,7 +768,9 @@
   $('trioJump').textContent=cohort==='fresh'?
    (example===1?fmt('See releases','看松手'):example===5?fmt('See both stops','看两次停止'):fmt('See force loss','看夹持力丢失'))+
     ' '+firstSignal().toFixed(2)+' s':(cohort==='matched'&&example!==9?fmt('See slip alert','看滑落提示'):fmt('See the stop','看停止时刻'))+' '+stopped.meta.lastActionS.toFixed(2)+' s';
-  seek.setAttribute('aria-label',fmt('Simulation time','仿真时间'));
+  seek.setAttribute('aria-label',clockLabel());
+  $('trioClock').title=clockLabel();
+  refreshJump();
   syncButtons();
   for(const [i,v] of views.entries()){
    v.player.setAttribute('aria-label',heading(example)+' · '+label+' · '+v.arm+' · '+t(names[v.arm]));
@@ -789,10 +794,11 @@
   $('trioClock').textContent=now.toFixed(2)+' s';
   seek.setAttribute('aria-valuetext',now.toFixed(2)+fmt(' seconds',' 秒'));
   const sig=views.find(v=>v.meta.lastActionS!=null);
-  $('trioRead').textContent=preview?fmt('Preview · simulation time','预览 · 仿真时间'):
+  const hint=preview?fmt('Preview','预览'):
    cohort==='fresh'&&frame<end&&stoppedRead(now)?stoppedRead(now):
    cohort!=='fresh'&&sig&&now>=sig.meta.lastActionS&&frame<end?sig.arm+fmt(' stopped issuing commands. The clock continues.',' 组停止下达动作，仿真继续计时。'):
    frame===end?fmt('End of recordings','录像结束'):fmt('Select a group to enlarge','点组名放大');
+  $('trioRead').textContent=clockLabel()+' · '+hint;
   for(const v of views){
    const finished=now>=v.meta.endS;
    const idle=v.meta.lastActionS!=null&&now>=v.meta.lastActionS;
@@ -863,7 +869,9 @@
    v.player.playbackRate=rate;
   }
   const longest=views.reduce((p,q)=>p.meta.frames>q.meta.frames?p:q);
-  master=longest.player;begin=longest.meta.startFrame;end=longest.meta.frames-1;
+  master=longest.player;
+  begin=longest.meta.startFrame-(sourceTime()?1:0);
+  end=longest.meta.frames-1;
   seek.max=end;guide();
   if(run)startPlayback();
  }
@@ -903,8 +911,39 @@
    if(document.fullscreenElement)await document.exitFullscreen();
    else if(trio.requestFullscreen)await trio.requestFullscreen();
   };
+
+  const jump=$('gripJump');
+  if(jump){
+   const moments=$('gripCheck');
+   const selected=()=>moments.querySelector('input[name=gripMoment]:checked');
+   function syncJump(){
+    const option=selected();
+    const stamp=option?.closest('label').querySelector('time');
+    jump.hidden=!sourceTime()||!stamp||!master;
+    if(jump.hidden)return;
+    const target=jump.querySelector('time');
+    target.textContent=stamp.textContent;
+    target.dateTime=stamp.dateTime;
+   }
+   moments.addEventListener('change',syncJump);
+   jump.onclick=()=>{
+    const option=selected();
+    if(!sourceTime()||!master||!option)return;
+    const target=+option.value;
+    if(!Number.isInteger(target)||target<0||views.some(v=>target>=v.meta.frames))return;
+    noAutoplay();stop();
+    if(views.some(v=>v.player.error))chooseClip(example);
+    zoom('');
+    trio.scrollIntoView({block:'center',behavior:'instant'});
+    move(target);
+    transport.focus({preventScroll:true});
+   };
+   refreshJump=syncJump;
+  }
   for(const b of $('pairExamples').children)b.onclick=()=>{
    chooseClip(+b.dataset.example,true);
+   const bounds=trio.getBoundingClientRect();
+   if(bounds.top>=innerHeight||bounds.bottom<=0)$('pairedWatch').scrollIntoView({block:'start',behavior:'instant'});
    timing=recordingMode(example);layout=example;drawScores();remember();
   };
   new IntersectionObserver(([e])=>{
