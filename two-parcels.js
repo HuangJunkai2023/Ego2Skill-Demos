@@ -829,8 +829,19 @@
   renderClock();
   if(resume)startPlayback();
  }
+ // A stalled clock must not rewind its peers, and a shorter film must not
+ // run behind an 'Ended' label. Hold all visible streams at the first underflow.
+ function holdForBuffer(v){
+  const {player,meta}=v;
+  if(pending||!master||master.ended||!activeLane(v)||player.paused||player.ended||
+     player.seeking||player.error||player.readyState>=3||player.currentTime>=(meta.frames-1)/20)return false;
+  startPlayback(autoplaying,true);
+  return true;
+ }
  function step(){
-  cancelAnimationFrame(raf);renderClock();
+  cancelAnimationFrame(raf);
+  if(views.some(holdForBuffer))return;
+  renderClock();
   if(master.ended){stop();return}
   for(const {player,meta,node} of views){
    if(node.hidden||player===master||player.seeking||player.ended||frame>=meta.frames-1)continue;
@@ -890,7 +901,7 @@
    fail(blocked.length?blocked:lanes);
   });
  }
- function startPlayback(automatic=false){
+ function startPlayback(automatic=false,resuming=false){
   if(document.hidden||!master||!installed(example))return;
   noAutoplay();
   stop();
@@ -901,7 +912,8 @@
   const visible=views.filter(activeLane);
   if(master.ended||(!preview&&frame>=end))for(const v of visible)v.player.currentTime=0;
   preview=false;frame=-1;
-  const lanes=visible.filter(v=>v.player===master||master.currentTime<(v.meta.frames-1)/20);
+  const lanes=visible.filter(v=>v.player===master||
+   (resuming?v.player.currentTime:master.currentTime)<(v.meta.frames-1)/20);
   const timer=setTimeout(()=>{
    if(ticket!==token||!pending)return;
    const blocked=lanes.filter(unready);
@@ -947,6 +959,7 @@
    v.player.addEventListener('loadedmetadata',()=>{v.player.playbackRate=rate});
    v.player.addEventListener('pause',caption);
    v.player.addEventListener('playing',caption);
+   v.player.addEventListener('waiting',()=>holdForBuffer(v));
    for(const event of ['canplay','seeked','loadeddata'])v.player.addEventListener(event,tryStart);
    v.player.addEventListener('error',()=>{
     if(!master||!installed(example)||!activeLane(v)||!v.player.error)return;
