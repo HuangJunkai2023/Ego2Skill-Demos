@@ -46,9 +46,9 @@
 <script defer src="media/commands/language.js"></script>
 <script defer src="commands.js?v=75"></script>
 <link rel="stylesheet" href="dark.css?v=75">
-<link rel="stylesheet" href="two-parcels.css?v=2124d3e1c8ab">
+<link rel="stylesheet" href="two-parcels.css?v=cbb04b1bef95">
 <script defer src="two-parcels-data.js?v=1423b54e51be"></script>
-<script defer src="two-parcels.js?v=eb613f225f35"></script>
+<script defer src="two-parcels.js?v=bee363329f61"></script>
 <link rel="stylesheet" href="wall-sections.css?v=bdc6d0fe363a">
 <link rel="stylesheet" href="first-opening.css?v=655c44bfc124">
 <script defer src="first-opening.js?v=ae12bdad14de"></script>
@@ -175,7 +175,11 @@
 <div id="duoSynopsis" aria-live="polite"></div>
 <div id="trioStage">
 <div id="trioScores" class="pairedColumns" role="group" aria-label="Enlarge one group"></div>
+<div id="trioMedia">
 <div id="trioFilms" class="pairedColumns"></div>
+<p id="trioLoad" hidden role="status" aria-atomic="true"></p>
+<p id="trioFault" hidden role="status"><span></span> <button type="button" data-z="重试">Retry</button></p>
+</div>
 <div class="gridTransport" id="trioControl">
 <button id="trioPlay" type="button" aria-label="Play"><svg><use href="#play"/></svg></button>
 <time id="trioClock"></time>
@@ -189,7 +193,6 @@
 <p id="trioRead"></p>
 <button id="trioJump" type="button"></button>
 </div>
-<p id="trioFault" hidden role="status"><span data-z="一个机位未能加载。">A recording failed to load.</span> <button type="button" data-z="重试">Retry</button></p>
 </div>
 <details id="gripCheck">
 <summary>

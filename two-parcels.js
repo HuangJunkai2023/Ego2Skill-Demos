@@ -693,12 +693,13 @@
   }
  }
 
- const isActive=()=>views.some(v=>!v.player.paused&&!v.player.ended);
+ const isActive=()=>!!pending||views.some(v=>!v.player.paused&&!v.player.ended);
  const createScore=(v,r)=>'<span>'+v.arm+' · '+t(names[v.arm])+'</span><strong>'+score(r)+'</strong><small>'+badgeLabel(r)+'</small>';
- const activeLane=v=>!v.node.hidden||v.player===master;
+ const activeLane=v=>!v.node.hidden;
+ const longestView=()=>views.reduce((p,q)=>p.meta.frames>q.meta.frames?p:q);
  function zoom(arm){
   const changed=arm!==lens&&!!master;
-  const sync=changed&&!preview, resume=sync&&isActive(), at=master?.currentTime||0;
+  const sync=changed&&!preview, resume=sync&&(isActive()||!!failure), at=master?.currentTime||0;
   if(sync)stop();
   lens=arm;
   trio.dataset.focus=arm;
@@ -708,8 +709,8 @@
    v.node.hidden=!!lens&&lens!==v.arm;
   }
   if(!changed)return;
-  const main=views.find(v=>v.arm===arm&&v.meta.frames===end+1);
-  if(main)master=main.player;
+  // A short solo recording must never depend on a hidden or unavailable master.
+  master=(views.find(v=>v.arm===arm)||longestView()).player;
   if(!sync)return;
   for(const v of views.filter(activeLane)){
    const target=Math.min(at,(v.meta.frames-1)/20);
@@ -718,9 +719,10 @@
   if(resume)startPlayback();
  }
  function caption(){
+  showProgress();
   const moving=isActive();
   transport.innerHTML=icon(moving?'pause':'play');
-  transport.setAttribute('aria-label',moving?fmt('Pause','暂停'):fmt('Play in sync','同步播放'));
+  transport.setAttribute('aria-label',moving?fmt('Pause','暂停'):lens?fmt('Play','播放'):fmt('Play in sync','同步播放'));
   $('trioSpeed').textContent=rate+'×';
   $('trioSpeed').title=fmt('Playback speed','播放倍速');
  }
@@ -811,7 +813,7 @@
   }
  }
  function stop(){
-  token++;
+  token++;clearStart();autoplaying=false;
   cancelAnimationFrame(raf);
   for(const v of trioPlayers)v.pause();
   caption();
@@ -836,39 +838,96 @@
   }
   if(isActive())raf=requestAnimationFrame(step);
  }
- async function startPlayback(){
-  if(document.hidden||!master||!installed(example))return;
-  noAutoplay();
-  const ticket=++token;
-  pauseOthers(...trioPlayers);
-  $('trioFault').hidden=true;
-  if(master.ended||(!preview&&frame>=end))for(const p of trioPlayers)p.currentTime=0;
-  preview=false;frame=-1;
-  const ready=views.filter(v=>activeLane(v)&&master.currentTime<(v.meta.frames-1)/20);
-  try{
-   await Promise.all(ready.map(({player})=>player.play()));
-   if(ticket!==token)return;
-   caption();step();
-  }catch(err){
-   if(ticket===token){stop();if(err.name!=='AbortError')$('trioFault').hidden=false}
+ // Wait for every visible stream before starting the shared playback clock.
+ // A ticket invalidates media promises and the timeout on pause, seek or navigation.
+ const loadNote=$('trioLoad'),fault=$('trioFault');
+ let pending=null,failure=null,autoplaying=false;
+ const unready=v=>v.player.error||v.player.readyState<3||v.player.seeking;
+ function showProgress(){
+  loadNote.hidden=!pending;
+  fault.hidden=!failure;
+  if(pending){
+   const {lanes,starting}=pending;
+   const waiting=lanes.filter(unready);
+   const count=(lanes.length-waiting.length)+'/'+lanes.length;
+   const arms=waiting.map(v=>v.arm).join(', ');
+   loadNote.textContent=starting||!waiting.length?
+    fmt('Starting playback','开始播放')+' · '+count:
+    fmt(count+' ready · Waiting for '+arms,'已就绪 '+count+' · 等待 '+arms);
+  }else if(failure){
+   const {blocked,timeout}=failure;
+   const arms=blocked.map(v=>v.arm).join(', ');
+   const available=views.filter(v=>!v.player.error&&!blocked.includes(v)).map(v=>v.arm).join(' / ');
+   const reason=timeout?fmt(' timed out.',' 加载超时。'):fmt(' unavailable.',' 加载失败。');
+   fault.querySelector('span').textContent=arms+reason+(available?
+    fmt(' Select '+available+' to watch separately.',' 点选 '+available+' 可单独观看。'):'');
   }
  }
- function chooseClip(id,run=false){
+ function clearStart(){
+  if(!pending)return;
+  clearTimeout(pending.timer);
+  pending=null;
+  filmHost.removeAttribute('aria-busy');
+ }
+ function fail(blocked,timeout=false){
+  failure={blocked,timeout};
+  stop();
+ }
+ function tryStart(){
+  if(!pending||pending.starting)return;
+  const {lanes,ticket}=pending;
+  const broken=lanes.filter(v=>v.player.error);
+  if(broken.length){fail(broken);return}
+  if(lanes.some(unready)){showProgress();return}
+  pending.starting=true;
+  showProgress();
+  Promise.all(lanes.map(v=>v.player.play())).then(()=>{
+   if(ticket!==token)return;
+   clearStart();caption();step();
+  },()=>{
+   if(ticket!==token)return;
+   const blocked=lanes.filter(v=>v.player.error||v.player.paused);
+   fail(blocked.length?blocked:lanes);
+  });
+ }
+ function startPlayback(automatic=false){
+  if(document.hidden||!master||!installed(example))return;
+  noAutoplay();
+  stop();
+  autoplaying=automatic;
+  const ticket=token;
+  pauseOthers(...trioPlayers);
+  failure=null;
+  const visible=views.filter(activeLane);
+  if(master.ended||(!preview&&frame>=end))for(const v of visible)v.player.currentTime=0;
+  preview=false;frame=-1;
+  const lanes=visible.filter(v=>v.player===master||master.currentTime<(v.meta.frames-1)/20);
+  const timer=setTimeout(()=>{
+   if(ticket!==token||!pending)return;
+   const blocked=lanes.filter(unready);
+   fail(blocked.length?blocked:lanes,true);
+  },10000);
+  pending={lanes,ticket,timer,starting:false};
+  filmHost.setAttribute('aria-busy','true');
+  for(const {player} of lanes)if(player.readyState<3)player.preload='auto';
+  caption();tryStart();
+ }
+ function chooseClip(id,run=false,reload=[]){
   if(!canPlay||!installed(id))return;
   stop();example=id;preview=true;frame=-1;lens='';
   trio.dataset.halt=library().find(c=>c.layout===id&&c.lastActionS!=null)?.arm||'A';
-  $('trioFault').hidden=true;
+  failure=null;
   for(const v of views){
    const meta=library().find(c=>c.arm===v.arm&&c.layout===example);
    v.meta=meta;
    if(!v.node.isConnected)filmHost.append(v.node);
    const src='media/paired/'+meta.key;
-   if(v.player.getAttribute('src')!==src+'.mp4'||v.player.error){
+   if(v.player.getAttribute('src')!==src+'.mp4'||v.player.error||reload.includes(v)){
     v.player.poster=src+'.jpg';v.player.preload='none';v.player.src=src+'.mp4';
    }else if(v.player.currentTime)v.player.currentTime=0;
    v.player.playbackRate=rate;
   }
-  const longest=views.reduce((p,q)=>p.meta.frames>q.meta.frames?p:q);
+  const longest=longestView();
   master=longest.player;
   begin=longest.meta.startFrame-(sourceTime()?1:0);
   end=longest.meta.frames-1;
@@ -888,7 +947,14 @@
    v.player.addEventListener('loadedmetadata',()=>{v.player.playbackRate=rate});
    v.player.addEventListener('pause',caption);
    v.player.addEventListener('playing',caption);
-   v.player.addEventListener('error',()=>{if(!master||!installed(example)||!v.player.error)return;stop();$('trioFault').hidden=false});
+   for(const event of ['canplay','seeked','loadeddata'])v.player.addEventListener(event,tryStart);
+   v.player.addEventListener('error',()=>{
+    if(!master||!installed(example)||!activeLane(v)||!v.player.error)return;
+    if(isActive())fail([v]);
+    else if(failure&&!failure.blocked.includes(v)){
+     failure.blocked.push(v);showProgress();
+    }
+   });
    v.player.addEventListener('seeked',()=>{if(v.player===master)renderClock()});
   }
   transport.onclick=filmHost.onclick=()=>isActive()?stop():startPlayback();
@@ -905,7 +971,16 @@
    if(at===undefined)return;
    playNear(at);
   };
-  $('trioFault').querySelector('button').onclick=()=>chooseClip(example,true);
+  fault.querySelector('button').onclick=()=>{
+   const selected=lens;
+   chooseClip(example,false,failure?.blocked||[]);
+   if(selected)zoom(selected);
+   startPlayback();
+   transport.focus({preventScroll:true});
+  };
+  document.addEventListener('play',e=>{
+   if(pending&&!e.target.paused&&!trioPlayers.includes(e.target))stop();
+  },true);
   if(!trio.requestFullscreen)$('trioWide').hidden=true;
   $('trioWide').onclick=async()=>{
    if(document.fullscreenElement)await document.exitFullscreen();
@@ -953,8 +1028,14 @@
       motion.matches||navigator.connection?.saveData||$('projection').open)return;
    if(videos.some(p=>!p.paused&&!p.closest('#wall')))return;
    if(!document.dispatchEvent(new Event('paired-autoplay',{cancelable:true})))return;
-   startPlayback();
+   startPlayback(true);
   },{threshold:[0,.001,.62]}).observe(trio);
+  function checkBudget(){
+   const network=navigator.connection;
+   if(autoplaying&&(motion.matches||network?.saveData||['2g','slow-2g'].includes(network?.effectiveType)))stop();
+  }
+  motion.addEventListener('change',checkBudget);
+  navigator.connection?.addEventListener?.('change',checkBudget);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
   window.addEventListener('pagehide',stop);
  }
@@ -1000,7 +1081,28 @@
     switchStudy(set,featured,recordingMode(featured,set),featured);
     zoom('');
    }
-   jumpTo(e,set,'twoParcels');
+   const watch=$('pairedWatch');
+   if(!link.closest('.boardControl')||watch.hidden){
+    jumpTo(e,set,'twoParcels');
+    return;
+   }
+   const margin=parseFloat(getComputedStyle(watch).scrollMarginTop)||0;
+   const end=$('trioControl').getBoundingClientRect().bottom-watch.getBoundingClientRect().top;
+   const compact=end+margin>innerHeight;
+   jumpTo(e,set,compact?'trioStage':'pairedWatch');
+   if(e.detail===0){
+    const target=compact?'#trioScores button':'#pairExamples [aria-pressed="true"]';
+    const button=document.querySelector(target);
+    if(!button)return;
+    button.focus({preventScroll:true});
+    // Mobile keyboards can scroll again after focus, clipping the top of the focus ring.
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+     if(document.activeElement!==button)return;
+     const top=button.getBoundingClientRect().top;
+     if(top>=0&&top<document.querySelector('header').getBoundingClientRect().bottom+7)
+      $(compact?'trioStage':'pairedWatch').scrollIntoView({block:'start',behavior:'instant'});
+    }));
+   }
   };
  }
  for(const b of $('pairBatches').children)b.onclick=()=>visitStudy(b.dataset.cohort,'pairStudies');

@@ -611,3 +611,16 @@
 #gripJump svg{width:16px;height:16px;transform:rotate(-90deg)}
 #gripJump:hover span{text-decoration:underline;text-underline-offset:.22em}
 #gripJump:focus-visible{outline-offset:1px}
+
+/* Keep the replays, scores and transport fixed while waiting for slower files. */
+#trioMedia {position:relative}
+#trioLoad,#trioFault {
+ position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;
+ width:max-content;max-width:calc(100% - 20px);margin:0;padding:9px 15px;
+ background:#07111af5;border:1px solid #385473;border-radius:7px;
+ color:var(--ink);font-size:14px;line-height:1.45;text-align:center;text-wrap:balance
+}
+#trioLoad {pointer-events:none;font-variant-numeric:tabular-nums}
+#trioFault {border-color:var(--duo-amber);padding-block:4px}
+#trioFault button {padding-inline:8px;font-weight:600}
+#trioLoad[hidden],#trioFault[hidden] {display:none}
