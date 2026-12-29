@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d13">
+<title>Three perfect scores. Two controlled finishes. · Ego2Skill</title>
+<meta name="description" content="Watch one mailer slip and two controlled deliveries in three local RUABench simulation runs. Compare the wrist and scene cameras.">
+<link rel="icon" href="symbol.svg">
+<link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="closeup.css?v=e1fef39ac3f0">
+<link rel="stylesheet" href="carry.css?v=a8b0fcfd2538">
+<script defer src="carry.js?v=d677a0c9180c"></script>
+</head>
+<body>
+<svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="back" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M6 4 20 12 6 20Z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" stroke-linecap="butt" d="M7.5 4v16M16.5 4v16"/></symbol>
+<symbol id="replay" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 .6 6M4 4v6h6"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></symbol>
+<symbol id="contract" viewBox="0 0 24 24"><path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+</svg>
+<header><div class="wrap">
+<a id="return" href="index.html#carryLink"><svg aria-hidden="true"><use href="#back"/></svg>Ego2Skill</a>
+<span class="context" data-z="仿真 · 同一已见布局">Simulation · One familiar layout</span>
+<button type="button" id="language" aria-label="切换中文"><span lang="en">EN</span><span lang="zh-CN">中文</span></button>
+</div></header>
+<main class="wrap">
+<section id="player" aria-labelledby="headline">
+<div class="head">
+<h1 id="headline" data-z="三次满分，只有两次受控交付">Three perfect scores. Two controlled finishes.</h1>
+<div class="views" id="camera" role="group" aria-label="Camera">
+<button type="button" data-view="close" aria-pressed="true" data-z="手部特写">Close-up</button>
+<button type="button" data-view="scene" aria-pressed="false" data-z="外部全景">Full scene</button>
+<button type="button" data-view="wrist" aria-pressed="false" data-z="腕部机位">Wrist</button>
+</div>
+</div>
+<p id="lead" data-z="第 1 局，浅色扁包从手里滑落到蓝垫上，整局仍得 100 分。">In run 1, the mailer slips onto the blue mat. The run still earns 100 points.</p>
+<div id="film" data-mode="all">
+<video id="reel" aria-hidden="true" muted playsinline preload="none" tabindex="-1" disablepictureinpicture></video>
+<div id="lanes" role="group" aria-label="Enlarge a run">
+<button type="button" data-lane="1" aria-pressed="false">
+<span class="label"><b data-z="第 1 局">Run 1</b><strong>100<small data-z=" 分"> pts</small></strong></span>
+<canvas width="640" height="480" aria-hidden="true"></canvas>
+<span class="outcome"><span data-z="空中滑脱">Slipped in midair</span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+</button>
+<button type="button" data-lane="2" aria-pressed="false">
+<span class="label"><b data-z="第 2 局">Run 2</b><strong>100<small data-z=" 分"> pts</small></strong></span>
+<canvas width="640" height="480" aria-hidden="true"></canvas>
+<span class="outcome"><span data-z="放稳后松手">Placed and released</span><span class="brief" data-z="受控放下">Placed</span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+</button>
+<button type="button" data-lane="3" aria-pressed="false">
+<span class="label"><b data-z="第 3 局">Run 3</b><strong>100<small data-z=" 分"> pts</small></strong></span>
+<canvas width="640" height="480" aria-hidden="true"></canvas>
+<span class="outcome"><span data-z="放稳后松手">Placed and released</span><span class="brief" data-z="受控放下">Placed</span><svg aria-hidden="true"><use href="#expand"/></svg></span>
+</button>
+</div>
+<p role="status" id="loading" hidden data-z="正在载入实录">Loading replays</p>
+<div role="alert" id="fault" hidden><span data-z="当前机位加载失败。">This view could not load.</span>
+<button type="button" id="retry" data-z="重试">Retry</button></div>
+</div>
+<div class="transport">
+<button type="button" id="playback" aria-label="Play"><svg aria-hidden="true"><use href="#play"/></svg></button>
+<time id="now">0.0 s</time>
+<input type="range" id="cursor" min="0" max="159" value="0" step="1" aria-label="Clip time">
+<button type="button" id="rate" aria-label="Playback speed">1×</button>
+<button type="button" id="wide" aria-label="Fullscreen"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+</div>
+<div class="actions">
+<button type="button" id="slip"><svg aria-hidden="true"><use href="#replay"/></svg><span data-z="慢看滑落">Replay slip in slow motion</span></button>
+<button type="button" id="restore" hidden data-z="三局同屏">Show all three</button>
+<span id="hint" data-z="点选画面放大">Select a run to enlarge</span>
+</div>
+<p id="timing" data-z="每局取最后 8 秒。进度条显示片段时间，三局的动作时刻各不相同。">Each clip shows the final 8 seconds of a separate run. The clock tracks clip time. Actions occur at different moments.</p>
+</section>
+<section id="shift" aria-labelledby="drift">
+<h2 id="drift" data-z="下放时，扁包在手里横移了多远？">How far did the mailer shift as the hand lowered it?</h2>
+<p data-z="以开始下放时的位置为基准，测量扁包相对手部中心的最大水平位移。">Each bar shows the largest horizontal shift relative to the grip, measured from the start of lowering.</p>
+<div class="scale" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30 mm</span></div>
+<div class="measure miss"><b data-z="第 1 局">Run 1</b><span data-z="搬运时已滑脱，未进入下放">Slipped before lowering began</span><em data-z="无读数">No reading</em></div>
+<div class="measure"><b data-z="第 2 局">Run 2</b><span class="rail" aria-hidden="true"><i style="--mm:30.531"></i></span><strong>30.531 <small>mm</small></strong></div>
+<div class="measure"><b data-z="第 3 局">Run 3</b><span class="rail" aria-hidden="true"><i style="--mm:2.166"></i></span><strong>2.166 <small>mm</small></strong></div>
+</section>
+<p id="scope" data-z="这三次 RUABench 仿真是同一已见布局上的开发测试。三局均用固定规则，等待决策时暂停计时，未计入两组各 90 局的正式评测。">These three RUABench development runs used fixed rules on one familiar layout. The simulation clock paused for decisions. Both formal 90-run comparisons exclude these runs.</p>
+<details>
+<summary><span data-z="为什么滑落也能得满分？">How did a slip earn full marks?</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<div class="facts">
+<div><h2 data-z="任务得分">Task score</h2>
+<p data-z="关阀得 20 分。纸箱和扁包干燥送达各得 30 分，完成整项任务再得 20 分。三局都满足这些条件。">Closing the tap earns 20 points. Each dry delivery earns 30, and completing the whole task adds 20. All three runs met those conditions.</p></div>
+<div><h2 data-z="受控交付">Controlled finish</h2>
+<p data-z="两件包裹都要有抬升、放稳和主动松手的证据。三局纸箱都通过检查。第 1 局扁包脱手时，还没有放稳和主动松手的记录。">Both parcels must be lifted, supported and deliberately released. The carton passed in all three runs. In run 1, the mailer slipped before a supported release.</p></div>
+</div>
+</details>
+<footer class="foot">
+<a id="results" href="index.html#pairResults" data-z="查看正式评测">Formal comparisons</a>
+<a id="other" href="descent.html" data-z="另看下放时滑脱">Another slip during lowering</a>
+<a id="credits" href="credits.html#carry" data-z="黄俊凯 · 实录与素材署名">Junkai Huang · Replay credits</a>
+</footer>
+<noscript>JavaScript is required for playback. <a href="media/carry/scene.mp4">Open the scene recording</a>.</noscript>
+</main>
+</body>
+</html>
