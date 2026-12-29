@@ -8,6 +8,8 @@ A five-finger robot hand follows instructions in simulation. Watch it shut off a
 
 ## What to watch
 
+- [Why the hand stops before release](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#releaseCheck) · [纸箱到了，为何不松手？](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#releaseCheck). Switch between close-ups, full scenes and wrist cameras from two separate development checks. All six attempts in one layout stopped before release. Both runs on a different layout delivered both parcels. These examples are outside the benchmark totals.
+
 - [Five views at once](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en#demos) · [仿真视频墙](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh#demos). Select a RUABench clip to see its layout, clock, camera and score for the full run. The wall highlights selected examples. It does not estimate a success rate.
 - [A missed grasp and a second attempt](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=en&run=recover#complete) · [双机位重抓回放](https://huangjunkai2023.github.io/Ego2Skill-Demos/?lang=zh&run=recover#complete). In development layout 46 the test held the fingers open during the first attempt. The next visual decision requested a slower grasp with more closure. The benchmark awarded **100/100** after both parcels arrived dry.
 - [One table, three outcomes](https://huangjunkai2023.github.io/Ego2Skill-Demos/?cohort=fresh&recording=05&lang=en#twoParcels) · [同一桌面，三种结果](https://huangjunkai2023.github.io/Ego2Skill-Demos/?cohort=fresh&recording=05&lang=zh#twoParcels). On new layout 05, A delivered both parcels for 100. B scored 20 after it could not confirm carton support. C placed the carton and chose to stop for a total of 50. All three new-layout comparisons use the paused clock.

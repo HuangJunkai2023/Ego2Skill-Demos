@@ -259,12 +259,15 @@
   visitStudy(set,anchor);
  }
  function wallScores(){
+  for(const link of document.querySelectorAll('a[href^="carry.html"]'))link.href='carry.html?lang='+lang();
   const region=$('wallResults');
   if(!region||!multi)return;
   region.hidden=false;
   const intro=document.createElement('span');
   const single=studyNames.length===2;
-  intro.textContent=single?setLabel(studyNames[1]):fmt('Native passes','原生达标');
+  region.classList.toggle('dualScores',!single);
+  if(single)intro.textContent=setLabel(studyNames[1]);
+  else intro.innerHTML='<span>'+fmt('Native passes','原生满分')+'</span><span>'+fmt('Controlled finishes','受控交付')+'</span>';
   region.replaceChildren(intro);
   for(const set of studyNames.slice(1)){
    const results=studiesByName[set].rows;
@@ -275,7 +278,7 @@
    a.setAttribute('aria-label','RUABench · '+setLabel(set)+' · '+dualNote(results)+' · '+fmt('See all scores','查看逐局得分'));
    a.innerHTML=single?
     '<b>'+score+'</b> '+fmt('native','原生达标')+' · <strong>'+controlled(results)+'/'+results.length+'</strong> '+fmt('controlled','受控完成')+icon('down'):
-    (set==='matched'?fmt('Known','已见'):fmt('New','新布局'))+' <b>'+score+'</b>'+icon('down');
+    '<span>'+(set==='matched'?fmt('Known','已见布局'):fmt('New','新布局'))+'</span><b>'+score+'</b><strong>'+controlled(results)+'/'+results.length+'</strong>'+icon('down');
    a.onclick=event=>jumpTo(event,set,'pairResults');
    region.append(a);
   }

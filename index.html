@@ -46,11 +46,11 @@
 <script defer src="media/commands/language.js"></script>
 <script defer src="commands.js?v=75"></script>
 <link rel="stylesheet" href="dark.css?v=75">
-<link rel="stylesheet" href="two-parcels.css?v=cbb04b1bef95">
+<link rel="stylesheet" href="two-parcels.css?v=509ea7410652">
 <script defer src="two-parcels-data.js?v=1423b54e51be"></script>
-<script defer src="two-parcels.js?v=4afae43cb1a3"></script>
-<link rel="stylesheet" href="wall-sections.css?v=bdc6d0fe363a">
-<link rel="stylesheet" href="first-opening.css?v=655c44bfc124">
+<script defer src="two-parcels.js?v=47b531e9344f"></script>
+<link rel="stylesheet" href="wall-sections.css?v=5cdcfd6e87ec">
+<link rel="stylesheet" href="first-opening.css?v=f112bc7cc28e">
 <script defer src="first-opening.js?v=ae12bdad14de"></script>
 <link rel="stylesheet" href="pedal-hand.css?v=c865b611301b">
 <script defer src="pedal-hand.js?v=0f0d88458557"></script>
@@ -305,6 +305,7 @@
 <a class="link" download href="two-parcels-pilot.csv" id="pairCsv"><span data-z="下载逐局记录">Download trial records</span><svg><use href="#down"/></svg></a>
 </div>
 <p class="prose" id="duoReadout"></p>
+<a class="link" href="#releaseCheck"><span data-z="对照两组画面，看看机械手为何停在松手前">See why the hand sometimes stops before release</span><svg aria-hidden="true"><use href="#down"/></svg></a>
 <section id="controlSpread" aria-labelledby="finishCaption">
 <div>
 <h4 id="finishCaption"><span data-z="受控完成">Controlled finishes</span></h4>
@@ -396,6 +397,37 @@
 <a class="link" href="#matched"><span data-z="查看首轮三组同步录像">See the earlier matched recordings</span><svg><use href="#down"/></svg></a>
 </details>
 </div>
+</section>
+
+<section class="wrap block" id="releaseCheck" aria-labelledby="releaseTitle">
+<h2 id="releaseTitle"><span data-z="纸箱到了，">The carton is there. </span><span data-z="为何不松手？">Why keep holding it?</span></h2>
+<p class="prose" data-z="看白垫和纸箱底边。下面是两个不同布局中，机械手决定是否松手之前的仿真画面。">Look at the bottom edge of the carton and the ivory mat. These frames show two different layouts just before the hand decided whether to let go.</p>
+<fieldset>
+<legend data-z="同时切换两组画面">Change both views</legend>
+<div class="releaseViews">
+<label><input type="radio" name="releaseView" id="releaseDetail" checked><span data-z="放置特写">Close-up</span></label>
+<label><input type="radio" name="releaseView" id="releaseScene"><span data-z="外部全景">Full scene</span></label>
+<label><input type="radio" name="releaseView" id="releaseWrist"><span data-z="腕部视角">Wrist view</span></label>
+</div>
+<div class="releasePair">
+<figure>
+<div style="--left:-106%">
+<img loading="lazy" decoding="async" width="640" height="480" src="media/placement/held-external.png" alt="">
+<img loading="lazy" decoding="async" width="640" height="480" src="media/placement/held-wrist.png" alt="">
+</div>
+<figcaption><strong data-z="6 次都停在松手前">Held on in all 6 runs</strong><span data-z="水龙头挡住了部分纸箱。三种抓取高度各试两次，都搬到了白垫上方，却无法确认纸箱已放稳。每局得 20 分。">The tap obscured part of the carton. The hand reached the mat but could not confirm support in two trials at each of three grasp heights. Each run scored 20.</span></figcaption>
+</figure>
+<figure>
+<div style="--left:-60%">
+<img loading="lazy" decoding="async" width="640" height="480" src="media/placement/released-external.png" alt="">
+<img loading="lazy" decoding="async" width="640" height="480" src="media/placement/released-wrist.png" alt="">
+</div>
+<figcaption><strong data-z="2 次都松手并送达两件">Both parcels delivered twice</strong><span data-z="这个角度能看到纸箱底边。两次都确认放稳，随后松手并继续交付扁包。每局得 100 分。">The lower edge is visible here. In both runs the hand confirmed support, released the carton and delivered the mailer. Each run scored 100.</span></figcaption>
+</figure>
+</div>
+</fieldset>
+<p class="note" data-z="两组独立开发复测，各展示一局。均为已见布局，暂停计时，未计入两批各 90 局的正式对照。两组不能用于估算改进幅度。">Separate development checks on familiar layouts with the clock paused. One example per set. These runs are outside both 90-run studies and cannot measure improvement between them.</p>
+<a class="link" href="carry.html" id="releaseReplay"><span data-z="看三次满分实录，哪次扁包滑落了？">Watch three perfect scores. Which mailer slipped?</span><svg aria-hidden="true"><use href="#north"/></svg></a>
 </section>
 
 <section class="wrap block" id="matched" aria-labelledby="matchedTitle" hidden>
@@ -603,6 +635,11 @@
 <a class="link" href="#firstOpening" data-z="176 段仿真视频定位">Timing on 176 simulated videos</a>
 <a class="link" href="#moments" data-z="47 段实拍视频复核">47 real videos</a>
 <a class="link" id="learnCredits" href="credits.html#bin" data-z="桶模型与改动说明">Bin models and changes</a></p>
+<details id="manualCheck">
+<summary><span data-z="读懂两份说明书，动作会变吗？">Did reading two manuals change the decision?</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<p class="prose" data-z="另一次阅读测试给出了两份产品手册的链接。系统从两份手册中都找到了踩下开盖、松脚闭盖的说明。它们来自同一品牌，使用同一模板。">A separate reading test supplied two manual links. Both described pressing the pedal to open the lid and lifting the foot to close it. They share one brand and one template.</p>
+<p class="note" data-z="加入说明后，14 张已存画面的判断均未改变，其中一次误判仍在。这项测试没有自主搜索新设备，也没有执行新动作。">All 14 decisions on archived images stayed the same, including one false positive. This test involved no search for new devices and no new physical action.</p>
+</details>
 </div>
 </section>
 <section class="wrap block" id="pedalHand" aria-labelledby="pedalHeading" hidden>

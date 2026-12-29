@@ -80,7 +80,7 @@
 #controlSpread p {font-size:inherit;line-height:1.55;max-width:75ch;margin:10px 0 0;color:var(--muted)}
 #controlSpread .cohortBar {display:grid;grid-template-columns:1fr auto;gap:5px 12px;align-items:baseline;margin-bottom:14px;font-weight:625}
 #controlSpread .cohortBar b {font-size:clamp(23px,2vw,32px);letter-spacing:-.025em;color:var(--held);line-height:1}
-#controlSpread .cohortBar small {font-weight:550;color:var(--muted);font-size:.58em;letter-spacing:0}
+#controlSpread .cohortBar small {font-weight:550;color:var(--muted);font-size:max(12px,.58em);letter-spacing:0}
 #controlSpread .cohortBar i {grid-column:1 / -1;background:var(--stroke);height:5px}
 #controlSpread .cohortBar i::before {display:block;content:"";width:var(--share);height:100%;background:var(--held)}
 #controlSpread .duetCount {display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:6px;margin-bottom:16px}
