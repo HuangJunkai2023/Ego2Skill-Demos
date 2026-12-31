@@ -36,3 +36,11 @@
 #transfer-check summary strong{float:right;color:#eef5fc;font-variant-numeric:tabular-nums}
 #transfer-check[open]{padding-bottom:30px}
 #transfer-check p{margin-top:0}
+
+#cup-lift{margin-top:30px;border-block:1px solid #344b60;padding-bottom:2px}
+#cup-lift summary{cursor:pointer;display:list-item;color:#a8d8fa;font-size:clamp(15px,1.4vw,20px);padding:20px 0}
+#cup-lift summary strong{font-size:inherit;float:right}
+#cup-lift[open]{padding-bottom:24px}
+#cup-lift>div{display:grid;grid-template-columns:1fr 1fr;font-size:clamp(14px,1.25vw,18px)}
+#cup-lift b+b{padding-left:10px;color:#77efcf}
+@media(max-width:600px){#cup-lift summary strong{display:block;float:none;margin-top:6px}}

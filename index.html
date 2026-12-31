@@ -56,7 +56,7 @@
 <script defer src="pedal-hand.js?v=0f0d88458557"></script>
 <link rel="stylesheet" href="video-review.css?v=d6b98eb343d2">
 <link rel="stylesheet" href="pedal-transfer.css?v=dc2051d66974">
-<link rel="stylesheet" href="cup-search.css?v=148c">
+<link rel="stylesheet" href="cup-search.css?v=149">
 <script defer src="cup-search.js"></script>
 </head>
 <body id="top">
@@ -167,6 +167,12 @@
 <p data-z="点选决策跳转到原片。左边是全景，右边是腕部。横条显示每次推理耗时。四次共 61.7 秒，等待时仿真暂停。">Select a decision to jump to the scene and wrist views. The bars show inference time. Simulation paused during the four calls, which took 61.7 seconds in total.</p>
 <p data-z="这是已见布局的一次在线决策实录。球已入碗，另一只杯子仍在转盘上。原生评分为满分。">One run with live decisions on a familiar layout. The ball reached the bowl. The other cup stayed on the turntable, which the benchmark allowed for full credit.</p>
 </div>
+<details id="cup-lift">
+<summary><span data-z="第二只杯子能抬起来吗？">Can the hand lift the second cup?</span><strong>0 → 30 / 100</strong></summary>
+<div><b data-z="左 · 抬升时滑脱">Left · Slipped during lift</b><b data-z="右 · 揭球后滑脱">Right · Revealed the ball, then slipped</b></div>
+<video controls muted playsinline preload="none" poster="media/cup-lift.jpg" src="media/cup-lift.mp4" aria-describedby="lift-note"></video>
+<p id="lift-note" data-z="开发场景 146 的两次实录，同步播放第 16 到 25 秒。右侧揭球得 20 分，安全移杯得 10 分。两局都未把球放进碗里。">Two trials on development layout 146, synced from 16 to 25 seconds. The run on the right earned 20 points for revealing the ball and 10 for moving the cups safely. Neither delivered the ball.</p>
+</details>
 </section>
 <section id="book-transfer" aria-labelledby="book-title">
 <small>RUABench　/　BOOK-EXTRACT-01-DEX</small>
