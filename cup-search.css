@@ -1,0 +1,9 @@
+#cup-search{width:min(90%,1280px);margin:clamp(40px,7vw,110px) auto;color:#eef5fc;scroll-margin-top:80px}
+#cup-search .cup-head,#cup-search .cup-notes{display:flex;align-items:center;justify-content:space-between;gap:3vw}
+#cup-search small{font:600 clamp(11px,1vw,15px) monospace;color:#8fcfea;letter-spacing:.06em}
+#cup-title{font-weight:600;font-family:inherit;font-size:clamp(26px,3.6vw,52px);line-height:1.12;margin:12px 0;letter-spacing:-.035em}
+#cup-search strong{color:#77efcf;font-size:clamp(38px,5vw,78px);white-space:nowrap}
+#cup-search video{display:block;width:100%;height:auto;aspect-ratio:8/3;margin:18px 0;background:#09101a;border-radius:12px}
+#cup-search .cup-notes{align-items:start}
+#cup-search p{flex:1;color:#b1c3d6;font-size:clamp(14px,1.15vw,17px);line-height:1.6;margin:0}
+@media(max-width:680px){#cup-search .cup-notes,#cup-search .cup-head{display:block}#cup-search p+p{margin-top:10px}#cup-search video{margin:10px 0 16px}}
