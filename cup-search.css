@@ -59,12 +59,12 @@
 #paired-skills>p{margin:18px 0;max-width:100ch}
 #paired-skills .transfer-reels{margin:24px 0}
 @media(max-width:610px){#paired-skills .trial-row{grid-template-columns:6.6em 1fr 1fr;font-size:12px}#paired-skills .trial-row>div{gap:4px}}
-#fresh-layouts .trial-row{display:grid;grid-template-columns:1fr 2fr 2fr;align-items:center;gap:3%;padding:10px 0;border-bottom:1px solid #203446;font-size:clamp(12px,1.25vw,17px);font-variant-numeric:tabular-nums}
-#fresh-layouts .trial-row>div{display:grid;grid-template-columns:1fr 3ch;align-items:center;gap:12px;text-align:right}
-#fresh-layouts .trial-row i{display:block;height:9px;background:linear-gradient(to right,#88bfff var(--n),#213143 var(--n))}
-#fresh-layouts .trial-row div+div i{background:linear-gradient(to right,#77efcf var(--n),#213143 var(--n))}
+:is(#fresh-layouts,#first-164) .trial-row{display:grid;grid-template-columns:1fr 2fr 2fr;align-items:center;gap:3%;padding:10px 0;border-bottom:1px solid #203446;font-size:clamp(12px,1.25vw,17px);font-variant-numeric:tabular-nums}
+:is(#fresh-layouts,#first-164) .trial-row>div{display:grid;grid-template-columns:1fr 3ch;align-items:center;gap:12px;text-align:right}
+:is(#fresh-layouts,#first-164) .trial-row i{display:block;height:9px;background:linear-gradient(to right,#88bfff var(--n),#213143 var(--n))}
+:is(#fresh-layouts,#first-164) .trial-row div+div i{background:linear-gradient(to right,#77efcf var(--n),#213143 var(--n))}
 #fresh-layouts>p{margin:18px 0;max-width:100ch}
-@media(max-width:610px){#fresh-layouts .trial-row{grid-template-columns:6.6em 1fr 1fr;font-size:12px}#fresh-layouts .trial-row>div{gap:4px}}
+@media(max-width:610px){:is(#fresh-layouts,#first-164) .trial-row{grid-template-columns:6.6em 1fr 1fr;font-size:12px}:is(#fresh-layouts,#first-164) .trial-row>div{gap:4px}}
 #fresh-layouts{scroll-margin-top:90px;margin:40px 0;border-top:1px solid #284055;padding-top:30px}
 #fresh-layouts h2{font-size:clamp(24px,3vw,42px);letter-spacing:-.025em;margin:14px 0 24px}
 #fresh-layouts h3{font-size:clamp(18px,2vw,26px);margin:32px 0 8px}
@@ -74,3 +74,5 @@
 #two-retests h2{font-size:clamp(24px,3vw,42px);letter-spacing:-.025em;margin:14px 0 24px}
 #two-retests .transfer-reels{margin:22px 0}
 #two-retests>p{max-width:98ch}
+
+#first-164{scroll-margin-top:90px;margin-top:44px}#first-164 p{max-width:98ch}
