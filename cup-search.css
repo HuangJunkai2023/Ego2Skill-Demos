@@ -44,3 +44,9 @@
 #cup-lift>div{display:grid;grid-template-columns:1fr 1fr;font-size:clamp(14px,1.25vw,18px)}
 #cup-lift b+b{padding-left:10px;color:#77efcf}
 @media(max-width:600px){#cup-lift summary strong{display:block;float:none;margin-top:6px}}
+
+#full-runs{width:min(90%,1280px);margin:clamp(42px,7vw,108px) auto;color:#eef5fc;scroll-margin-top:78px}
+#full-runs small{color:#8fcfea;font:600 clamp(11px,1vw,15px) monospace;letter-spacing:.06em}
+#full-title{font-size:clamp(26px,3.35vw,48px);line-height:1.16;letter-spacing:-.03em;margin:14px 0 28px}
+#full-runs p{font-size:clamp(14px,1.15vw,17px);line-height:1.6;color:#b1c3d6;margin:0}
+#full-runs .full-context{margin-top:24px;padding:12px 0 12px 20px;border-left:2px solid #77efcf;max-width:94ch}

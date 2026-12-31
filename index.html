@@ -56,7 +56,7 @@
 <script defer src="pedal-hand.js?v=0f0d88458557"></script>
 <link rel="stylesheet" href="video-review.css?v=d6b98eb343d2">
 <link rel="stylesheet" href="pedal-transfer.css?v=dc2051d66974">
-<link rel="stylesheet" href="cup-search.css?v=149">
+<link rel="stylesheet" href="cup-search.css?v=150">
 <script defer src="cup-search.js"></script>
 </head>
 <body id="top">
@@ -150,6 +150,23 @@
 <button type="button" id="projectNext"><span data-z="下一段">Next</span><svg><use href="#arrow"/></svg></button>
 </div>
 </dialog>
+<section id="full-runs" aria-labelledby="full-title">
+<small data-z="RUABench　/　完整任务实录">RUABench　/　COMPLETE RUNS</small>
+<h2 id="full-title" data-z="球在第二只杯子下。抽书后，邻书也要站稳。">Find the hidden ball. Leave the books standing.</h2>
+<div class="transfer-reels">
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="second-cup" poster="media/second-cup.jpg" src="media/second-cup.mp4"></video>
+<figcaption id="second-cup"><b data-z="146　/　移开两只杯子，抓球入碗">146　/　Two cups moved, ball in bowl</b><strong>100 / 100</strong></figcaption>
+<p data-z="第一只杯子是空的。约 19 秒再次收紧手指，揭开第二只杯子。约 38 秒，小球落入碗中。">The first cup was empty. At 19s the hand tightened its grip on the second. The ball dropped into the bowl at 38s.</p>
+</figure>
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="upright-book" poster="media/upright-book.jpg" src="media/upright-book.mp4"></video>
+<figcaption id="upright-book"><b data-z="1501　/　扶正邻书，抽出黄书放平">1501　/　Straighten the row, lay the book flat</b><strong>100 / 100</strong></figcaption>
+<p data-z="先扶正倾斜的书，再夹住黄书。约 29 秒松手，黄书平放，旁边的书保持直立。">The hand straightened the leaning books before taking the yellow one. It let go at 29s. The row stayed upright.</p>
+</figure>
+</div>
+<p class="full-context" data-z="两次精选仿真，均由本地控制器完成，未调用在线模型。分数对应各自单局。另一个布局 140 中，扶书时碰倒了邻书，得 0 分。">Two selected simulation runs with local control and no live model calls. Each score describes one trial. In layout 140, disturbing the neighbouring books scored 0.</p>
+</section>
 <section id="cup-search" aria-labelledby="cup-title">
 <div class="cup-head">
 <div><small>RUABench　/　CUP-SEARCH-01-DEX</small>
@@ -176,7 +193,7 @@
 </section>
 <section id="book-transfer" aria-labelledby="book-title">
 <small>RUABench　/　BOOK-EXTRACT-01-DEX</small>
-<h2 id="book-title" data-z="黄书放平了，邻书还斜着">The yellow book lies flat. The others still lean.</h2>
+<h2 id="book-title" data-z="布局 144 · 黄书放平了，邻书还斜着">Layout 144 · The yellow book lies flat. The others still lean.</h2>
 <div class="transfer-reels">
 <figure>
 <video controls playsinline muted preload="none" aria-labelledby="book-base" poster="media/initial-book.jpg" src="media/initial-book.mp4"></video>
