@@ -56,7 +56,7 @@
 <script defer src="pedal-hand.js?v=0f0d88458557"></script>
 <link rel="stylesheet" href="video-review.css?v=d6b98eb343d2">
 <link rel="stylesheet" href="pedal-transfer.css?v=dc2051d66974">
-<link rel="stylesheet" href="cup-search.css?v=148">
+<link rel="stylesheet" href="cup-search.css?v=148b">
 <script defer src="cup-search.js"></script>
 </head>
 <body id="top">
@@ -167,6 +167,23 @@
 <p data-z="点选决策跳转到原片。左边是全景，右边是腕部。横条显示每次推理耗时。四次共 61.7 秒，等待时仿真暂停。">Select a decision to jump to the scene and wrist views. The bars show inference time. Simulation paused during the four calls, which took 61.7 seconds in total.</p>
 <p data-z="这是已见布局的一次在线决策实录。球已入碗，另一只杯子仍在转盘上。原生评分为满分。">One run with live decisions on a familiar layout. The ball reached the bowl. The other cup stayed on the turntable, which the benchmark allowed for full credit.</p>
 </div>
+</section>
+<section id="book-transfer" aria-labelledby="book-title">
+<small>RUABench　/　BOOK-EXTRACT-01-DEX</small>
+<h2 id="book-title" data-z="黄书放平了，邻书还斜着">The yellow book lies flat. The others still lean.</h2>
+<div class="transfer-reels">
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="book-base" poster="media/initial-book.jpg" src="media/initial-book.mp4"></video>
+<figcaption id="book-base"><b data-z="固定参数 · 夹取后停止">Fixed settings · Stopped after the pinch</b><strong>25 / 100</strong></figcaption>
+<div class="transfer-track"><i style="width:25%"></i></div>
+</figure>
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="book-agent" poster="media/agent-book.jpg" src="media/agent-book.mp4"></video>
+<figcaption id="book-agent"><b data-z="在线决策 · 取出并放平">Live decisions · Extracted and laid flat</b><strong>60 / 100</strong></figcaption>
+<div class="transfer-track"><i style="width:25%"></i><i style="width:35%"></i></div>
+</figure>
+</div>
+<p data-z="同一开发布局，各跑一次。两局都保住邻书（25 分），第二局另得放平分（35 分）。决策和动作设置同时变化，无法单独归因。两局都未完成全部要求。">One run per setting on the same development layout. Both preserved the neighbouring books (25 points). The second also laid the target flat (35 points). Both the decisions and the motion settings changed. Neither run completed the full task.</p>
 </section>
 <section class="wrap block" id="twoParcels" hidden aria-labelledby="duoTitle">
 <div class="heading">

@@ -16,3 +16,17 @@
 .cup-steps span:before{content:"";height:5px;flex:1;background:linear-gradient(to right,#77efcf var(--wait),#294053 var(--wait))}
 .cup-steps em{font:14px monospace;color:#add5dd}
 @media(max-width:760px){.cup-steps{grid-template-columns:1fr 1fr}.cup-steps button{padding:10px}}
+
+#book-transfer{width:min(90%,1280px);margin:clamp(40px,7vw,110px) auto;color:#eef5fc;scroll-margin-top:80px}
+#book-transfer small{color:#8fcfea;letter-spacing:.055em;font:600 clamp(11px,1vw,15px) monospace}
+#book-title{font-size:clamp(26px,3.4vw,50px);line-height:1.12;letter-spacing:-.035em;margin:12px 0 28px}
+.transfer-reels{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.transfer-reels figure{margin:0;min-width:0}
+.transfer-reels video{width:100%;height:auto;aspect-ratio:8/3;border-radius:10px;display:block;background:#09101a}
+.transfer-reels figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:clamp(15px,1.25vw,19px);line-height:1.35;margin:16px 0}
+.transfer-reels strong{white-space:nowrap;color:#77efcf;font-variant-numeric:tabular-nums}
+.transfer-track{background:#213247;height:7px;display:flex}
+.transfer-track i{background:#7eacdf}
+.transfer-track i+i{background:#77efcf}
+#book-transfer p{color:#b1c3d6;font-size:clamp(14px,1.15vw,17px);line-height:1.6;max-width:86ch;margin:20px 0}
+@media(max-width:800px){.transfer-reels{grid-template-columns:1fr}}
