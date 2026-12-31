@@ -58,6 +58,8 @@
 <link rel="stylesheet" href="pedal-transfer.css?v=dc2051d66974">
 <link rel="stylesheet" href="cup-search.css?v=164">
 <script defer src="cup-search.js"></script>
+<link rel="stylesheet" href="layout-replay.css?v=1">
+<script src="layout-replay.js?v=1" defer></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -150,6 +152,41 @@
 <button type="button" id="projectNext"><span data-z="下一段">Next</span><svg><use href="#arrow"/></svg></button>
 </div>
 </dialog>
+<section id="layout-replay" aria-labelledby="layout-head">
+<h2 id="layout-head" data-z="同一起点，两版同场对照">Two runs from the same starting point</h2>
+<p class="lr-intro" data-z="两项 RUABench 仿真任务，每项测八个布局。新旧版本各试一次。选一行，同步回看两段原速录像。">Two RUABench tasks in simulation, eight layouts each. Each version gets one attempt per layout. Select a row to replay both runs at normal speed.</p>
+<div class="lr-controls">
+<div class="lr-switch"><button type="button" data-task="cup" aria-pressed="false" data-z="找球入碗">Cup search</button><button type="button" data-task="book" aria-pressed="true" data-z="抽书扶正">Book extraction</button></div>
+<p class="lr-summary" aria-live="polite" aria-atomic="true"></p>
+</div>
+<div class="lr-grid">
+<div class="lr-plot">
+<div class="lr-axis" aria-hidden="true"><span data-z="布局">Layout</span><span class="lr-scale"><span>0</span><span>100</span></span><span data-z="旧版">Earlier</span><span data-z="新版">Updated</span></div>
+<div class="lr-rows"></div>
+<div class="lr-mean" role="group"><span data-z="平均分">Mean</span><span></span><strong></strong><strong></strong></div>
+<p class="lr-note"></p>
+</div>
+<div class="lr-films" id="layout-films">
+<div class="lr-toolbar">
+<div class="lr-picker"><button type="button" data-step="-1"><svg aria-hidden="true"><use href="#arrow"/></svg></button><b aria-live="polite" aria-atomic="true"></b><button type="button" data-step="1"><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+<div class="lr-transport"><button type="button" aria-controls="lr-first lr-second"><svg aria-hidden="true"><use href="#play"/></svg><span></span></button></div>
+</div>
+<div class="lr-time"><input type="range" min="0" max="1" value="0" step="0.05" disabled aria-controls="lr-first lr-second"><span></span></div>
+<p role="status" hidden></p>
+<figure><figcaption id="lr-a"><span data-z="旧版">Earlier</span><strong></strong><a target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#north"/></svg></a></figcaption><video id="lr-first" playsinline muted controls preload="none"></video></figure>
+<figure><figcaption id="lr-b"><span data-z="新版">Updated</span><strong></strong><a target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#north"/></svg></a></figcaption><video id="lr-second" playsinline muted controls preload="none"></video></figure>
+</div>
+</div>
+<details>
+<summary><span data-z="查看全部 48 局得分与完成次数">All 48 scores and completion counts</span><svg aria-hidden="true"><use href="#plus"/></svg></summary>
+<p data-z="主对照共 32 局。找球另测 16 局，沿用八个布局，分别测试提前补握和相同操作方式搭配早期训练版本。每局满分 100，是否完成由仿真环境判定。全程本地控制，录像省去了动作结束后的空等时间。">The main comparison covers 32 trials. Another 16 use the same eight cup layouts to test an earlier grip adjustment and an earlier training checkpoint with the same controls. The simulator scores each run out of 100 and decides whether the task is complete. All runs use local control. Recordings omit idle time after the last action.</p>
+<div class="lr-tables"></div>
+<p data-z="找球的差别集中在布局 1708。操作方式相同，早期训练版本放稳第二只杯子，随后将球送入碗中，得 100 分。新版在横移时失去抓持，得 20 分。其余七个起点两版同分。">One start accounts for the difference in cup search. On layout 1708, the earlier training run set down the second cup and delivered the ball for 100 points. The update lost its grip in transit and scored 20. The other seven starts had identical scores.</p>
+<a href="media/layouts/cup-1708-prior.mp4" target="_blank" rel="noopener" data-z="看完整交付 · 布局 1708，早期训练版 ↗">Watch the full delivery on layout 1708 ↗</a><br>
+<a href="paired-layouts.csv" download data-z="下载逐局成绩（CSV）">Download all scores (CSV)</a>
+</details>
+<script type="application/json" id="layout-scores">{"cup":[{"seed":1701,"points":[100,100,100,100],"wins":[true,true,true,true]},{"seed":1702,"points":[100,100,100,100],"wins":[true,true,true,true]},{"seed":1703,"points":[100,100,100,100],"wins":[true,true,true,true]},{"seed":1704,"points":[20,20,20,20],"wins":[false,false,false,false]},{"seed":1705,"points":[30,30,30,30],"wins":[false,false,false,false]},{"seed":1706,"points":[100,100,100,100],"wins":[true,true,true,true]},{"seed":1707,"points":[100,100,100,100],"wins":[true,true,true,true]},{"seed":1708,"points":[10,10,100,20],"wins":[false,false,true,false]}],"book":[{"seed":1701,"points":[60,null,null,100],"wins":[false,null,null,true]},{"seed":1702,"points":[60,null,null,35],"wins":[false,null,null,false]},{"seed":1703,"points":[60,null,null,35],"wins":[false,null,null,false]},{"seed":1704,"points":[60,null,null,60],"wins":[false,null,null,false]},{"seed":1705,"points":[60,null,null,60],"wins":[false,null,null,false]},{"seed":1706,"points":[35,null,null,60],"wins":[false,null,null,false]},{"seed":1707,"points":[25,null,null,60],"wins":[false,null,null,false]},{"seed":1708,"points":[100,null,null,100],"wins":[true,null,null,true]}],"open":{"cup":1708,"book":1701}}</script>
+</section>
 <section id="full-runs" aria-labelledby="full-title">
 <small data-z="RUABench　/　完整任务实录">RUABench　/　COMPLETE RUNS</small>
 <h2 id="full-title" data-z="球在第二只杯子下。抽书后，邻书也要站稳。">Find the hidden ball. Leave the books standing.</h2>

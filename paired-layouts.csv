@@ -1,0 +1,49 @@
+task,layout,version,native_points,complete,target_delivered,recording
+cup,1701,earlier,100,1,1,media/layouts/cup-1701-before.mp4
+cup,1701,early grip,100,1,1,
+cup,1701,earlier training,100,1,1,
+cup,1701,updated,100,1,1,media/layouts/cup-1701-after.mp4
+cup,1702,earlier,100,1,1,media/layouts/cup-1702-before.mp4
+cup,1702,early grip,100,1,1,
+cup,1702,earlier training,100,1,1,
+cup,1702,updated,100,1,1,media/layouts/cup-1702-after.mp4
+cup,1703,earlier,100,1,1,media/layouts/cup-1703-before.mp4
+cup,1703,early grip,100,1,1,
+cup,1703,earlier training,100,1,1,
+cup,1703,updated,100,1,1,media/layouts/cup-1703-after.mp4
+cup,1704,earlier,20,0,0,media/layouts/cup-1704-before.mp4
+cup,1704,early grip,20,0,0,
+cup,1704,earlier training,20,0,0,
+cup,1704,updated,20,0,0,media/layouts/cup-1704-after.mp4
+cup,1705,earlier,30,0,0,media/layouts/cup-1705-before.mp4
+cup,1705,early grip,30,0,0,
+cup,1705,earlier training,30,0,0,
+cup,1705,updated,30,0,0,media/layouts/cup-1705-after.mp4
+cup,1706,earlier,100,1,1,media/layouts/cup-1706-before.mp4
+cup,1706,early grip,100,1,1,
+cup,1706,earlier training,100,1,1,
+cup,1706,updated,100,1,1,media/layouts/cup-1706-after.mp4
+cup,1707,earlier,100,1,1,media/layouts/cup-1707-before.mp4
+cup,1707,early grip,100,1,1,
+cup,1707,earlier training,100,1,1,
+cup,1707,updated,100,1,1,media/layouts/cup-1707-after.mp4
+cup,1708,earlier,10,0,0,media/layouts/cup-1708-before.mp4
+cup,1708,early grip,10,0,0,
+cup,1708,earlier training,100,1,1,media/layouts/cup-1708-prior.mp4
+cup,1708,updated,20,0,0,media/layouts/cup-1708-after.mp4
+book,1701,earlier,60,0,1,media/layouts/book-1701-before.mp4
+book,1701,updated,100,1,1,media/layouts/book-1701-after.mp4
+book,1702,earlier,60,0,1,media/layouts/book-1702-before.mp4
+book,1702,updated,35,0,1,media/layouts/book-1702-after.mp4
+book,1703,earlier,60,0,1,media/layouts/book-1703-before.mp4
+book,1703,updated,35,0,1,media/layouts/book-1703-after.mp4
+book,1704,earlier,60,0,1,media/layouts/book-1704-before.mp4
+book,1704,updated,60,0,1,media/layouts/book-1704-after.mp4
+book,1705,earlier,60,0,1,media/layouts/book-1705-before.mp4
+book,1705,updated,60,0,1,media/layouts/book-1705-after.mp4
+book,1706,earlier,35,0,1,media/layouts/book-1706-before.mp4
+book,1706,updated,60,0,1,media/layouts/book-1706-after.mp4
+book,1707,earlier,25,0,0,media/layouts/book-1707-before.mp4
+book,1707,updated,60,0,1,media/layouts/book-1707-after.mp4
+book,1708,earlier,100,1,1,media/layouts/book-1708-before.mp4
+book,1708,updated,100,1,1,media/layouts/book-1708-after.mp4
