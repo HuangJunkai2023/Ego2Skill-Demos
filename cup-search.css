@@ -7,3 +7,12 @@
 #cup-search .cup-notes{align-items:start}
 #cup-search p{flex:1;color:#b1c3d6;font-size:clamp(14px,1.15vw,17px);line-height:1.6;margin:0}
 @media(max-width:680px){#cup-search .cup-notes,#cup-search .cup-head{display:block}#cup-search p+p{margin-top:10px}#cup-search video{margin:10px 0 16px}}
+
+.cup-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 24px}
+.cup-steps button{display:grid;gap:10px;background:#101c2a;color:#f5f8fb;text-align:left;border:1px solid #27415a;padding:16px;cursor:pointer;border-radius:8px}
+.cup-steps button:hover,.cup-steps button[aria-current]{border-color:#77efcf;background:#112e37}
+.cup-steps b{font-size:clamp(15px,1.5vw,22px)}
+.cup-steps span{display:flex;align-items:center;gap:12px}
+.cup-steps span:before{content:"";height:5px;flex:1;background:linear-gradient(to right,#77efcf var(--wait),#294053 var(--wait))}
+.cup-steps em{font:14px monospace;color:#add5dd}
+@media(max-width:760px){.cup-steps{grid-template-columns:1fr 1fr}.cup-steps button{padding:10px}}

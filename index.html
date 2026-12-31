@@ -56,7 +56,8 @@
 <script defer src="pedal-hand.js?v=0f0d88458557"></script>
 <link rel="stylesheet" href="video-review.css?v=d6b98eb343d2">
 <link rel="stylesheet" href="pedal-transfer.css?v=dc2051d66974">
-<link rel="stylesheet" href="cup-search.css">
+<link rel="stylesheet" href="cup-search.css?v=148">
+<script defer src="cup-search.js"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -155,10 +156,16 @@
 <h2 id="cup-title" data-z="揭开杯子，追上滚动的小球">Catch the ball before it rolls away</h2></div>
 <strong>100<small> / 100</small></strong>
 </div>
-<video controls playsinline muted preload="none" poster="media/cup-search.jpg" src="media/cup-search.mp4" aria-labelledby="cup-title"></video>
+<video id="cup-film" controls playsinline muted preload="none" poster="media/agent-cup.jpg" src="media/agent-cup.mp4" aria-labelledby="cup-title"></video>
+<div class="cup-steps" role="group" aria-labelledby="cup-title">
+<button type="button" data-second="0" aria-controls="cup-film"><small>01　/　0.00s</small><b data-z="选择左杯">Choose the left cup</b><span style="--wait:95.70%"><em>19.14s</em></span></button>
+<button type="button" data-second="4.8" aria-controls="cup-film"><small>02　/　4.80s</small><b data-z="收紧握持">Tighten the grip</b><span style="--wait:66.65%"><em>13.33s</em></span></button>
+<button type="button" data-second="5.6" aria-controls="cup-film"><small>03　/　5.60s</small><b data-z="移开杯子">Move the cup</b><span style="--wait:83.90%"><em>16.78s</em></span></button>
+<button type="button" data-second="13.25" aria-controls="cup-film"><small>04　/　13.25s</small><b data-z="抓球入碗">Catch the ball</b><span style="--wait:62.20%"><em>12.44s</em></span></button>
+</div>
 <div class="cup-notes">
-<p data-z="左侧全景，右侧腕部。约 7 秒揭开杯子，17 秒夹住球，25 秒松手入碗。">Scene on the left, wrist on the right. Watch the cup lift at 7s, the fingers close on the ball at 17s and the ball drop into the bowl at 25s.</p>
-<p data-z="同一开发布局，连续两次原生满分。只移开了藏球杯，另一只杯子留在转盘上。此成绩不计入双包裹对照。">Two consecutive full scores on one development layout. Only the cup hiding the ball was moved. The other stayed on the turntable. Scored separately from parcel trials.</p>
+<p data-z="点选决策跳转到原片。左边是全景，右边是腕部。横条显示每次推理耗时。四次共 61.7 秒，等待时仿真暂停。">Select a decision to jump to the scene and wrist views. The bars show inference time. Simulation paused during the four calls, which took 61.7 seconds in total.</p>
+<p data-z="这是已见布局的一次在线决策实录。球已入碗，另一只杯子仍在转盘上。原生评分为满分。">One run with live decisions on a familiar layout. The ball reached the bowl. The other cup stayed on the turntable, which the benchmark allowed for full credit.</p>
 </div>
 </section>
 <section class="wrap block" id="twoParcels" hidden aria-labelledby="duoTitle">
