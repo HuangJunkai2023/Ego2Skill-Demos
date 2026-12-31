@@ -56,7 +56,7 @@
 <script defer src="pedal-hand.js?v=0f0d88458557"></script>
 <link rel="stylesheet" href="video-review.css?v=d6b98eb343d2">
 <link rel="stylesheet" href="pedal-transfer.css?v=dc2051d66974">
-<link rel="stylesheet" href="cup-search.css?v=154">
+<link rel="stylesheet" href="cup-search.css?v=159">
 <script defer src="cup-search.js"></script>
 </head>
 <body id="top">
@@ -166,6 +166,44 @@
 </figure>
 </div>
 <p class="full-context" data-z="两次精选仿真，均由本地控制器完成，未调用在线模型。分数对应各自单局。另一个布局 140 中，扶书时碰倒了邻书，得 0 分。">Two selected simulation runs with local control and no live model calls. Each score describes one trial. In layout 140, disturbing the neighbouring books scored 0.</p>
+<section id="fresh-layouts" aria-labelledby="fresh-title">
+<small data-z="同一布局　/　首次测试与复测">SAME LAYOUT　/　FIRST TEST AND RETESTS</small>
+<h2 id="fresh-title" data-z="从滑落到入碗。抽书改道后，邻书仍然倒了。">The ball made it in. The books still fell.</h2>
+<div class="transfer-reels">
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="grip-recovery" poster="media/grip-recovery.jpg" src="media/grip-recovery.mp4"></video>
+<figcaption id="grip-recovery"><b data-z="1551 · 本地控制">1551 · Local control</b><strong>0 → 100 / 100</strong></figcaption>
+<p data-z="首次起抬时杯子滑落。这次复测中，手在起抬时再次收紧，移开杯子，取球入碗。">The first trial lost the cup. On this retest the grip tightened during lift, the cup moved clear and the ball reached the bowl.</p>
+</figure>
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="agent-reroute" poster="media/agent-reroute.jpg" src="media/agent-reroute.mp4"></video>
+<figcaption id="agent-reroute"><b data-z="1551 · 视觉 Agent">1551 · Visual agent</b><strong>35 / 100</strong></figcaption>
+<p data-z="原路线不可行，Agent 改选较短路径，补握后交付黄书。扶正时邻书倒下。首次本地控制得 25 分。">The original pull was rejected. The agent picked a shorter one, tightened its grip and delivered the book. A neighbour fell during straightening. The first trial scored 25 with local control.</p>
+</figure>
+</div>
+<p data-z="这两局都用已调试的布局。Agent 共决策五次，等待时仿真暂停。录像只展示动作执行时间。">These are development retests. The agent made five decisions while the simulation paused. The clips show execution time.</p>
+<h3 data-z="首次测试 · 4 个新种子，8 局本地控制">First attempts · Four new seeds, eight local trials</h3>
+<p data-z="找球 2/4 完成，均分 62.5。抽书 2/4 已交付，但没有一局同时满足邻书要求，均分 42.5。下方为原生分。">Ball retrieval succeeded twice, averaging 62.5. Two books were delivered, but neither run met all neighbouring-book requirements. Book scores averaged 42.5.</p>
+<div class="trial-row"><span data-z="种子">Seed</span><span data-z="找球 / 100">Ball / 100</span><span data-z="抽书 / 100">Book / 100</span></div>
+<div class="trial-row"><span>1591</span><div><i style="--n:30%"></i><b>30</b></div><div><i style="--n:60%"></i><b>60</b></div></div>
+<div class="trial-row"><span>1592</span><div><i style="--n:100%"></i><b>100</b></div><div><i style="--n:25%"></i><b>25</b></div></div>
+<div class="trial-row"><span>1593</span><div><i style="--n:20%"></i><b>20</b></div><div><i style="--n:60%"></i><b>60</b></div></div>
+<div class="trial-row"><span>1594</span><div><i style="--n:100%"></i><b>100</b></div><div><i style="--n:25%"></i><b>25</b></div></div>
+
+<p data-z="另有两局视觉组对照。1591 找球两组均为 30 分。1592 抽书均为 25 分，视觉检查未通过，在线组未调用模型。">Two additional comparisons. Both controllers scored 30 on ball retrieval in 1591. Both scored 25 on book extraction in 1592, where perception stopped the run before a model call.</p>
+<div class="transfer-reels">
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="fresh-cup-a" poster="media/fresh-cup-a.jpg" src="media/fresh-cup-a.mp4"></video>
+<figcaption id="fresh-cup-a"><b data-z="1592 · 首次测试">1592 · First attempt</b><strong>100 / 100</strong></figcaption>
+<p data-z="第一次移杯就露出了球，随后抓球入碗。">The hand uncovered the ball on its first choice of cup.</p>
+</figure>
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="fresh-cup-b" poster="media/fresh-cup-b.jpg" src="media/fresh-cup-b.mp4"></video>
+<figcaption id="fresh-cup-b"><b data-z="1594 · 首次测试">1594 · First attempt</b><strong>100 / 100</strong></figcaption>
+<p data-z="更换布局，本地控制再次完成移杯、取球和交付。">Another first attempt on a different layout, also under local control.</p>
+</figure>
+</div>
+</section>
 <details id="paired-skills" open>
 <summary><span data-z="每项任务两个新布局 · 8 局对照">Two new layouts per task · 8 trials</span></summary>
 <div class="trial-row"><span data-z="原生分 / 100">Score / 100</span><span data-z="本地控制">Local</span><span data-z="视觉 Agent">Visual agent</span></div>
