@@ -30,3 +30,9 @@
 .transfer-track i+i{background:#77efcf}
 #book-transfer p{color:#b1c3d6;font-size:clamp(14px,1.15vw,17px);line-height:1.6;max-width:86ch;margin:20px 0}
 @media(max-width:800px){.transfer-reels{grid-template-columns:1fr}}
+
+#transfer-check{border-block:1px solid #344b60;margin-top:30px;padding:0 0 2px}
+#transfer-check summary{cursor:pointer;color:#a8d8fa;padding:20px 0;font-size:clamp(15px,1.4vw,20px)}
+#transfer-check summary strong{float:right;color:#eef5fc;font-variant-numeric:tabular-nums}
+#transfer-check[open]{padding-bottom:30px}
+#transfer-check p{margin-top:0}
