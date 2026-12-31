@@ -168,7 +168,7 @@
 <p class="full-context" data-z="两次精选仿真，均由本地控制器完成，未调用在线模型。分数对应各自单局。另一个布局 140 中，扶书时碰倒了邻书，得 0 分。">Two selected simulation runs with local control and no live model calls. Each score describes one trial. In layout 140, disturbing the neighbouring books scored 0.</p>
 <section id="fresh-layouts" aria-labelledby="fresh-title">
 <small data-z="同一布局　/　首次测试与复测">SAME LAYOUT　/　FIRST TEST AND RETESTS</small>
-<h2 id="fresh-title" data-z="从滑落到入碗。抽书改道后，邻书仍然倒了。">The ball made it in. The books still fell.</h2>
+<h2 id="fresh-title" data-z="滑落后补握，抽书时改道">A recovered grip and a shorter pull.</h2>
 <div class="transfer-reels">
 <figure>
 <video controls playsinline muted preload="none" aria-labelledby="grip-recovery" poster="media/grip-recovery.jpg" src="media/grip-recovery.mp4"></video>
@@ -203,6 +203,21 @@
 <p data-z="更换布局，本地控制再次完成移杯、取球和交付。">Another first attempt on a different layout, also under local control.</p>
 </figure>
 </div>
+<h3 id="replan-reels" data-z="失败布局复测 · 视觉 Agent 的下一步">What the visual agent did next · Retests</h3>
+<p data-z="两局复测都沿用上方的失败布局，不计入首次成绩。等待模型决策时暂停仿真。">These two retests revisit failures above. They are excluded from first-attempt scores. Simulation paused during model decisions.</p>
+<div class="transfer-reels">
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="agent-bowl" poster="media/agent-bowl.jpg" src="media/agent-bowl.mp4"></video>
+<figcaption id="agent-bowl"><b data-z="1591 · 重新定位碗口">1591 · A second look at the bowl</b><strong>30 → 100 / 100</strong></figcaption>
+<p data-z="首轮露球后停下。复测时，Agent 在重新定位碗口后选择取球，最终入碗。">On the first run the hand stopped after revealing the ball. On the retest the agent accepted a new bowl location and delivered the ball.</p>
+</figure>
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="agent-spine" poster="media/agent-spine.jpg" src="media/agent-spine.mp4"></video>
+<figcaption id="agent-spine"><b data-z="1592 · 黄书交付">1592 · The yellow book</b><strong>25 → 60 / 100</strong></figcaption>
+<p data-z="首轮在模型看到画面前就停止。复测时，Agent 选择加压并搬运黄书，邻书仍然倾斜。">The first trial stopped before the agent saw the scene. On the retest it tightened its grip and moved the book. The neighbours were still leaning.</p>
+</figure>
+</div>
+<p data-z="同一版本的本地控制也分别得到 100 分和 60 分。这两组对照没有显示视觉 Agent 的额外得分优势。">Local control also scored 100 and 60 on these retests. The visual agent showed no additional score gain in these two comparisons.</p>
 </section>
 <details id="paired-skills" open>
 <summary><span data-z="每项任务两个新布局 · 8 局对照">Two new layouts per task · 8 trials</span></summary>
