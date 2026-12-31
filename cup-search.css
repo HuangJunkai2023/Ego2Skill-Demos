@@ -50,3 +50,12 @@
 #full-title{font-size:clamp(26px,3.35vw,48px);line-height:1.16;letter-spacing:-.03em;margin:14px 0 28px}
 #full-runs p{font-size:clamp(14px,1.15vw,17px);line-height:1.6;color:#b1c3d6;margin:0}
 #full-runs .full-context{margin-top:24px;padding:12px 0 12px 20px;border-left:2px solid #77efcf;max-width:94ch}
+#paired-skills{border-block:1px solid #284055;margin-top:32px;padding:20px 0;scroll-margin-top:88px}
+#paired-skills summary{cursor:pointer;font-size:clamp(18px,2vw,26px);font-weight:600}
+#paired-skills .trial-row{display:grid;grid-template-columns:1fr 2fr 2fr;align-items:center;gap:3%;padding:10px 0;border-bottom:1px solid #203446;font-size:clamp(12px,1.25vw,17px);font-variant-numeric:tabular-nums}
+#paired-skills .trial-row>div{display:grid;grid-template-columns:1fr 3ch;align-items:center;gap:12px;text-align:right}
+#paired-skills .trial-row i{display:block;height:9px;background:linear-gradient(to right,#88bfff var(--n),#213143 var(--n))}
+#paired-skills .trial-row div+div i{background:linear-gradient(to right,#77efcf var(--n),#213143 var(--n))}
+#paired-skills>p{margin:18px 0;max-width:100ch}
+#paired-skills .transfer-reels{margin:24px 0}
+@media(max-width:610px){#paired-skills .trial-row{grid-template-columns:6.6em 1fr 1fr;font-size:12px}#paired-skills .trial-row>div{gap:4px}}

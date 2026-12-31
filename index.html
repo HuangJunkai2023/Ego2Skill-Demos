@@ -56,7 +56,7 @@
 <script defer src="pedal-hand.js?v=0f0d88458557"></script>
 <link rel="stylesheet" href="video-review.css?v=d6b98eb343d2">
 <link rel="stylesheet" href="pedal-transfer.css?v=dc2051d66974">
-<link rel="stylesheet" href="cup-search.css?v=150">
+<link rel="stylesheet" href="cup-search.css?v=154">
 <script defer src="cup-search.js"></script>
 </head>
 <body id="top">
@@ -166,6 +166,40 @@
 </figure>
 </div>
 <p class="full-context" data-z="两次精选仿真，均由本地控制器完成，未调用在线模型。分数对应各自单局。另一个布局 140 中，扶书时碰倒了邻书，得 0 分。">Two selected simulation runs with local control and no live model calls. Each score describes one trial. In layout 140, disturbing the neighbouring books scored 0.</p>
+<details id="paired-skills" open>
+<summary><span data-z="每项任务两个新布局 · 8 局对照">Two new layouts per task · 8 trials</span></summary>
+<div class="trial-row"><span data-z="原生分 / 100">Score / 100</span><span data-z="本地控制">Local</span><span data-z="视觉 Agent">Visual agent</span></div>
+<div class="trial-row"><span><span data-z="找球">Ball</span>　1531</span><div><i style="--n:0%"></i><b>0</b></div><div><i style="--n:0%"></i><b>0</b></div></div>
+<div class="trial-row"><span><span data-z="找球">Ball</span>　1532</span><div><i style="--n:100%"></i><b>100</b></div><div><i style="--n:100%"></i><b>100</b></div></div>
+<div class="trial-row"><span><span data-z="抽书">Book</span>　1531</span><div><i style="--n:60%"></i><b>60</b></div><div><i style="--n:55%"></i><b>55</b></div></div>
+<div class="trial-row"><span><span data-z="抽书">Book</span>　1532</span><div><i style="--n:60%"></i><b>60</b></div><div><i style="--n:25%"></i><b>25</b></div></div>
+<p data-z="两组均完整成功 1/4。本地控制交付目标 3/4，视觉 Agent 交付 1/4。等待决策时仿真暂停。同种子下转盘运动仍可能有差异。">Both completed 1 of 4 trials. Local control delivered the target in 3 of 4, the visual agent in 1 of 4. The simulation paused while the agent decided. Matching seeds can still differ in turntable motion.</p>
+<div class="transfer-reels">
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="book-direct" poster="media/book-direct.jpg" src="media/book-direct.mp4"></video>
+<figcaption id="book-direct"><b data-z="1531 · 直接抽书">1531 · Direct extraction</b><strong>60 / 100</strong></figcaption>
+<p data-z="黄书交付并放平，邻书倾斜。">The yellow book landed flat. A neighbouring book leaned over.</p>
+</figure>
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="book-before" poster="media/book-before.jpg" src="media/book-before.mp4"></video>
+<figcaption id="book-before"><b data-z="1531 · Agent 先扶书">1531 · Agent steadies the row first</b><strong>55 / 100</strong></figcaption>
+<p data-z="邻书站稳，黄书移出原抓取位置，未交付。">The neighbours stayed upright. The yellow book shifted from its initial position and was never delivered.</p>
+</figure>
+</div>
+<h3 data-z="调整动作顺序 · 同一抽书布局从 60 到 100">Changing the order · 60 → 100 on the same book layout</h3>
+<div class="transfer-reels">
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="book-restore" poster="media/book-restore.jpg" src="media/book-restore.mp4"></video>
+<figcaption id="book-restore"><b data-z="1531 · 先交付，再扶正">1531 · Deliver first, then straighten</b><strong>100 / 100</strong></figcaption>
+<p data-z="本地控制单独复测。黄书放平，邻书重新站稳。未计入上方 8 局。">A separate local retest. The yellow book is flat and the row stands upright. Excluded from the eight trials.</p>
+</figure>
+<figure>
+<video controls playsinline muted preload="none" aria-labelledby="agent-retrieve" poster="media/agent-retrieve.jpg" src="media/agent-retrieve.mp4"></video>
+<figcaption id="agent-retrieve"><b data-z="1532 · 视觉 Agent 找球入碗">1532 · Visual agent finds the ball</b><strong>100 / 100</strong></figcaption>
+<p data-z="来自上方 8 局对照。Agent 选择左杯、收紧、搬运，随后决定取球。">From the eight trials above. The agent picked the left cup, tightened the grasp and chose to retrieve the ball.</p>
+</figure>
+</div>
+</details>
 </section>
 <section id="cup-search" aria-labelledby="cup-title">
 <div class="cup-head">
