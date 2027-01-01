@@ -60,7 +60,9 @@
 <script defer src="cup-search.js"></script>
 <link rel="stylesheet" href="layout-replay.css?v=1">
 <script src="layout-replay.js?v=1" defer></script>
+<link rel="stylesheet" href="field-runs.css?v=1">
 <link rel="stylesheet" href="wrist-view.css?v=dd7f8a807983">
+<script defer src="field-runs.js?v=1"></script>
 <script defer src="wrist-view.js?v=fbf8fe230309"></script>
 <link rel="stylesheet" href="opening-reel.css?v=b77760d1c252">
 </head>
@@ -159,6 +161,140 @@
 <button type="button" id="projectNext"><span data-z="下一段">Next</span><svg><use href="#arrow"/></svg></button>
 </div>
 </dialog>
+<section id="field-runs" aria-labelledby="fr-title">
+  <div class="fr-kicker"><span data-z="双机位实录">TWO VIEWS</span><span aria-hidden="true">/</span><span data-z="20 局完整动作">20 ACTION REPLAYS</span></div>
+  <h2 id="fr-title" data-z="从旁边看动作，从手腕看细节。">Watch the hand. Then see what it sees.</h2>
+  <p data-z="同一时刻，左侧是全景，右侧是手腕视角。下面是这一轮已知布局的全部 20 局仿真复测，原速播放，末尾无动作的等待已略去。">The scene on the left and the wrist view on the right run in sync. All 20 simulation retests on familiar layouts play at original speed, with idle time trimmed from the end.</p>
+  <div class="fr-tools">
+    <div class="fr-filter">
+      <button type="button" data-filter="all" aria-pressed="true" data-z="全部 20">All 20</button>
+      <button type="button" data-filter="cup" aria-pressed="false" data-z="找球 12">Ball 12</button>
+      <button type="button" data-filter="book" aria-pressed="false" data-z="抽书 8">Books 8</button>
+    </div>
+    <div class="fr-nav">
+      <output aria-live="off"></output>
+      <button type="button" id="fr-back" aria-label="Previous clips"><svg><use href="#arrow"/></svg></button>
+      <button type="button" id="fr-forward" aria-label="Next clips"><svg><use href="#arrow"/></svg></button>
+    </div>
+  </div>
+  <div class="fr-strip">
+    <a href="media/field-runs/cup1644.mp4" data-task="cup" data-spot="16.55">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1644.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:25</time></span>
+      <b data-z="指尖夹球">A fingertip catch</b>
+      <span class="fr-label"><span data-z="布局 1644">Layout 1644</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/book1702.mp4" data-task="book" data-spot="23.55">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/book1702.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:32</time></span>
+      <b data-z="扶住倾斜的邻书">Steady the leaning row</b>
+      <span class="fr-label"><span data-z="布局 1702">Layout 1702</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup1704.mp4" data-task="cup" data-spot="31.75">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1704.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:37</time></span>
+      <b data-z="绕过粉色软管">Around the pink tube</b>
+      <span class="fr-label"><span data-z="布局 1704">Layout 1704</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/book1701.mp4" data-task="book" data-spot="11.5">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/book1701.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:30</time></span>
+      <b data-z="近看指尖抽书">A close look at the grip</b>
+      <span class="fr-label"><span data-z="布局 1701">Layout 1701</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup1642.mp4" data-task="cup" data-spot="45.25">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1642.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:54</time></span>
+      <b data-z="等待转盘让出通道">Wait for a clear path</b>
+      <span class="fr-label"><span data-z="布局 1642">Layout 1642</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/book1645.mp4" data-task="book" data-spot="13.4">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/book1645.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:32</time></span>
+      <b data-z="邻书失稳的瞬间">When the next book tips</b>
+      <span class="fr-label"><span data-z="布局 1645">Layout 1645</span><strong class="fr-miss">35/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup1593.mp4" data-task="cup" data-spot="19.8">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1593.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:26</time></span>
+      <b data-z="移动手腕再看一眼">Move the wrist to look again</b>
+      <span class="fr-label"><span data-z="布局 1593">Layout 1593</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/book1643.mp4" data-task="book" data-spot="12.65">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/book1643.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:30</time></span>
+      <b data-z="抽出薄书">Pull out the thin book</b>
+      <span class="fr-label"><span data-z="布局 1643">Layout 1643</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup1482.mp4" data-task="cup" data-spot="28.45">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1482.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:38</time></span>
+      <b data-z="稳住第二只杯子">Hold the second cup</b>
+      <span class="fr-label"><span data-z="布局 1482">Layout 1482</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/book1704.mp4" data-task="book" data-spot="14">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/book1704.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:29</time></span>
+      <b data-z="提起黄色目标书">Lift the yellow book</b>
+      <span class="fr-label"><span data-z="布局 1704">Layout 1704</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup1641.mp4" data-task="cup" data-spot="17.45">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1641.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:27</time></span>
+      <b data-z="转盘上找球">Find the ball as the tray turns</b>
+      <span class="fr-label"><span data-z="布局 1641">Layout 1641</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/book1591.mp4" data-task="book" data-spot="11.65">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/book1591.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:31</time></span>
+      <b data-z="从书列中抽出目标">Slide past the other books</b>
+      <span class="fr-label"><span data-z="布局 1591">Layout 1591</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup1501.mp4" data-task="cup" data-spot="20.6">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1501.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:38</time></span>
+      <b data-z="搬开橙色杯子">Carry the orange cup</b>
+      <span class="fr-label"><span data-z="布局 1501">Layout 1501</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup1705.mp4" data-task="cup" data-spot="18.05">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1705.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:27</time></span>
+      <b data-z="贴近追踪小球">Track the ball up close</b>
+      <span class="fr-label"><span data-z="布局 1705">Layout 1705</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/book1703.mp4" data-task="book" data-spot="21.75">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/book1703.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:32</time></span>
+      <b data-z="扶正相邻的两本书">Keep two spines in line</b>
+      <span class="fr-label"><span data-z="布局 1703">Layout 1703</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup146.mp4" data-task="cup" data-spot="8.25">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup146.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:39</time></span>
+      <b data-z="揭开第一只杯子">Lift the first cup</b>
+      <span class="fr-label"><span data-z="布局 146">Layout 146</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup1645.mp4" data-task="cup" data-spot="31.2">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1645.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:38</time></span>
+      <b data-z="越过红杯取球">Reach past the red cup</b>
+      <span class="fr-label"><span data-z="布局 1645">Layout 1645</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/book1646.mp4" data-task="book" data-spot="11.5">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/book1646.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:29</time></span>
+      <b data-z="从另一侧抽书">Pull from the other side</b>
+      <span class="fr-label"><span data-z="布局 1646">Layout 1646</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup1646.mp4" data-task="cup" data-spot="18.7">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1646.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:25</time></span>
+      <b data-z="短程送球入碗">A short route to the bowl</b>
+      <span class="fr-label"><span data-z="布局 1646">Layout 1646</span><strong>100/100</strong></span>
+    </a>
+    <a href="media/field-runs/cup1708.mp4" data-task="cup" data-spot="31.2">
+      <span class="fr-still"><img width="640" height="480" loading="lazy" decoding="async" src="media/field-runs/cup1708.jpg" alt=""><svg aria-hidden="true"><use href="#play"/></svg><time>0:40</time></span>
+      <b data-z="移开双杯再送球">Clear two cups, then place</b>
+      <span class="fr-label"><span data-z="布局 1708">Layout 1708</span><strong>100/100</strong></span>
+    </a>
+  </div>
+  <div class="fr-foot">
+    <span data-z="找球入碗 12/12，抽书任务 7/8。抽书判分时手仍在书旁，8 局都未验证撤手后能否独立站稳。">Ball into bowl 12/12. Book task 7/8. The hand was still beside the books at scoring. None of the eight runs verified that the books would stand after withdrawal.</span>
+    <a href="#layout-replay"><span data-z="首轮同场对照">Earlier paired trials</span><svg><use href="#down"/></svg></a>
+  </div>
+  <dialog id="fr-view" aria-labelledby="fr-name">
+    <div class="fr-top"><h3 id="fr-name"></h3><button type="button" id="fr-close" aria-label="Close">×</button></div>
+    <div class="fr-views"><span data-z="外部视角">Scene</span><span data-z="手腕视角">Wrist</span></div>
+    <video id="fr-player" controls muted playsinline preload="none"></video>
+    <div class="fr-player-tools">
+      <button type="button" id="fr-prev"><svg><use href="#arrow"/></svg><span data-z="上一局">Previous</span></button>
+      <button type="button" id="fr-seek"><span data-z="跳到封面">Jump to still</span> <time></time></button>
+      <button type="button" id="fr-next"><span data-z="下一局">Next</span><svg><use href="#arrow"/></svg></button>
+    </div>
+    <p id="fr-note"></p>
+  </dialog>
+</section>
 <section id="layout-replay" aria-labelledby="layout-head">
 <h2 id="layout-head" data-z="同一起点，两版同场对照">Two runs from the same starting point</h2>
 <p class="lr-intro" data-z="两项 RUABench 仿真任务，每项测八个布局。新旧版本各试一次。选一行，同步回看两段原速录像。">Two RUABench tasks in simulation, eight layouts each. Each version gets one attempt per layout. Select a row to replay both runs at normal speed.</p>
