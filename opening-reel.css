@@ -1,0 +1,178 @@
+/* Spotlight preserves the original wall geometry and numbering. */
+#wallIntro[hidden], #projectCues[hidden], #demos[data-spotlight] #wallResults { display: none }
+#wallIntro {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px,1.75vw,32px);
+  margin-top: 4px;
+}
+#wallIntro a {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  min-height: 44px;
+  color: #90f0d0;
+  font-size: clamp(13px,1.12vw,17px);
+  font-weight: 650;
+}
+#wallIntro a:last-child { color: #9ee9f4 }
+#wallIntro a:hover span { text-decoration: underline; text-underline-offset: .28em }
+#wallIntro svg { width: 15px; height: 15px; flex: none }
+#demos[data-spotlight] #wallSummary { color: #b4c8dc; text-wrap:balance }
+#wallChapters { align-items:stretch }
+#demos[data-spotlight] #screenPair video { object-position: 50% 55% }
+#demos[data-spotlight] :is(#screenSort,#screenDesk,#screenGrasp,#screenHand) video { object-position: center 61% }
+#demos[data-spotlight] .screen { background-size: cover; background-position: center }
+#demos[data-spotlight] .screen > span:has(b) {
+  gap: .48em;
+  background: #080e16ed;
+  padding: .48em .76em .62em .58em;
+}
+#demos[data-spotlight] #screenPair > span:has(b) {
+  font-size: clamp(14px,1.31vw,21px);
+  letter-spacing: -.012em;
+  padding: .62em .86em .74em .65em;
+}
+#demos[data-spotlight] .sceneTag {
+  font-weight: 650;
+  letter-spacing: 0;
+  color: #f3f8ff;
+  background: #080e16db;
+}
+#demos[data-spotlight] #screenPair .sceneTag { color: #adf8e0 }
+#demos[data-spotlight] #screenPair em { color: #9df3d9; white-space: nowrap }
+.shotLine { display:none }
+#demos[data-spotlight] .shotLine {
+  display: block;
+  position: absolute;
+  height: 2px;
+  inset: auto 0 0;
+  background: #8fead5;
+  transform-origin: left;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+#demos[data-spotlight] #screenPair .shotLine { height: 3px }
+#wallChapters [data-batch=skills][aria-current] { color: #90f0d0 }
+#wallChapters :is(a,small) { text-wrap: balance }
+#wallPage { font-variant-numeric: tabular-nums }
+#wallPager button { min-height: 44px }
+#wallIntro a:focus-visible, #projectCues button:focus-visible {
+  outline: 2px solid #9ee9f4;
+  outline-offset: 2px;
+}
+#projection[data-spotlight] { overflow-y: auto }
+#projection[data-spotlight] #projectTitle {
+  display: flex;
+  align-items: baseline;
+  gap: 2px 14px;
+  flex-wrap: wrap;
+  line-height: 1.28;
+  text-wrap: pretty;
+}
+#projection[data-spotlight] #projectTitle small { font-size: .77em; font-weight: 610; color: #96f2d8; white-space: nowrap }
+#projection[data-spotlight] #projectFilm { max-height: max(190px, calc(96dvh - 312px)) }
+#projection[data-spotlight] #projectSource span { display:block }
+#projection[data-spotlight] #projectClose:focus-visible { outline-offset:-2px }
+#projection[data-spotlight] #projectSource span:first-child { color:#9ee9f4; margin-bottom:3px }
+#projection[data-spotlight] #projectSource span:last-child { line-height:1.5; max-width:78ch }
+#projection[data-spotlight] .projectSpan { align-items:baseline }
+#projectCues {
+  display:grid;
+  grid-auto-flow:column;
+  grid-auto-columns:minmax(0,1fr);
+  gap:clamp(5px,1vw,16px);
+  padding:0 20px;
+}
+#projectCues button {
+  position:relative;
+  display:flex;
+  align-items:baseline;
+  justify-content:flex-start;
+  gap:9px;
+  min-height:48px;
+  padding:10px 0;
+  border-bottom:1px solid #415366;
+  color:#bfcede;
+  font:inherit;
+  font-size:clamp(13px,1.08vw,16px);
+  text-align:left;
+}
+#projectCues button b { color:inherit; font-weight:650; line-height:1.3 }
+#projectCues button span { font-variant-numeric:tabular-nums; font-size:.91em }
+#projectCues button[aria-current] { color:#90f0d0; border-color:currentColor }
+#projectCues button[aria-current]::before {
+  content:"";
+  position:absolute;
+  inset:auto 0 0;
+  height:2px;
+  background:currentColor;
+}
+@media(hover:hover) {
+  #projectCues button:hover { color:#f5fbff; border-color:currentColor }
+}
+@media(max-width:920px){
+  #wallIntro { gap:0 12px }
+  #wallIntro a { gap:4px; font-size:13px }
+  #wallIntro svg { width:13px; height:13px }
+  #wallChapters a { font-size:13px; gap:3px }
+  #projectCues { padding:0 11px }
+  #projectCues button { flex-direction:column; gap:2px; padding:7px 0 }
+  #demos[data-spotlight] #screenPair > span:has(b) { font-size:13px; padding:.52em .7em .66em }
+}
+@media(max-width:790px){
+  #wallChapters a { flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:2px }
+}
+@media(max-width:680px){
+  #wallIntro { margin:0; gap:0 22px }
+  #demos[data-spotlight] .bill { padding-bottom:6px }
+  #demos[data-spotlight] #screenPair .shotLine { height:2px }
+  #demos[data-spotlight] .screen .sceneTag { font-size:11px; padding:3px 5px }
+  #demos[data-spotlight] .screen > span:has(b) { padding:.36em .6em .54em }
+  #demos[data-spotlight] #screenPair > span:has(b) { font-size:13px }
+  #wallChapters a { padding:6px 0; line-height:1.27; min-height:48px; font-size:12px }
+  #wallChapters small { font-size:11.5px; white-space:nowrap }
+  #wallChapters span { align-self:end }
+  #wallChapters small { align-self:start }
+  #projectCues button { font-size:12px }
+  #projectCues button span { font-size:11.5px }
+  #projection[data-spotlight] #projectTitle { font-size:17px; line-height:1.3 }
+  #projection[data-spotlight] #projectClose { flex-shrink:0 }
+  #projection[data-spotlight] #projectFilm { max-height:max(175px,calc(98dvh - 315px)) }
+}
+@media(max-width:680px) and (orientation:portrait){
+  #projection[data-spotlight] .projectSpan { display:block; position:relative }
+  #projection[data-spotlight] #projectClock { position:absolute; right:11px; top:8px; text-align:right }
+  #projection[data-spotlight] #projectSource span:first-child { padding-inline-end:68px }
+  #projection[data-spotlight] #projectSource span:last-child { font-size:13px }
+}
+@media(min-width:611px) and (max-width:790px) {
+  #wallChapters :is(span,small) { align-self:center }
+}
+@media(max-width:430px){
+  #wallChapters { gap:5px }
+  #wallChapters a { grid-template-rows:1fr auto }
+  #wallChapters span { width:100%; text-wrap:balance }
+  #wallIntro { gap:0 15px }
+}
+@media(max-width:370px){
+  #wallIntro { gap:0 9px; justify-content:space-between }
+  #wallIntro a { font-size:12px }
+  #wallIntro svg { width:12px; height:12px }
+  #demos[data-spotlight] #screenPair > span:has(b) { font-size:12px }
+  #projectCues button { font-size:12px }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  #projection[data-spotlight] { width:min(96vw,1020px) }
+  #projection[data-spotlight][open] {
+    display:grid;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);
+    grid-template-rows:auto auto 1fr auto;
+  }
+  #projection[data-spotlight] .projectTop { grid-column:1/-1 }
+  #projection[data-spotlight] .projectScreen { grid-area:2/1/5; align-content:center }
+  #projection[data-spotlight] #projectFilm { max-height:max(170px,calc(94dvh - 56px)) }
+  #projection[data-spotlight] .projectSpan { flex-wrap:wrap; gap:3px }
+  #projection[data-spotlight] .projectControls { gap:3px; flex-wrap:wrap }
+}

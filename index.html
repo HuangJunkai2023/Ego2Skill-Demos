@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ego2Skill — Dexterous manipulation from human demonstrations</title>
-<meta name="description" content="Watch a five-finger robot hand close a leaking tap and deliver two parcels in simulation. Compare three decision settings on matched layouts. A project by Junkai Huang.">
+<meta name="description" content="Watch a five-finger robot hand retrieve a hidden ball, straighten books and deliver two parcels in simulation. Compare recorded runs from the same layouts. A project by Junkai Huang.">
 <meta property="og:title" content="Ego2Skill — Dexterous manipulation in simulation">
 <meta property="og:image" content="https://huangjunkai2023.github.io/Ego2Skill-Demos/media/screening/delivery.jpg">
 <meta name="theme-color" content="#080c11">
 <link rel="icon" href="symbol.svg">
 <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="media/highlights/fresh77-01-carton-arrival.jpg" as="image">
+<link rel="preload" href="media/spotlight/around-the-tube.jpg" as="image" fetchpriority="high">
 <link rel="stylesheet" href="showcase.css?v=51">
 <link rel="stylesheet" href="parcel.css?v=50">
 <link rel="stylesheet" href="benchmark.css?v=50">
@@ -36,7 +36,7 @@
 <link rel="stylesheet" href="screening.css?v=75">
 <script defer src="decisions.js?v=75"></script>
 <script defer src="highlights.js?v=99e5aa6620d7"></script>
-<script defer src="wall.js?v=6bf995291e71"></script>
+<script defer src="wall.js?v=e4edbd24a303"></script>
 <script defer src="screening.js?v=75"></script>
 <link rel="stylesheet" href="lookup.css?v=c0c6cad3f74e">
 <script defer src="media/lookup/replay.js?v=75"></script>
@@ -62,6 +62,7 @@
 <script src="layout-replay.js?v=1" defer></script>
 <link rel="stylesheet" href="wrist-view.css?v=dd7f8a807983">
 <script defer src="wrist-view.js?v=fbf8fe230309"></script>
+<link rel="stylesheet" href="opening-reel.css?v=b77760d1c252">
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -92,32 +93,36 @@
 </div>
 </div>
 <div>
-<p data-z="从第一视角的人手示范，到能听懂指令的五指机械手。">From first-person demonstrations to a five-finger robot hand that follows instructions.</p>
-<p id="wallSummary" data-z="仿真精选片段 · 点选任一画面回放">Selected simulations · Choose a view to replay</p>
+<p data-z="从第一视角的人手示范，到能听懂指令的五指机械手。">From first-person demos to a five‑finger robot hand that follows instructions.</p>
+<p id="wallSummary" data-z="五段已知布局离线仿真实录，未接入实时智能体。">Five offline simulations on familiar layouts. No live agent.</p>
+<div id="wallIntro" hidden>
+<a href="#wrist-view"><span data-z="前一轮 14 组复测">14 earlier retests</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+<a href="#complete" data-start="0" data-replay="delivery"><span data-z="双包裹全程 · 54 秒">Full delivery · 54 s</span><svg aria-hidden="true"><use href="#play"/></svg></a>
+</div>
 <div id="wallResults" hidden></div>
 </div>
 </div>
 <div id="wall" data-opener="fresh77-01-carton-arrival">
-<a class="screen" id="screenPair" data-classic="#complete" href="media/highlights/fresh77-01-carton-arrival.mp4" data-start="0">
-<video poster="media/highlights/fresh77-01-carton-arrival.jpg" data-classic="media/screening/pair.mp4" src="media/highlights/fresh77-01-carton-arrival.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-<span class="timecode" aria-hidden="true"><small>1×</small><small id="sourceClock">00:32.00</small></span>
-<span><svg><use href="#play"/></svg><b data-z="纸箱送上白垫">Carton to the ivory mat</b><em>100/100</em></span>
+<a class="screen" id="screenPair" data-classic="#complete" href="media/spotlight/around-the-tube.mp4" data-start="0">
+<video poster="media/spotlight/around-the-tube.jpg" data-classic="media/screening/pair.mp4" src="media/spotlight/around-the-tube.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span class="timecode" aria-hidden="true"><small>1×</small><small id="sourceClock">00:31.75</small></span>
+<span><svg><use href="#play"/></svg><b data-z="绕过软管，送球入碗">Around the tube, into the bowl</b><em>100/100</em></span>
 </a>
-<a class="screen" id="screenSort" data-classic="#library" href="media/highlights/fresh77-01-tap-turn.mp4" data-film="studio">
-<video poster="media/highlights/fresh77-01-tap-turn.jpg" data-classic="media/screening/sort.mp4" src="media/highlights/fresh77-01-tap-turn.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-<span><svg><use href="#play"/></svg><b data-z="旋转阀柄关水">Shut off the tap</b></span>
+<a class="screen" id="screenSort" data-classic="#library" href="media/spotlight/yellow-book.mp4" data-film="studio">
+<video poster="media/spotlight/yellow-book.jpg" data-classic="media/screening/sort.mp4" src="media/spotlight/yellow-book.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="抽出并放平">Lay the book flat</b></span>
 </a>
-<a class="screen" id="screenDesk" data-classic="#library" href="media/highlights/fresh77-01-carton-hold.mp4" data-film="office">
-<video poster="media/highlights/fresh77-01-carton-hold.jpg" data-classic="media/screening/desk.mp4" src="media/highlights/fresh77-01-carton-hold.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-<span><svg><use href="#play"/></svg><b data-z="腕部看纸箱离桌">Lift the carton</b></span>
+<a class="screen" id="screenDesk" data-classic="#library" href="media/spotlight/fingertip-catch.mp4" data-film="office">
+<video poster="media/spotlight/fingertip-catch.jpg" data-classic="media/screening/desk.mp4" src="media/spotlight/fingertip-catch.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="指尖夹球">Pinch the ball</b></span>
 </a>
-<a class="screen" id="screenHand" data-classic="#complete" href="media/highlights/fresh77-01-mailer-setdown.mp4" data-start="21.5">
-<video poster="media/highlights/fresh77-01-mailer-setdown.jpg" data-classic="media/screening/hand.mp4" src="media/highlights/fresh77-01-mailer-setdown.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-<span><svg><use href="#play"/></svg><b data-z="松手放下扁包">Release the mailer</b></span>
+<a class="screen" id="screenHand" data-classic="#complete" href="media/spotlight/both-parcels.mp4" data-start="21.5">
+<video poster="media/spotlight/both-parcels.jpg" data-classic="media/screening/hand.mp4" src="media/spotlight/both-parcels.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="交付双包裹">Two deliveries</b></span>
 </a>
-<a class="screen" id="screenGrasp" data-classic="#library" href="media/highlights/fresh77-01-mailer-blue.mp4" data-film="regrasp">
-<video poster="media/highlights/fresh77-01-mailer-blue.jpg" data-classic="media/screening/grasp.mp4" src="media/highlights/fresh77-01-mailer-blue.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
-<span><svg><use href="#play"/></svg><b data-z="扁包送上蓝垫">Mailer to the blue mat</b></span>
+<a class="screen" id="screenGrasp" data-classic="#library" href="media/spotlight/steady-the-row.mp4" data-film="regrasp">
+<video poster="media/spotlight/steady-the-row.jpg" data-classic="media/screening/grasp.mp4" src="media/spotlight/steady-the-row.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+<span><svg><use href="#play"/></svg><b data-z="扶住邻书">Steady the row</b></span>
 </a>
 </div>
 <nav id="wallChapters" hidden></nav>
