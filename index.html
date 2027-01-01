@@ -60,6 +60,8 @@
 <script defer src="cup-search.js"></script>
 <link rel="stylesheet" href="layout-replay.css?v=1">
 <script src="layout-replay.js?v=1" defer></script>
+<link rel="stylesheet" href="wrist-view.css?v=1">
+<script defer src="wrist-view.js?v=1"></script>
 </head>
 <body id="top">
 <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -203,6 +205,78 @@
 </figure>
 </div>
 <p class="full-context" data-z="两次精选仿真，均由本地控制器完成，未调用在线模型。分数对应各自单局。另一个布局 140 中，扶书时碰倒了邻书，得 0 分。">Two selected simulation runs with local control and no live model calls. Each score describes one trial. In layout 140, disturbing the neighbouring books scored 0.</p>
+<section id="wrist-view" aria-labelledby="wrist-title">
+<div class="wv-heading">
+<h2 id="wrist-title" data-z="你能找到黄球吗？">Can you spot the yellow ball?</h2>
+<p data-z="精选三次已知布局仿真复测，不计入新布局成绩。">Three selected retests on familiar layouts in simulation. These runs are separate from the new-layout results.</p>
+</div>
+<div class="wv-toolbar">
+<div class="wv-picker" role="group" aria-labelledby="wrist-title" hidden>
+<button type="button" aria-pressed="true" aria-controls="wv-scene"><b>1593</b> <span data-z="露出黄球">Ball revealed</span></button>
+<button type="button" aria-pressed="false" aria-controls="wv-scene"><b>1641</b> <span data-z="看得更清">Clearer view</span></button>
+<button type="button" aria-pressed="false" aria-controls="wv-scene"><b>1501</b> <span data-z="同一时刻">Same instant</span></button>
+</div>
+<div class="wv-actions" hidden>
+<button class="wv-zoom" type="button" aria-pressed="false" aria-controls="wv-scene">
+<svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="wv-plus" d="M10 7v6"/></svg>
+<span>Zoom in</span>
+</button>
+<button class="wv-stills" type="button" aria-controls="wv-scene" hidden>
+<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 5v14"/></svg>
+<span data-z="画面对比">Compare frames</span>
+</button>
+<button class="wv-watch" type="button" aria-controls="wv-scene">
+<svg aria-hidden="true"><use href="#play"/></svg>
+<span>Play from 13.20 s</span>
+</button>
+<button class="wv-full" type="button" aria-controls="wv-scene" data-z="从头播放">Play full run</button>
+</div>
+</div>
+<div id="wv-scene">
+<div class="wv-pair" data-clip="wrist-search-1593" data-start="13.20">
+<figure>
+<div><img src="media/glimpse-1593-before.webp" alt="The hand blocks the yellow ball at the top right." data-alt-zh="手在右上方挡住了黄球。" width="640" height="480" loading="lazy" style="transform-origin:70% 0%"></div>
+<figcaption><b data-z="移动前 · 腕部">Wrist before</b><span data-z="13.20 秒">13.20 s</span></figcaption>
+</figure>
+<figure>
+<div><img src="media/glimpse-1593-after.webp" alt="Part of the yellow ball appears at the top right." data-alt-zh="画面右上角露出一部分黄球。" width="640" height="480" loading="lazy" style="transform-origin:70% 0%"></div>
+<figcaption><b data-z="移动后 · 腕部">Wrist after</b><span data-z="13.80 秒">13.80 s</span></figcaption>
+</figure>
+</div>
+<div class="wv-pair" data-clip="ball-1641-recovered" data-start="26.05" hidden>
+<figure>
+<div><img src="media/glimpse-1641-before.webp" alt="A sliver of the ball is visible to the right of the cup." data-alt-zh="杯子右侧隐约露出一点黄球。" width="640" height="480" loading="lazy" style="transform-origin:70% 15%"></div>
+<figcaption><b data-z="移动前 · 腕部">Wrist before</b><span data-z="26.05 秒">26.05 s</span></figcaption>
+</figure>
+<figure>
+<div><img src="media/glimpse-1641-after.webp" alt="More of the ball is visible beside the grey cup." data-alt-zh="灰杯旁的黄球露出了大半。" width="640" height="480" loading="lazy" style="transform-origin:70% 15%"></div>
+<figcaption><b data-z="移动后 · 腕部">Wrist after</b><span data-z="26.65 秒">26.65 s</span></figcaption>
+</figure>
+</div>
+<div class="wv-pair" data-clip="table-recovery-1501" data-start="28.15" hidden>
+<figure>
+<div><img src="media/glimpse-1501-external.webp" alt="An orange cup hides most of the ball from the table camera." data-alt-zh="橙色杯子几乎挡住了桌面相机前的黄球。" width="640" height="480" loading="lazy" style="transform-origin:48% 73%"></div>
+<figcaption><b data-z="桌面相机">Table camera</b><span data-z="28.15 秒">28.15 s</span></figcaption>
+</figure>
+<figure>
+<div><img src="media/glimpse-1501-wrist.webp" alt="The wrist camera shows the ball to the left of the orange cup." data-alt-zh="腕部相机拍到了橙色杯子左侧的黄球。" width="640" height="480" loading="lazy" style="transform-origin:34% 15%"></div>
+<figcaption><b data-z="腕部相机">Wrist camera</b><span data-z="28.15 秒">28.15 s</span></figcaption>
+</figure>
+</div>
+<video controls playsinline muted preload="none" aria-labelledby="wv-1593" poster="media/wrist-search-1593.jpg" src="media/wrist-search-1593.mp4" hidden></video>
+<p class="wv-failure" role="status" hidden></p>
+<div class="wv-outcome" aria-live="polite" aria-atomic="true">
+<div><h3 id="wv-1593" data-z="手腕移动 2.9 厘米，右上角露出了黄球。">A 2.9 cm wrist shift reveals the ball at the top right.</h3>
+<p data-z="布局 1593 参与过训练。这组三次复测中，前两次搬第一只杯子时中止，各得 0 分。第三次移开第一只杯子后，两台相机都看到了黄球，机械手把球放进碗里。">Layout 1593 was used in training. In this set of three retests, the first two stopped at the first cup and scored zero each. On the third, both cameras saw the ball after one cup moved. The hand placed it in the bowl.</p></div>
+<div hidden><h3 id="wv-1641" data-z="手腕移动 2.1 厘米，黄球露出大半。">The wrist moves 2.1 cm. More of the ball comes into view.</h3>
+<p data-z="看灰色杯子的右侧。机械手已经移开两只杯子，换个角度再看一眼，随后抓住黄球，放入碗中。">Look to the right of the grey cup. The hand has already moved both cups. It takes one more look, picks up the ball and releases it into the bowl.</p></div>
+<div hidden><h3 id="wv-1501" data-z="同一时刻，两台相机看到了不同的画面。">One moment, two views of the same ball.</h3>
+<p data-z="从桌面看，橙色杯子挡住了黄球的大半。腕部相机却能看见它就在杯子左侧。机械手随后抓起小球，放入碗中。">The orange cup blocks most of the ball in the table view. The wrist camera sees it to the left of the cup. The hand picks it up and drops it into the bowl.</p></div>
+<strong><span data-z="本局得分">This run</span> 100 / 100</strong>
+</div>
+</div>
+<noscript><a href="media/wrist-search-1593.mp4">Watch layout 1593 in full</a></noscript>
+</section>
 <section id="two-retests" aria-labelledby="retest-title-164">
 <div id="ball-recovery">
 <small data-z="同布局复测　/　1641">SAME-LAYOUT RETEST　/　1641</small>
